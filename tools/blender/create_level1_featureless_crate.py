@@ -109,7 +109,7 @@ def make_wood_material():
         correction = nodes.new("ShaderNodeHueSaturation")
         correction.name = "Muted_Aged_Wood_Color"
         correction.inputs["Saturation"].default_value = 0.78
-        correction.inputs["Value"].default_value = 0.68
+        correction.inputs["Value"].default_value = 0.52
         links.new(node.outputs["Color"], correction.inputs["Color"])
         links.new(correction.outputs["Color"], shader.inputs["Base Color"])
 
@@ -133,7 +133,7 @@ def make_wood_material():
         node = image_node(nodes, normal, "Wood_Normal_OpenGL_2K")
         normal_node = nodes.new("ShaderNodeNormalMap")
         normal_node.space = "TANGENT"
-        normal_node.inputs["Strength"].default_value = 0.32
+        normal_node.inputs["Strength"].default_value = 0.28
         links.new(node.outputs["Color"], normal_node.inputs["Color"])
         links.new(normal_node.outputs["Normal"], shader.inputs["Normal"])
 
@@ -267,16 +267,16 @@ def make_studio_setup(collection):
             old_collection.objects.unlink(obj)
         collection.objects.link(obj)
 
-    area_light("Studio_Key_Softbox", (0.0, -1.05, 1.35), 240, 1.0, (1.0, 0.91, 0.80))
-    area_light("Studio_Fill_Softbox", (1.15, 0.25, 0.78), 80, 0.85, (0.78, 0.86, 1.0))
-    area_light("Studio_Rim_Softbox", (-0.8, 0.75, 1.15), 150, 0.75, (1.0, 0.96, 0.88))
+    area_light("Studio_Key_Softbox", (0.0, -1.05, 1.35), 180, 1.0, (1.0, 0.91, 0.80))
+    area_light("Studio_Fill_Softbox", (1.15, 0.25, 0.78), 55, 0.85, (0.78, 0.86, 1.0))
+    area_light("Studio_Rim_Softbox", (-0.8, 0.75, 1.15), 110, 0.75, (1.0, 0.96, 0.88))
 
     world = bpy.data.worlds.new("Crate_Studio_World") if not bpy.data.worlds else bpy.data.worlds[0]
     bpy.context.scene.world = world
     world.use_nodes = True
     background = world.node_tree.nodes.get("Background")
     background.inputs["Color"].default_value = (0.18, 0.18, 0.18, 1.0)
-    background.inputs["Strength"].default_value = 0.20
+    background.inputs["Strength"].default_value = 0.16
 
 
 def build_crate():
@@ -458,7 +458,7 @@ def build_crate():
     scene.camera.location = (1.55, -2.45, 1.72)
     target = Vector((0.22, 0.0, HEIGHT * 0.48))
     scene.camera.rotation_euler = (target - scene.camera.location).to_track_quat("-Z", "Y").to_euler()
-    scene.camera.data.lens = 45
+    scene.camera.data.lens = 56
     scene.render.filepath = str(OPEN_PREVIEW_OUTPUT)
     bpy.ops.render.render(write_still=True)
 
