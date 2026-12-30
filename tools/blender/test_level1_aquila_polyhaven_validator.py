@@ -81,7 +81,7 @@ def sidecar():
             *[
                 {"name": f"SupportStation_{i}", "shape": "cuboid",
                  "center": [0, 0.13, 0], "halfExtents": [0.035, 0.13, 0.25]}
-                for i in range(1, 5)
+                for i in range(1, 6)
             ],
         ],
         "anchors": [{
@@ -109,7 +109,7 @@ class PolyHavenAquilaValidatorTests(unittest.TestCase):
         self.assertEqual(report["validation"], "passed")
         self.assertEqual(report["images"], 3)
         self.assertEqual(report["textures"], 3)
-        self.assertEqual(report["colliders"], 7)
+        self.assertEqual(report["colliders"], 8)
 
     def test_rejects_missing_embedded_pbr_textures(self):
         write_glb(self.glb, include_textures=False)
@@ -126,6 +126,23 @@ class PolyHavenAquilaValidatorTests(unittest.TestCase):
         data["colliders"][0]["halfExtents"] = [1.0, 0.0, 0.04]
         self.colliders.write_text(json.dumps(data), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "half-extents"):
+            validate(self.glb, self.colliders)
+
+    def test_rejects_four_support_stations(self):
+        data = sidecar()
+        data["colliders"] = [
+            collider for collider in data["colliders"]
+            if collider.get("name") != "SupportStation_5"
+        ]
+        self.colliders.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "exactly eight"):
+            validate(self.glb, self.colliders)
+
+    def test_rejects_support_station_too_close_to_tee(self):
+        data = sidecar()
+        data["colliders"][3]["center"][0] = 0.45
+        self.colliders.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "crowds the vertical T riser"):
             validate(self.glb, self.colliders)
 
     def test_rejects_swapped_tee_branch_axes(self):
