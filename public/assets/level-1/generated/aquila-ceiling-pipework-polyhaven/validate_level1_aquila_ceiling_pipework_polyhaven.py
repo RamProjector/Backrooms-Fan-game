@@ -122,6 +122,7 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
     if triangles < 1000:
         raise ValueError(f"unexpectedly low model detail: {triangles} triangles")
 
+    ao_texture_count = 0
     for material in materials:
         pbr = material.get("pbrMetallicRoughness")
         if not isinstance(pbr, dict):
@@ -130,6 +131,27 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
         metallic = pbr.get("metallicFactor", 1.0)
         if not (0 <= roughness <= 1 and 0 <= metallic <= 1):
             raise ValueError(f"invalid PBR factors: {material.get('name')}")
+
+        # Poly Haven packs AO (R), roughness (G), and metallic (B) in one ARM
+        # map. Require glTF to reference that exact texture for AO and MR;
+        # otherwise the AO channel is silently lost in the runtime asset.
+        ao = material.get("occlusionTexture")
+        metallic_roughness = pbr.get("metallicRoughnessTexture")
+        if not isinstance(ao, dict) or not isinstance(metallic_roughness, dict):
+            raise ValueError(f"material is missing packed ARM AO or metallic-roughness texture: {material.get('name')}")
+        ao_index = ao.get("index")
+        mr_index = metallic_roughness.get("index")
+        if (
+            not isinstance(ao_index, int) or ao_index < 0 or ao_index >= len(textures)
+            or not isinstance(mr_index, int) or mr_index < 0 or mr_index >= len(textures)
+        ):
+            raise ValueError(f"material references an invalid AO/MR texture: {material.get('name')}")
+        if ao_index != mr_index:
+            raise ValueError(f"AO must reuse the same packed ARM texture as roughness/metallic: {material.get('name')}")
+        ao_strength = ao.get("strength", 1.0)
+        if not isinstance(ao_strength, (int, float)) or not (0.0 <= ao_strength <= 1.0):
+            raise ValueError(f"invalid AO strength: {material.get('name')}")
+        ao_texture_count += 1
 
     if (
         sidecar.get("schemaVersion") != 1
@@ -209,6 +231,7 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
         "materials": len(materials),
         "images": len(images),
         "textures": len(textures),
+        "occlusionTextures": ao_texture_count,
         "triangles": triangles,
         "colliders": len(colliders),
         "leakAnchors": len(anchors),

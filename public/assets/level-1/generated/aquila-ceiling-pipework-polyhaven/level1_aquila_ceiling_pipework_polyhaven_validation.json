@@ -1,5 +1,5 @@
 {
-  "glbBytes": 9649712,
+  "glbBytes": 9649744,
   "nodes": 46,
   "assemblyNodes": [
     "AquilaV2_AnchorFastener_1_-1",
@@ -52,6 +52,7 @@
   "materials": 1,
   "images": 3,
   "textures": 3,
+  "occlusionTextures": 1,
   "triangles": 17342,
   "colliders": 8,
   "leakAnchors": 1,

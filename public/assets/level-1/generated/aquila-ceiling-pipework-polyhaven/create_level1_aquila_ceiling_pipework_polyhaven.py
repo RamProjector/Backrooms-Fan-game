@@ -85,6 +85,81 @@ def add_subtle_surface_wear(material) -> None:
     links.new(bump.outputs["Normal"], normal_input)
 
 
+def add_gltf_occlusion_texture(material) -> None:
+    """Expose the source packed ARM image as glTF's red-channel AO texture.
+
+    The glTF Blender exporter reads a non-rendering node group named
+    glTF Material Output. Its Occlusion input is the official hook for
+    emitting an occlusionTexture; this may share the packed ARM image
+    with metallic and roughness.
+    """
+    if not material or not material.use_nodes:
+        raise RuntimeError("Cannot add glTF occlusion output to an unnodeified material.")
+
+    tree = material.node_tree
+    arm_nodes = [
+        node for node in tree.nodes
+        if node.type == "TEX_IMAGE"
+        and node.image is not None
+        and (
+            "arm" in Path(node.image.filepath).name.lower()
+            or "metal_arm" in node.image.name.lower()
+        )
+    ]
+    if len(arm_nodes) != 1:
+        found = [node.image.name for node in arm_nodes]
+        raise RuntimeError(
+            "Expected exactly one source metal ARM image node for glTF AO; "
+            f"found {len(arm_nodes)}: {found}"
+        )
+    arm_node = arm_nodes[0]
+    arm_node.image.colorspace_settings.name = "Non-Color"
+
+    group_name = "glTF Material Output"
+    group = bpy.data.node_groups.get(group_name)
+    if group is None:
+        group = bpy.data.node_groups.new(group_name, "ShaderNodeTree")
+        group.interface.new_socket(
+            name="Occlusion",
+            in_out="INPUT",
+            socket_type="NodeSocketFloat",
+        )
+        group.nodes.new("NodeGroupInput")
+        group.nodes.new("NodeGroupOutput")
+    elif not any(
+        item.item_type == "SOCKET"
+        and item.in_out == "INPUT"
+        and item.name == "Occlusion"
+        for item in group.interface.items_tree
+    ):
+        group.interface.new_socket(
+            name="Occlusion",
+            in_out="INPUT",
+            socket_type="NodeSocketFloat",
+        )
+
+    # Reuse an existing glTF output node when rebuilding the same material.
+    output_nodes = [
+        node for node in tree.nodes
+        if node.type == "GROUP" and node.node_tree == group
+    ]
+    output_node = output_nodes[0] if output_nodes else tree.nodes.new("ShaderNodeGroup")
+    output_node.node_tree = group
+    output_node.name = "Aquila glTF Material Output"
+    output_node.label = "glTF Material Output | packed AO"
+    output_node.location = (-380.0, -500.0)
+    occlusion_input = output_node.inputs.get("Occlusion")
+    if occlusion_input is None:
+        raise RuntimeError("glTF Material Output group did not expose its Occlusion input.")
+
+    for link in list(occlusion_input.links):
+        tree.links.remove(link)
+    color_output = arm_node.outputs.get("Color")
+    if color_output is None:
+        raise RuntimeError("Source ARM image node has no Color output.")
+    tree.links.new(color_output, occlusion_input)
+
+
 def import_source_components():
     bpy.ops.import_scene.gltf(filepath=str(SOURCE_GLTF))
     source_objects = {
@@ -103,6 +178,7 @@ def import_source_components():
     metal = source_objects["pipe_thin_200cm_metal"].data.materials[0]
     if metal is None or not metal.use_nodes:
         raise RuntimeError("The imported Poly Haven metal PBR material did not load.")
+    add_gltf_occlusion_texture(metal)
     images = [image for image in bpy.data.images if image.source == "FILE"]
     if len(images) < 3:
         raise RuntimeError(f"Expected source PBR maps to load; found only {len(images)} file images.")
