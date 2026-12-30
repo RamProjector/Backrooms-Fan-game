@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "project": "Backrooms Fan Game",
+  "licensePolicy": "Only acquire assets with an explicit, verifiable license. This initial manifest uses ambientCG CC0 1.0 and Poly Haven CC0 assets.",
+  "assets": [
+    {
+      "id": "ambientcg-carpet-016",
+      "name": "Carpet 016",
+      "provider": "ambientcg",
+      "providerAssetId": "Carpet016",
+      "downloadUrl": "https://ambientcg.com/get?file=Carpet016_2K-JPG.zip",
+      "sourcePage": "https://ambientcg.com/view?id=Carpet016",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "assetKind": "material",
+      "resolution": "2K JPG",
+      "reportedArchiveSize": "30 MB",
+      "photographyTechnique": "Surface photogrammetry",
+      "reportedDimensions": "approximately 1.7 m x 1.7 m",
+      "intendedLevels": [
+        "Level 0"
+      ],
+      "intendedUse": "Primary beige carpet candidate for evaluation against the Level 0 description.",
+      "realismGrade": "A-candidate",
+      "decision": "priority-download",
+      "notes": "Do not assume the candidate is approved until map channels, scale, tiling, and in-engine lighting are inspected."
+    },
+    {
+      "id": "polyhaven-yellow-plaster",
+      "name": "Yellow Plaster",
+      "provider": "polyhaven",
+      "providerAssetId": "yellow_plaster",
+      "sourcePage": "https://polyhaven.com/a/yellow_plaster",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/our-api",
+      "assetKind": "material",
+      "resolution": "2K",
+      "intendedLevels": [
+        "Level 0 (comparison only)",
+        "industrial interiors (as appropriate)"
+      ],
+      "intendedUse": "Comparison material; worn cement/plaster, not accepted as the canon wallpaper by default.",
+      "realismGrade": "B-candidate",
+      "decision": "evaluation-only",
+      "notes": "The asset page describes a worn cement surface. Do not substitute it for patterned wallpaper without visual approval."
+    },
+    {
+      "id": "polyhaven-beige-wall-002",
+      "name": "Beige Wall 002",
+      "provider": "polyhaven",
+      "providerAssetId": "beige_wall_002",
+      "sourcePage": "https://polyhaven.com/a/beige_wall_002",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/our-api",
+      "assetKind": "material",
+      "resolution": "2K",
+      "intendedLevels": [
+        "Level 0 (comparison only)"
+      ],
+      "intendedUse": "Comparison for subtle plaster grain only; not a replacement for the yellow wallpaper.",
+      "realismGrade": "B-candidate",
+      "decision": "evaluation-only",
+      "notes": "Poly Haven lists it as painted plaster with a rough, granular surface."
+    },
+    {
+      "id": "polyhaven-decrepit-wallpaper",
+      "name": "Decrepit Wallpaper",
+      "provider": "polyhaven",
+      "providerAssetId": "decrepit_wallpaper",
+      "sourcePage": "https://polyhaven.com/a/decrepit_wallpaper",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/our-api",
+      "assetKind": "material",
+      "resolution": "2K",
+      "intendedLevels": [
+        "Level 0 (localized damage comparison only)",
+        "other damaged interiors when lore-appropriate"
+      ],
+      "intendedUse": "Localized peeling/damaged wall comparison, not the normal Level 0 wallpaper.",
+      "realismGrade": "B-candidate",
+      "decision": "evaluation-only",
+      "notes": "Use sparingly; visual damage must match the intended environment and level state."
+    },
+    {
+      "id": "polyhaven-modular-industrial-pipes-01",
+      "name": "Modular Industrial Pipes 01",
+      "provider": "polyhaven",
+      "providerAssetId": "modular_industrial_pipes_01",
+      "sourcePage": "https://polyhaven.com/a/modular_industrial_pipes_01",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/our-api",
+      "assetKind": "model",
+      "resolution": "2K",
+      "intendedLevels": [
+        "industrial levels only; assign after lore review"
+      ],
+      "intendedUse": "Industrial pipe kit; not for indiscriminate placement in Level 0.",
+      "reportedTriangles": 12000,
+      "reportedHeight": "approximately 2 m",
+      "realismGrade": "B-candidate",
+      "decision": "later-pack",
+      "notes": "Inspect glTF contents, UVs, texture channels, scale and draw-call impact after download.",
+      "format": "glTF with API-listed dependencies"
+    },
+    {
+      "id": "polyhaven-modular-electric-cables",
+      "name": "Modular Electric Cables",
+      "provider": "polyhaven",
+      "providerAssetId": "modular_electric_cables",
+      "sourcePage": "https://polyhaven.com/a/modular_electric_cables",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/our-api",
+      "assetKind": "model",
+      "resolution": "2K",
+      "intendedLevels": [
+        "industrial/utility levels only; assign after lore review"
+      ],
+      "intendedUse": "Industrial wiring, junction boxes and connectors; not for indiscriminate placement in Level 0.",
+      "reportedTriangles": 42000,
+      "reportedWidth": "approximately 2.1 m",
+      "realismGrade": "B-candidate",
+      "decision": "later-pack",
+      "notes": "Inspect glTF contents, UVs, texture channels, scale and draw-call impact after download.",
+      "format": "glTF with API-listed dependencies"
+    }
+  ]
+}
