@@ -687,9 +687,15 @@ def build_crate():
     lid["lore_reference"] = "https://backrooms-wiki.wikidot.com/level-1"
     lid["lid_clearance_per_side_m"] = LID_CLEARANCE
 
-    # Rapier receives five thin body colliders: one interior floor panel and
-    # one collider for each framed wall. The wall boxes cover the frame rails,
-    # posts and recessed plywood face without filling the crate interior.
+    # Rapier receives five non-overlapping body colliders: one interior base
+    # panel and four wall shells. Each wall shell spans the 24 mm frame member
+    # plus the 12 mm recessed plywood panel. Side-wall colliders are trimmed
+    # between the front/back shells, so the corners meet without double-thick
+    # collision volumes. The crate interior remains empty.
+    wall_shell_thickness = FRAME_WIDTH + BOARD
+    side_wall_length = DEPTH - 2 * wall_shell_thickness
+    if side_wall_length <= 0:
+        raise ValueError("Crate depth is too small for the framed wall collider layout.")
     collider_boxes = [
         {
             "name": "base_panel",
@@ -698,23 +704,23 @@ def build_crate():
         },
         {
             "name": "front_wall",
-            "center": [0.0, -half_d + FRAME_WIDTH / 2, body_height / 2],
-            "size": [WIDTH, FRAME_WIDTH, body_height],
+            "center": [0.0, -half_d + wall_shell_thickness / 2, body_height / 2],
+            "size": [WIDTH, wall_shell_thickness, body_height],
         },
         {
             "name": "back_wall",
-            "center": [0.0, half_d - FRAME_WIDTH / 2, body_height / 2],
-            "size": [WIDTH, FRAME_WIDTH, body_height],
+            "center": [0.0, half_d - wall_shell_thickness / 2, body_height / 2],
+            "size": [WIDTH, wall_shell_thickness, body_height],
         },
         {
             "name": "left_wall",
-            "center": [-half_w + FRAME_WIDTH / 2, 0.0, body_height / 2],
-            "size": [FRAME_WIDTH, DEPTH, body_height],
+            "center": [-half_w + wall_shell_thickness / 2, 0.0, body_height / 2],
+            "size": [wall_shell_thickness, side_wall_length, body_height],
         },
         {
             "name": "right_wall",
-            "center": [half_w - FRAME_WIDTH / 2, 0.0, body_height / 2],
-            "size": [FRAME_WIDTH, DEPTH, body_height],
+            "center": [half_w - wall_shell_thickness / 2, 0.0, body_height / 2],
+            "size": [wall_shell_thickness, side_wall_length, body_height],
         },
     ]
     # Collider transforms must use the same basis and units as the exported
@@ -750,6 +756,10 @@ def build_crate():
             "node": "Level1_Featureless_Crate_Body",
             "origin": "bottom_center",
             "shape": "compound",
+            "frame_member_width_m": FRAME_WIDTH,
+            "plywood_panel_thickness_m": BOARD,
+            "wall_shell_thickness_m": wall_shell_thickness,
+            "collider_corner_policy": "front/back shells own full width; side shells are trimmed between them",
             "colliders": gltf_body_colliders,
         },
         "lid": {
