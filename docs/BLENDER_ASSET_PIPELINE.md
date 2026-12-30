@@ -38,20 +38,22 @@ Optional environment variables:
     CRATE_BLEND_OUTPUT=public/assets/level-1/generated/level1_featureless_crate.blend
     CRATE_PREVIEW_OUTPUT=public/assets/level-1/generated/level1_featureless_crate_preview.png
     CRATE_OPEN_PREVIEW_OUTPUT=public/assets/level-1/generated/level1_featureless_crate_open_preview.png
+    CRATE_CONTEXT_PREVIEW_OUTPUT=public/assets/level-1/generated/level1_featureless_crate_floor_context.png
     CRATE_TEXTURE_DIR=public/assets/level-1/wooden_planks
+    CRATE_CONCRETE_TEXTURE_DIR=public/assets/level-1/concrete_floor_worn_001
     CRATE_WIDTH=0.60
     CRATE_DEPTH=0.45
     CRATE_HEIGHT=0.40
 
-The script saves an editable .blend source file, a GLB export, a 1200 × 1200 closed-crate studio preview and a second open-lid inspection view. The `Blender crate build and render validation` workflow executes the generator in headless Blender, checks the GLB header and both preview dimensions, and uploads all four outputs as a downloadable GitHub Actions artifact. Generated binary outputs are deliberately not committed to the source branch until visual review approves them.
+The script saves an editable .blend source file, a GLB export, a 1200 × 1200 closed-crate studio preview, an open-lid inspection view and a third context preview placing the crate on the repository's actual CC0 Concrete Floor Worn 001 surface. The floor is preview-only staging and is never included in the exported crate GLB. The `Blender crate build and render validation` workflow executes the generator in headless Blender, validates the GLB scene graph, mesh attributes, PBR texture embedding and lid contact plane, checks all three preview dimensions, and uploads the five outputs plus a machine-readable validation report as a GitHub Actions artifact. Generated binary outputs are deliberately not committed to the source branch until visual review approves them.
 
-### Required review before game integration
+### Automated GLB validation\n\nRun the exported-asset validator independently with:\n\n    python tools/blender/validate_crate_glb.py --input path/to/level1_featureless_crate.glb --report path/to/validation.json\n\nThe validator checks the GLB 2.0 container, embedded buffer/image data, exact body/lid nodes and meshes, required vertex attributes, triangle index topology, shared PBR material maps, the baked PNG albedo, and the lid/body contact plane after the glTF Y-up export transform.\n\n### Required review before game integration
 
-1. Inspect both automated studio PNGs (closed and lid-removed views), then open the .blend source or import the GLB into Blender and inspect the body/lid separation.
-2. Verify dimensions and floor placement using the metric scene units. The generator checks body bounds, lid bounds and the wall/lid contact plane before export.
+1. Inspect all three automated PNGs (closed studio, lid-removed and concrete-floor context), then open the .blend source or import the GLB into Blender and inspect the body/lid separation.
+2. Verify dimensions and floor placement using the metric scene units. The generator checks body bounds, lid bounds and the wall/lid contact plane before export; a separate standard-library validator checks the exported GLB node graph and contact plane.
 3. Inspect UV islands and wood grain direction; avoid obvious repeated or stretched grain.
 4. Confirm the PBR maps are assigned correctly. The studio preview should show restrained, low-saturation worn timber; reject a pale, glossy, varnished, ornate or freshly manufactured appearance.
-5. Inspect the crate in Level 1 lighting, not only in a neutral studio render.
+5. Inspect the concrete-floor context view as a material sanity check, then inspect the crate in actual Level 1 lighting rather than treating either preview as final in-game approval.
 6. Measure triangle count, draw calls, texture memory and collider cost in the target runtime.
 7. The Blender source writes compound collider panel dimensions and local positions into body metadata; translate those into separate Rapier colliders and a lid collider. Do not use one solid box collider that fills the crate interior or use render-mesh collision by default.
 8. Confirm lid interaction and physical behavior in the actual game before production approval.
