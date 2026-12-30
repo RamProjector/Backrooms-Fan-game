@@ -551,7 +551,7 @@ def build_panel():
         export_materials="EXPORT",
         export_texcoords=True,
         export_normals=True,
-        export_tangents=True,
+        export_tangents=False,
         export_yup=True,
     )
 
@@ -581,7 +581,7 @@ def build_panel():
                 {
                     "shape": "cuboid",
                     "center_m": [DOOR_WIDTH / 2, 0.0, 0.0045],
-                    "half_extents_m": [DOOR_WIDTH / 2 + 0.003, DOOR_HEIGHT / 2, 0.0135],
+                    "half_extents_m": [DOOR_WIDTH / 2 + 0.0035, DOOR_HEIGHT / 2, 0.0135],
                 }
             ],
             "note": "Door collider is local to the door pivot and must rotate with its rigid body.",
