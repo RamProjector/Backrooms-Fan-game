@@ -148,7 +148,7 @@ The kit contains metal and PVC parts, fittings and valves. Select only individua
 - Required maps: 2K JPG AO, ARM, diffuse, displacement, OpenGL normal and roughness.
 - Intended use: worn grey floor candidate for Level 1 halls; actual puddles and water behavior remain separate systems.
 
-### Concrete Wall 008 — Poly Haven (queued)
+### Concrete Wall 008 — Poly Haven (acquired, pending in-engine approval)
 
 - Source: https://polyhaven.com/a/concrete_wall_008
 - Official API: `https://api.polyhaven.com/info/concrete_wall_008` and `https://api.polyhaven.com/files/concrete_wall_008`.
