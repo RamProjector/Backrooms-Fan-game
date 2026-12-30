@@ -557,7 +557,7 @@ def build_crate():
     }
     COLLIDER_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     COLLIDER_OUTPUT.write_text(
-        json.dumps(collider_data, indent=2) + "\\n",
+        json.dumps(collider_data, indent=2) + "\n",
         encoding="utf-8",
     )
 
