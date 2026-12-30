@@ -720,15 +720,24 @@ def build_crate():
     lid.rotation_euler = (0.0, 0.0, 0.0)
     for obj in studio.objects:
         if obj.type == "LIGHT" and obj.name.startswith("Studio_"):
-            obj.hide_render = True
+            if obj.name == "Studio_Key_Softbox":
+                obj.data.energy = 38
+                obj.data.color = (0.88, 0.92, 1.0)
+                obj.hide_render = False
+            elif obj.name == "Studio_Fill_Softbox":
+                obj.data.energy = 52
+                obj.data.color = (0.82, 0.88, 1.0)
+                obj.hide_render = False
+            else:
+                obj.hide_render = True
 
     bpy.ops.object.light_add(type="AREA", location=(0.0, -0.05, 2.15))
     context_light = bpy.context.object
     context_light.name = "Preview_Only_Level1_Overhead_Area_Light"
-    context_light.data.energy = 165
+    context_light.data.energy = 380
     context_light.data.shape = "RECTANGLE"
-    context_light.data.size = 0.75
-    context_light.data.size_y = 0.12
+    context_light.data.size = 0.85
+    context_light.data.size_y = 0.16
     context_light.data.color = (0.82, 0.88, 1.0)
     context_target = Vector((0.0, 0.05, 0.15))
     context_light.rotation_euler = (
@@ -738,12 +747,12 @@ def build_crate():
         old_collection.objects.unlink(context_light)
     studio.objects.link(context_light)
     context_light["preview_only"] = True
-    context_light["note"] = "Neutral/cool overhead stress light; not a canon-specific lighting specification."
+    context_light["note"] = "Dominant cool overhead key with restrained front fills; preview stress lighting, not a canon-specific lighting specification."
 
     world_background = scene.world.node_tree.nodes.get("Background")
-    world_background.inputs["Color"].default_value = (0.12, 0.13, 0.14, 1.0)
-    world_background.inputs["Strength"].default_value = 0.10
-    scene.view_settings.exposure = -0.55
+    world_background.inputs["Color"].default_value = (0.15, 0.16, 0.17, 1.0)
+    world_background.inputs["Strength"].default_value = 0.16
+    scene.view_settings.exposure = -0.35
 
     scene.camera.location = (1.45, -2.15, 1.05)
     target = Vector((0.0, 0.0, HEIGHT * 0.36))
