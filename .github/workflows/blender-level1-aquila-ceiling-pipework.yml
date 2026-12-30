@@ -94,16 +94,6 @@ jobs:
           tar -xJf "/tmp/$archive" -C /opt/blender --strip-components=1
           /opt/blender/blender --version | head -n 3
 
-      - name: Rebuild editable Blender project and GLB from source
-        env:
-          LIBGL_ALWAYS_SOFTWARE: '1'
-          BLENDER_USER_CONFIG: /tmp/blender-user-config
-        run: |
-          mkdir -p artifacts
-          xvfb-run -a /opt/blender/blender \
-            --background --factory-startup \
-            --python tools/blender/create_level1_aquila_ceiling_pipework.py
-
       - name: Generate Poly Haven source-kit assembly variant
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
@@ -113,58 +103,38 @@ jobs:
             --background --factory-startup \
             --python tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py
 
-      - name: Validate freshly generated model, colliders and previews
+      - name: Validate generated source-kit files and inspection renders
         run: |
           set -euo pipefail
-          python tools/blender/validate_level1_aquila_ceiling_pipework.py \
-            --input artifacts/level1_aquila_ceiling_pipework.glb \
-            --colliders artifacts/level1_aquila_ceiling_pipework_colliders.json \
-            --report artifacts/level1_aquila_ceiling_pipework_validation.json
           python - <<'PY'
           import struct
           from pathlib import Path
           root = Path('artifacts')
-          names = [
-              'level1_aquila_ceiling_pipework.blend',
-              'level1_aquila_ceiling_pipework.glb',
-              'level1_aquila_ceiling_pipework_preview.png',
-              'level1_aquila_ceiling_pipework_detail.png',
-              'level1_aquila_ceiling_pipework_colliders.json',
-              'level1_aquila_ceiling_pipework_metadata.json',
-              'level1_aquila_ceiling_pipework_validation.json',
+          required = [
+              'level1_aquila_ceiling_pipework_polyhaven.blend',
+              'level1_aquila_ceiling_pipework_polyhaven.glb',
+              'level1_aquila_ceiling_pipework_polyhaven_colliders.json',
+              'level1_aquila_ceiling_pipework_polyhaven_metadata.json',
+              'level1_aquila_ceiling_pipework_polyhaven_preview.png',
+              'level1_aquila_ceiling_pipework_polyhaven_detail.png',
           ]
-          for name in names:
+          for name in required:
               path = root / name
               if not path.is_file() or path.stat().st_size == 0:
-                  raise SystemExit(f'Missing or empty build output: {path}')
-          for name in names[2:4]:
+                  raise SystemExit(f'Missing or empty source-kit output: {path}')
+          for name in required[-2:]:
               with (root / name).open('rb') as stream:
                   header = stream.read(24)
               if header[:8] != b'\x89PNG\r\n\x1a\n':
-                  raise SystemExit(f'Invalid PNG signature: {name}')
+                  raise SystemExit(f'Invalid inspection PNG: {name}')
               width, height = struct.unpack('>II', header[16:24])
               if width < 1200 or height < 900:
-                  raise SystemExit(f'Inspection render too small: {name} {width}x{height}')
-          poly = Path('artifacts/level1_aquila_ceiling_pipework_polyhaven_preview.png')
-          detail = Path('artifacts/level1_aquila_ceiling_pipework_polyhaven_detail.png')
-          for path in (poly, detail):
-              if not path.is_file() or path.stat().st_size == 0:
-                  raise SystemExit(f'Missing Poly Haven inspection render: {path}')
-              with path.open('rb') as stream: header = stream.read(24)
-              if header[:8] != b'\\x89PNG\\r\\n\\x1a\\n':
-              if header[:8] != b'\x89PNG\r\n\x1a\n':
-              width, height = struct.unpack('>II', header[16:24])
-              if width < 1200 or height < 900:
-                  raise SystemExit(f'Poly Haven preview too small: {path.name} {width}x{height}')
-          print('Fresh Blender build, both GLBs, collider sidecars and inspection renders passed.')
+                  raise SystemExit(f'Inspection PNG too small: {name} {width}x{height}')
+          print('Sourced Blender project, GLB, sidecar and full-resolution previews exist.')
           PY
 
-      - name: Validate Poly Haven source-kit model and PBR payload
-        run: |
-          python tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py \
-            --input artifacts/level1_aquila_ceiling_pipework_polyhaven.glb \
-            --colliders artifacts/level1_aquila_ceiling_pipework_polyhaven_colliders.json \
-            --report artifacts/level1_aquila_ceiling_pipework_polyhaven_validation.json
+      - name: Validate Poly Haven source-kit model and embedded PBR payload
+        run: python tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py --input artifacts/level1_aquila_ceiling_pipework_polyhaven.glb --colliders artifacts/level1_aquila_ceiling_pipework_polyhaven_colliders.json --report artifacts/level1_aquila_ceiling_pipework_polyhaven_validation.json
 
       - name: Publish the validated Poly Haven candidate and manifest hashes
         env:
