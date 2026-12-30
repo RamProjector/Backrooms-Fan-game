@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: blender-electrical-panel-\${{ github.ref }}
+  group: blender-electrical-panel-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -31,7 +31,7 @@ jobs:
       - name: Check out pull-request branch
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.head_ref || github.ref_name }}
+          ref: ${{ github.head_ref || github.ref_name }}
           fetch-depth: 1
 
       - name: Install Blender runtime libraries and virtual display
@@ -48,23 +48,23 @@ jobs:
           BLENDER_VERSION: '4.5.17'
         run: |
           set -euo pipefail
-          archive="blender-\${BLENDER_VERSION}-linux-x64.tar.xz"
-          url="https://download.blender.org/release/Blender4.5/\${archive}"
-          curl --fail --location --retry 4 --retry-delay 3 "$url" -o "/tmp/\${archive}"
+          archive="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          url="https://download.blender.org/release/Blender4.5/${archive}"
+          curl --fail --location --retry 4 --retry-delay 3 "$url" -o "/tmp/${archive}"
           mkdir -p /opt/blender
-          tar -xJf "/tmp/\${archive}" -C /opt/blender --strip-components=1
+          tar -xJf "/tmp/${archive}" -C /opt/blender --strip-components=1
           /opt/blender/blender --version | head -n 3
 
       - name: Generate editable Blender source, GLB and wall-context renders
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           BLENDER_USER_CONFIG: /tmp/blender-user-config
-          PANEL_OUTPUT: \${{ github.workspace }}/artifacts/level1_electrical_panel.glb
-          PANEL_BLEND_OUTPUT: \${{ github.workspace }}/artifacts/level1_electrical_panel.blend
-          PANEL_CLOSED_PREVIEW: \${{ github.workspace }}/artifacts/level1_electrical_panel_closed.png
-          PANEL_OPEN_PREVIEW: \${{ github.workspace }}/artifacts/level1_electrical_panel_open.png
-          PANEL_COLLIDER_OUTPUT: \${{ github.workspace }}/artifacts/level1_electrical_panel_colliders.json
-          PANEL_WALL_TEXTURE_DIR: \${{ github.workspace }}/public/assets/level-1/concrete_wall_008
+          PANEL_OUTPUT: ${{ github.workspace }}/artifacts/level1_electrical_panel.glb
+          PANEL_BLEND_OUTPUT: ${{ github.workspace }}/artifacts/level1_electrical_panel.blend
+          PANEL_CLOSED_PREVIEW: ${{ github.workspace }}/artifacts/level1_electrical_panel_closed.png
+          PANEL_OPEN_PREVIEW: ${{ github.workspace }}/artifacts/level1_electrical_panel_open.png
+          PANEL_COLLIDER_OUTPUT: ${{ github.workspace }}/artifacts/level1_electrical_panel_colliders.json
+          PANEL_WALL_TEXTURE_DIR: ${{ github.workspace }}/public/assets/level-1/concrete_wall_008
         run: |
           set -euo pipefail
           mkdir -p artifacts
