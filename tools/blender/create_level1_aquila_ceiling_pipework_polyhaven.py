@@ -191,8 +191,12 @@ def build_assembly(source_objects, metal, collection):
     # Main line: 2.0 m section + real T fitting + 0.6 m + 0.4 m + 0.1 m.
     component(source_objects, "AquilaV2_MainRun_200cm", "pipe_thin_200cm_metal",
               (-1.6, y_main, z_main), collection=collection)
+    # The source kit's T is authored upright: its horizontal crossbar sits
+    # 13 cm above the stem origin. Flip it so that crossbar aligns with the
+    # horizontal run while its stem rises toward the ceiling connector.
     component(source_objects, "AquilaV2_MainRun_Tee", "pipe_thin_junction_t_metal",
-              (0.4, y_main, z_main), collection=collection)
+              (0.4, y_main, z_main + 0.13), z_rotation=180.0,
+              rotation_axis="X", collection=collection)
     component(source_objects, "AquilaV2_MainRun_060cm", "pipe_thin_60cm_metal",
               (0.5, y_main, z_main), collection=collection)
     component(source_objects, "AquilaV2_MainRun_040cm", "pipe_thin_40cm_metal",
