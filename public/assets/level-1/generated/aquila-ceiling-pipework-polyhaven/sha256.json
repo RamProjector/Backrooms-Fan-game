@@ -4,39 +4,39 @@
     "sha256": "ee04ae54c39e39a9d11475f27e084c0850a791cdac259ed9252effccd884fb9a"
   },
   "create_level1_aquila_ceiling_pipework_polyhaven.py": {
-    "sizeBytes": 20702,
-    "sha256": "f73e9ef0a0b779b2fb76b655e7b2fedca1566fdfce2f27c239ccf8eadfa80a56"
+    "sizeBytes": 21014,
+    "sha256": "fb2c4cab26d9c440e4fe8184a6d36a9dcd6e26e04d6ea1949333204e3752cbfa"
   },
   "level1_aquila_ceiling_pipework_polyhaven.blend": {
     "sizeBytes": 18306122,
-    "sha256": "bb3ed09fb7c78750b7af39e49eb38a74a5e7ef40cb8512e1b8691e76c9a7aef8"
+    "sha256": "3b24e0b63748224d21697bf5eb841800420b879a044a9eea1830f38aa6ff3f9c"
   },
   "level1_aquila_ceiling_pipework_polyhaven.glb": {
-    "sizeBytes": 9456812,
-    "sha256": "2e79ba4e8b4a6b9fd15bf22de54050af05e393c25945b14743acf26fd5f3a70b"
+    "sizeBytes": 9456852,
+    "sha256": "678854ca73ec22b874a059d1b97ce41cdc605bc2d77bc15322905f9c3bef9b43"
   },
   "level1_aquila_ceiling_pipework_polyhaven_colliders.json": {
     "sizeBytes": 2530,
-    "sha256": "d57b3ba3c2feb71dc556d3b5a5f4cdb346b4bb15cb967f7671fd4a9d4acd710e"
+    "sha256": "c7c155307f60c8105f3b19456aaa7e654c1671a4587d9f6dd145389ed182b1bb"
   },
   "level1_aquila_ceiling_pipework_polyhaven_detail.png": {
-    "sizeBytes": 1628167,
-    "sha256": "48b27a08f79c340121a4ae55d8119bcd74be21a54cb2dc24c37dc95d9b86e524"
+    "sizeBytes": 1618084,
+    "sha256": "b734233adabe0d8b9eaeeaab997dcc8c11704e1a87cdc8478f33b1ea6725c1c9"
   },
   "level1_aquila_ceiling_pipework_polyhaven_metadata.json": {
     "sizeBytes": 1248,
     "sha256": "7c21cb97b9ad902c17f24844b1a72de7d7a8962a382f51d3dd24da1170260d53"
   },
   "level1_aquila_ceiling_pipework_polyhaven_preview.png": {
-    "sizeBytes": 1519632,
-    "sha256": "19296b20200f4f86a7327cf001d56c9db19a127ed9e41d2655953c3a35530a22"
+    "sizeBytes": 1518002,
+    "sha256": "c6e591034f45ff343583124faec0454db7c46d2948516fcc7c6497b48b9bb37e"
   },
   "level1_aquila_ceiling_pipework_polyhaven_validation.json": {
     "sizeBytes": 1361,
-    "sha256": "a22c5cefb212e854340b28d64dbd76efbe24b596e09465b74541ddb3875589fd"
+    "sha256": "dc520627a61f677d2a65326cccae65905d216b2b751c56e6c8745c73d4b5c921"
   },
   "validate_level1_aquila_ceiling_pipework_polyhaven.py": {
-    "sizeBytes": 9847,
-    "sha256": "4bcb7681abcd25ff932ec3b89ce2587d4b397a2290677e3a4f2aafaa37d8de2e"
+    "sizeBytes": 9659,
+    "sha256": "a5adc563de270574c4025f723e1087a92b672ca2491861351a18397a53e007c4"
   }
 }
