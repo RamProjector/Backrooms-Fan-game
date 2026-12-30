@@ -108,7 +108,7 @@ The current Backrooms Wikidot article distinguishes the broad halls from the tig
 
 **Do not treat the asset as production-approved.** The source kit contains many pieces and both metal and PVC variants. Inspect individual mesh bounds, diameters, bends, fittings, valves, bracket/support parts, normal-map orientation, UV scale, draw calls and material response. Choose only small pipe components that fit the halls. Separate water-leak particles, puddle decals, pipe audio and wet-floor gameplay into their own systems; they are not included in this model.
 
-## Level 1 surface candidates (not downloaded yet)
+## Level 1 surface candidates (acquired, pending in-engine approval)
 
 - **Concrete Floor Worn 001** — Poly Haven, CC0; a grey worn slab with scratches, chips and stains, tagged for indoor use. Candidate for Level 1 floors; verify tile repetition, scale and appearance under the halls' lighting: https://polyhaven.com/a/concrete_floor_worn_001.
 - **Concrete Wall 008** — Poly Haven, CC0; weathered concrete/plaster with chipped plaster, cracks, bolt holes and stains. Candidate for wall/pillar variation, not the only wall material: https://polyhaven.com/a/concrete_wall_008.
@@ -163,25 +163,36 @@ The kit contains metal and PVC parts, fittings and valves. Select only individua
 
 The material workflow in `.github/workflows/download-level1-concrete-materials.yml` acquires only the reviewed 2K JPG map set, refuses missing maps or other formats, writes per-file hashes and license metadata, commits the binary files, then records that exact binary commit in the asset manifest. It subsequently runs manifest validation, post-commit SHA-256/provenance verification and the complete offline test suite. These two materials are acquired and SHA-256 verified. Their production approval remains pending until visual, scale, tiling, lighting and performance checks are completed in-engine.
 
-## Level 1 anomalous crates — wooden material candidate
+## Level 1 anomalous crates — Plywood material acquired
 
-The official Level 1 article describes the crates as **featureless wooden boxes**, normally found on shelves or directly on the floor. They may appear behind the wanderer or following a Flickering event, and can disappear when no longer observed. The model asset must not bake those phenomena into its static mesh: appearance/disappearance, contents, opening interaction, resource generation and out-of-sight behavior belong to the later Level 1 gameplay systems.
+The current Level 1 article describes the objects as **featureless wooden boxes**, commonly found on shelves or directly on the floor. It also notes that visible labels/markings in the reference photograph were added by collectors for sorting. The base static mesh therefore remains unmarked. Appearance behind the wanderer, Flickering-triggered appearance, disappearance when unobserved, contents and searching are separate runtime systems; they are not baked into the mesh.
 
-### Wooden Planks — Poly Haven (acquired, pending in-engine approval)
+### Plywood — Poly Haven (acquired, pending in-engine approval)
+
+- Source: https://polyhaven.com/a/plywood
+- Creator: Rob Tuytel.
+- License: CC0 1.0; https://polyhaven.com/license.
+- Format: official 2K JPG PBR maps: AO, ARM, diffuse, displacement, OpenGL normal and roughness.
+- Source surface dimensions: nominally 0.5 m × 0.5 m; Poly Haven lists 41 px/cm at 2K.
+- Location: public/assets/level-1/plywood/.
+- Acquired: 6 files, 19,466,861 bytes. Binary commit: a83cc5a6e694679c5d7f9a189c318eef6fcaef667bddb0965dd9061215f0dce1.
+- Per-file provider MD5, SHA-256, byte counts and download URLs are preserved in asset-metadata.json and tools/assets/asset-manifest.json.
+- Intended use: broad, continuous plywood faces on the plain crate body and removable lid. The model uses this smooth, low-sheen surface at its nominal physical UV tile scale.
+- The texture is a material only. It is not a finished crate model.
+
+Workflow: .github/workflows/download-level1-crate-plywood.yml. Request: tools/assets/level1-crate-plywood-request.json. The workflow requests only the official 2K JPG maps, verifies the exact map set and CC0 provenance, records the binary commit in the asset manifest, and runs the post-acquisition hash and test gates.
+
+### Wooden Planks — Poly Haven (acquired, not used on the current crate faces)
 
 - Source: https://polyhaven.com/a/wooden_planks
 - Creator credits: Charlotte Baglioni (Photography), Dario Barresi (Processing).
 - License: CC0 1.0.
-- Material size: 2 m wide at source scale.
-- Requested format: official 2K JPG PBR maps (AO, ARM, diffuse, displacement, OpenGL normal and roughness).
-- Intended use: restrained weathered timber surface for future plain crate geometry.
-- Deliberately not acquired as a finished crate model. Avoid rope handles, brass corners, padlocks, labels, stencils, logos, decorative trim and other authored details not required by the article.
-- Acquired: 6 files, 10,946,096 bytes. Binary commit: df2fa36eaab7ed38499d187bc56d4270350b32944d56bdfe7f053aa5f740a7dc. Exact per-file SHA-256, provider MD5, byte counts and source URLs are in asset-metadata.json and tools/assets/asset-manifest.json.
+- Format: official 2K JPG PBR maps.
+- Location: public/assets/level-1/wooden_planks/.
+- Acquired: 6 files, 10,946,096 bytes. Binary commit: df2fa36eaab7ed38499d187bc56d4270350b32944d56bdfe7f053aa5f740a7dc.
+- Review result: its visible plank seams made the first crate prototype read as stacked boards rather than broad continuous box faces. It remains an acquired material candidate but is not assigned to the current plywood-panel crate.
 
-Workflow: `.github/workflows/download-level1-crate-wood.yml`. It uses the existing Poly Haven 2K material downloader and provenance recorder, but has its own request file so it cannot overwrite or re-download the floor/wall materials.
-
-Source-lore reference: https://backrooms-wiki.wikidot.com/level-1. See the Crates section for their featureless wooden appearance and their anomalous appearance/disappearance behavior.
-
+Source-lore reference: https://backrooms-wiki.wikidot.com/level-1. Keep the crate geometry visually plain; do not add agent-applied labels, red numbering, logos, rope handles, locks, decorative metal corners or unsupported branding.
 ## Level 1 storage shelf candidate — queued for evaluation
 
 ### Steel Frame Shelves 01 — Poly Haven
