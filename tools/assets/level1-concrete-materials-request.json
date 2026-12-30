@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "resolution": "2K",
+  "format": "jpg",
+  "assets": [
+    {
+      "manifestId": "polyhaven-concrete-floor-worn-001",
+      "providerAssetId": "concrete_floor_worn_001",
+      "name": "Concrete Floor Worn 001",
+      "sourcePage": "https://polyhaven.com/a/concrete_floor_worn_001",
+      "license": "CC0 1.0",
+      "targetDirectory": "public/assets/level-1/concrete_floor_worn_001",
+      "requiredMaps": [
+        "ao",
+        "arm",
+        "diff",
+        "disp",
+        "nor_gl",
+        "rough"
+      ],
+      "intendedUse": "Main Level 1 halls floor candidate: grey worn slab with subtle scratches, chips and stains. Evaluate tiling scale, roughness response and puddle integration in-engine; do not use as a substitute for actual wet-floor simulation."
+    },
+    {
+      "manifestId": "polyhaven-concrete-wall-008",
+      "providerAssetId": "concrete_wall_008",
+      "name": "Concrete Wall 008",
+      "sourcePage": "https://polyhaven.com/a/concrete_wall_008",
+      "license": "CC0 1.0",
+      "targetDirectory": "public/assets/level-1/concrete_wall_008",
+      "requiredMaps": [
+        "ao",
+        "arm",
+        "diff",
+        "disp",
+        "nor_gl",
+        "rough"
+      ],
+      "intendedUse": "Level 1 concrete wall and pillar surface candidate: worn concrete/plaster with cracks, bolt holes and stains. Use for selected sectors after assessing repetition and sector-specific variation."
+    }
+  ]
+}

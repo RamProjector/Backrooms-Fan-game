@@ -369,6 +369,68 @@
           "providerMd5": "4e7c0df1fa2fa412cd145ae4907eea52"
         }
       ]
+    },
+    {
+      "id": "polyhaven-concrete-floor-worn-001",
+      "name": "Concrete Floor Worn 001",
+      "provider": "polyhaven",
+      "providerAssetId": "concrete_floor_worn_001",
+      "sourcePage": "https://polyhaven.com/a/concrete_floor_worn_001",
+      "apiInfoEndpoint": "https://api.polyhaven.com/info/concrete_floor_worn_001",
+      "apiFilesEndpoint": "https://api.polyhaven.com/files/concrete_floor_worn_001",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "material",
+      "resolution": "2K JPG PBR maps",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Halls"
+      ],
+      "intendedUse": "Main Level 1 halls floor candidate: grey worn slab with subtle scratches, chips and stains. Evaluate tiling scale, roughness response and puddle integration in-engine; do not use as a substitute for actual wet-floor simulation.",
+      "realismGrade": "B-candidate",
+      "decision": "priority-download",
+      "downloadStatus": "queued-for-acquisition",
+      "assetDirectory": "public/assets/level-1/concrete_floor_worn_001",
+      "requiredMaps": [
+        "ao",
+        "arm",
+        "diff",
+        "disp",
+        "nor_gl",
+        "rough"
+      ],
+      "productionApproval": "pending-in-engine-scale-tiling-lighting-material-response-and-performance-review",
+      "notes": "Acquire only the reviewed 2K JPG map set. This is a surface candidate, not a complete Level 1 environment."
+    },
+    {
+      "id": "polyhaven-concrete-wall-008",
+      "name": "Concrete Wall 008",
+      "provider": "polyhaven",
+      "providerAssetId": "concrete_wall_008",
+      "sourcePage": "https://polyhaven.com/a/concrete_wall_008",
+      "apiInfoEndpoint": "https://api.polyhaven.com/info/concrete_wall_008",
+      "apiFilesEndpoint": "https://api.polyhaven.com/files/concrete_wall_008",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "material",
+      "resolution": "2K JPG PBR maps",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Halls"
+      ],
+      "intendedUse": "Level 1 concrete wall and pillar surface candidate: worn concrete/plaster with cracks, bolt holes and stains. Use for selected sectors after assessing repetition and sector-specific variation.",
+      "realismGrade": "B-candidate",
+      "decision": "priority-download",
+      "downloadStatus": "queued-for-acquisition",
+      "assetDirectory": "public/assets/level-1/concrete_wall_008",
+      "requiredMaps": [
+        "ao",
+        "arm",
+        "diff",
+        "disp",
+        "nor_gl",
+        "rough"
+      ],
+      "productionApproval": "pending-in-engine-scale-tiling-lighting-material-response-and-performance-review",
+      "notes": "Acquire only the reviewed 2K JPG map set. This is a surface candidate, not a complete Level 1 environment."
     }
   ]
 }

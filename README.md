@@ -8,12 +8,13 @@ This GitHub repository is being populated from the prior project workspace in ve
 
 ## Current verified work
 
-- An eight-entry curated asset manifest and offline validator are tracked under `tools/assets/`.
+- An eleven-entry curated asset manifest and offline validator are tracked under `tools/assets/`.
 - GitHub Actions validates the manifest and runs acquisition tests.
 - **Carpet 016** is downloaded from ambientCG and committed under `public/assets/level-0/carpet016/`.
 - **Wallpaper 001 A** is downloaded from ambientCG and committed under `public/assets/level-0/wallpaper001a/`.
 - **Mounted Fluorescent Lights** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-0/mounted_fluorescent_lights/`.
 - **Modular Pipes** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-1/modular_pipes/`, as a candidate source kit for the small overhead pipes described in Level 1's Aquila Sector.
+- **Concrete Floor Worn 001** and **Concrete Wall 008** are queued as distinct Level 1 floor/wall PBR material candidates; their 2K maps are not yet acquired.
 - All four packages have source/license records and per-file SHA-256 checksums.
 - CI re-hashes every acquired file from the committed repository tree and cross-checks the manifest, metadata, and license records.
 - All assets remain pending in-engine approval for scale, tiling, material response, lighting, geometry, and performance.
