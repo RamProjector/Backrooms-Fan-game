@@ -18,13 +18,13 @@ The candidate is modeled from scratch in Blender rather than reusing the acquire
 
 ### Proposed art direction (not canon)
 
-- Overall rack envelope: 1.40 m wide × 0.60 m deep × 2.10 m high.
+- Overall rack envelope: 1.40 m wide × 0.60 m deep × 2.40 m high.
 - Four formed steel C-channel uprights with repeated recessed slot details.
 - Four load-bearing sheet-metal deck pans with low folded retaining lips.
 - Front/rear support beams, side supports, underside stiffeners, small fasteners and a rear X-brace.
 - Muted dark matte powder-coated frame, duller galvanized deck sheets, and sparse localized bare-steel contact scuffs. No chrome/showroom finish or blanket grunge pass.
 - No brand marks, labels, stencils, signage, decorative lights, colorful trim or ornate hardware.
-- Four shelf surfaces at proposed heights 0.12 m, 0.72 m, 1.32 m and 1.92 m, leaving roughly 0.18 m above the top deck.
+- Four shelf surfaces at proposed heights 0.12 m, 0.70 m, 1.28 m and 1.86 m, leaving about 0.14 m above a 0.40 m crate on the top tier.
 - The usable deck dimensions are designed to fit two of the repository's 0.60 × 0.45 × 0.40 m wooden crate candidates side by side, with clearance around the crates.
 
 The two-crate arrangement, all dimensions, C-channel construction, shelf count, retaining lips, slot details, X-brace and paint choice are proposed modeling decisions. They are not specific descriptions from the Wikidot.
