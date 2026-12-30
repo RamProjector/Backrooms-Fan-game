@@ -42,11 +42,12 @@ Optional environment variables:
     CRATE_COLLIDER_OUTPUT=public/assets/level-1/generated/level1_featureless_crate_colliders.json
     CRATE_TEXTURE_DIR=public/assets/level-1/wooden_planks
     CRATE_CONCRETE_TEXTURE_DIR=public/assets/level-1/concrete_floor_worn_001
+    CRATE_CONCRETE_WALL_TEXTURE_DIR=public/assets/level-1/concrete_wall_008
     CRATE_WIDTH=0.60
     CRATE_DEPTH=0.45
     CRATE_HEIGHT=0.40
 
-The script saves an editable .blend source file, a GLB export, three 1200 × 1200 inspection renders (closed, lid-removed and concrete-floor context), and a Rapier collider JSON sidecar. The concrete floor is preview-only staging and is never included in the crate GLB. The `Blender crate build and render validation` workflow executes the generator in headless Blender, validates the GLB scene graph, mesh attributes, embedded PBR maps and lid contact plane, checks all preview dimensions, and verifies the collider sidecar against the exported mesh bounds. It uploads six build outputs plus a machine-readable validation report as a GitHub Actions artifact. Generated binary outputs are deliberately not committed to the source branch until visual review approves them.
+The script saves an editable .blend source file, a GLB export, three 1200 × 1200 inspection renders (closed studio, lid removed, and a Level 1 concrete floor/wall context), and a Rapier collider JSON sidecar. The context preview uses the repository's CC0 Concrete Floor Worn 001 and Concrete Wall 008 PBR candidates, plus a restrained cool overhead stress light. Its floor, wall and light are preview-only staging and are never included in the crate GLB. The wood albedo is darkened and warmed for a less freshly manufactured appearance; the in-game color still requires review under the real level lighting. The `Blender crate build and render validation` workflow executes the generator in headless Blender, validates the GLB scene graph, mesh attributes, embedded PBR maps and lid contact plane, checks all preview dimensions, and verifies the collider sidecar against the exported mesh bounds. It uploads the generated model, editable source, previews, collider sidecar and machine-readable validation report as a GitHub Actions artifact. Generated binary outputs are deliberately not committed to the source branch until visual review approves them.
 
 ### Automated GLB and collider validation
 
@@ -62,11 +63,11 @@ The sidecar is expressed in **glTF Y-up meters**, matching the GLB export coordi
 
 ### Required review before game integration
 
-1. Inspect all three automated PNGs (closed studio, lid-removed and concrete-floor context), then open the .blend source or import the GLB into Blender and inspect the body/lid separation.
+1. Inspect all three automated PNGs (closed studio, lid-removed and concrete floor/wall context), then open the .blend source or import the GLB into Blender and inspect the body/lid separation.
 2. Verify dimensions and floor placement using the metric scene units. The generator checks body bounds, lid bounds and the wall/lid contact plane before export; a separate standard-library validator checks the exported GLB node graph and contact plane.
 3. Inspect UV islands and wood grain direction; avoid obvious repeated or stretched grain.
 4. Confirm the PBR maps are assigned correctly. The studio preview should show restrained, low-saturation worn timber; reject a pale, glossy, varnished, ornate or freshly manufactured appearance.
-5. Inspect the concrete-floor context view as a material sanity check, then inspect the crate in actual Level 1 lighting rather than treating either preview as final in-game approval.
+5. Inspect the concrete floor/wall context view under the cool overhead stress light as a material sanity check, then inspect the crate in actual Level 1 lighting rather than treating either preview as final in-game approval.
 6. Measure triangle count, draw calls, texture memory and collider cost in the target runtime.
 7. Use the generated Rapier sidecar to create five body panel colliders and one separate lid collider. Preserve the glTF Y-up coordinate convention and the empty crate interior; do not use one solid box collider that fills the interior or render-mesh collision by default.
 8. Confirm lid interaction and physical behavior in the actual game before production approval.
