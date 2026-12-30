@@ -1,0 +1,22 @@
+{
+  "glbBytes": 1877072,
+  "nodes": 6,
+  "meshes": 4,
+  "pipeworkNodes": [
+    "Pipework_Aquila_|_aged_brass_fasteners",
+    "Pipework_Aquila_|_aged_galvanized_steel",
+    "Pipework_Aquila_|_darkened_fittings",
+    "Pipework_Aquila_|_muted_service-pipe_enamel"
+  ],
+  "materials": 4,
+  "triangles": 32888,
+  "colliders": 7,
+  "leakAnchors": 1,
+  "pbrMaterials": [
+    "Aquila | aged brass fasteners",
+    "Aquila | aged galvanized steel",
+    "Aquila | darkened fittings",
+    "Aquila | muted service-pipe enamel"
+  ],
+  "validation": "passed"
+}

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "glTF Y-up",
+  "units": "meters",
+  "bodyType": "fixed",
+  "asset": "Level 1 Aquila Sector ceiling pipework candidate",
+  "colliders": [
+    {
+      "name": "PipeRun_1",
+      "shape": "cuboid",
+      "center": [
+        0.0,
+        0.005,
+        0.19
+      ],
+      "halfExtents": [
+        1.48,
+        0.0312,
+        0.0312
+      ],
+      "purpose": "conservative static collision proxy for the straight pipe run"
+    },
+    {
+      "name": "PipeRun_2",
+      "shape": "cuboid",
+      "center": [
+        0.0,
+        -0.075,
+        -0.19
+      ],
+      "halfExtents": [
+        1.48,
+        0.0216,
+        0.0216
+      ],
+      "purpose": "conservative static collision proxy for the straight pipe run"
+    },
+    {
+      "name": "SupportStation_1",
+      "shape": "cuboid",
+      "center": [
+        -1.3,
+        0.17,
+        -0.0
+      ],
+      "halfExtents": [
+        0.028,
+        0.018,
+        0.34
+      ],
+      "purpose": "support channel and clamp collision proxy"
+    },
+    {
+      "name": "SupportStation_2",
+      "shape": "cuboid",
+      "center": [
+        -0.65,
+        0.17,
+        -0.0
+      ],
+      "halfExtents": [
+        0.028,
+        0.018,
+        0.34
+      ],
+      "purpose": "support channel and clamp collision proxy"
+    },
+    {
+      "name": "SupportStation_3",
+      "shape": "cuboid",
+      "center": [
+        0.0,
+        0.17,
+        -0.0
+      ],
+      "halfExtents": [
+        0.028,
+        0.018,
+        0.34
+      ],
+      "purpose": "support channel and clamp collision proxy"
+    },
+    {
+      "name": "SupportStation_4",
+      "shape": "cuboid",
+      "center": [
+        0.65,
+        0.17,
+        -0.0
+      ],
+      "halfExtents": [
+        0.028,
+        0.018,
+        0.34
+      ],
+      "purpose": "support channel and clamp collision proxy"
+    },
+    {
+      "name": "SupportStation_5",
+      "shape": "cuboid",
+      "center": [
+        1.3,
+        0.17,
+        -0.0
+      ],
+      "halfExtents": [
+        0.028,
+        0.018,
+        0.34
+      ],
+      "purpose": "support channel and clamp collision proxy"
+    }
+  ],
+  "anchors": [
+    {
+      "node": "LeakAnchor_Aquila_01",
+      "role": "water_leak_emitter_anchor",
+      "position": [
+        0.43,
+        -0.155,
+        0.19
+      ],
+      "enabledByDefault": false,
+      "note": "Anchor only; no water simulation or particle effect is included in this asset."
+    }
+  ],
+  "integrationNotes": [
+    "Create a fixed Rapier rigid body for the pipework module.",
+    "These simplified cuboids are conservative collision proxies, not detailed pipe-surface colliders.",
+    "The leak anchor is a named node for future runtime VFX; it does not activate itself."
+  ]
+}
