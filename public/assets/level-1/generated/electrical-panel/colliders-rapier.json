@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "asset": "level1_electrical_panel",
+  "coordinate_system": "glTF Y-up",
+  "units": "meters",
+  "rapier_dimensions": "half-extents; pass directly to ColliderDesc.cuboid(hx, hy, hz)",
+  "cabinet": {
+    "node": "Level1_Electrical_Panel_Cabinet",
+    "origin": "bottom_center_back",
+    "colliders": [
+      {
+        "shape": "cuboid",
+        "center_m": [
+          0.0,
+          0.31,
+          0.096
+        ],
+        "half_extents_m": [
+          0.24,
+          0.31,
+          0.096
+        ]
+      }
+    ]
+  },
+  "door": {
+    "node": "Level1_Electrical_Panel_Door",
+    "origin": "left_hinge_axis",
+    "colliders": [
+      {
+        "shape": "cuboid",
+        "center_m": [
+          0.22940000891685486,
+          0.0,
+          0.0019999975338578224
+        ],
+        "half_extents_m": [
+          0.23460000348091126,
+          0.3029999990463257,
+          0.018000005416572096
+        ],
+        "mesh_bounds_padding_m": 0.002
+      }
+    ],
+    "note": "Door collider is local to the door pivot and must rotate with its rigid body.",
+    "collision_filter": "Disable contacts between this door and its owning cabinet; retain world contacts."
+  }
+}

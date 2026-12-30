@@ -591,6 +591,140 @@
           "providerMd5": "352a474f0ddb002fe1b02d61c48d68ea"
         }
       ]
+    },
+    {
+      "id": "polyhaven-level1-steel-frame-shelves-01",
+      "name": "Steel Frame Shelves 01",
+      "provider": "polyhaven",
+      "providerAssetId": "steel_frame_shelves_01",
+      "sourcePage": "https://polyhaven.com/a/steel_frame_shelves_01",
+      "apiInfoEndpoint": "https://api.polyhaven.com/info/steel_frame_shelves_01",
+      "apiFilesEndpoint": "https://api.polyhaven.com/files/steel_frame_shelves_01",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "model",
+      "resolution": "2K glTF",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Halls - optional crate storage"
+      ],
+      "intendedUse": "Optional shelving candidate for crates in Level 1 Halls. The source model is tagged clean/modern and may not fit the worn, abandoned Halls atmosphere. Inspect frame finish, plank finish, fasteners, dimensions, shelf spacing, material roughness and scale in the actual game. Reject it if it looks new, commercial or too contemporary. This asset is evaluation-only, not canon-required.",
+      "realismGrade": "B-candidate",
+      "decision": "evaluation-only",
+      "downloadStatus": "acquired-and-sha256-verified",
+      "assetDirectory": "public/assets/level-1/steel_frame_shelves_01",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md",
+      "productionApproval": "pending-in-engine-style-scale-material-lighting-and-performance-review",
+      "notes": "CC0 model by James Ray Cock. Poly Haven lists 2.1m height and ~4K triangles; tagged clean/modern. Optional shelf candidate only; may be rejected after visual review.",
+      "downloadedAtUtc": "2026-12-30T07:50:24.678874+00:00",
+      "downloadedBytes": 5568913,
+      "binaryAssetCommit": "039c38145ac4e1fa3828aa0379bcf180709ddcd41f1dce72301c4ee3ec3e186a",
+      "committedFiles": [
+        {
+          "path": "steel_frame_shelves_01_2k.gltf",
+          "sizeBytes": 2766,
+          "sha256": "42c992b86966deace163e701fb45df82743d42716eefbedb533e550bcc879b6b",
+          "providerMd5": "75cffab01808b3218eef160fe5a64f55"
+        },
+        {
+          "path": "textures/steel_frame_shelves_01_diff_2k.jpg",
+          "sizeBytes": 1679686,
+          "sha256": "f13b689662757c99dce62503fa98baa54d5c8aec1597fce1ab7c5b8d5a77f721",
+          "providerMd5": "fe1269a8e9cdbe3bd7359269c5f56510"
+        },
+        {
+          "path": "textures/steel_frame_shelves_01_nor_gl_2k.jpg",
+          "sizeBytes": 1350248,
+          "sha256": "bb5db1bdc40938b7f949d773ffdf4c7d2d8319b285ab291173676114ddb91c7b",
+          "providerMd5": "120ff0ce33e1c82f08a8810996033472"
+        },
+        {
+          "path": "steel_frame_shelves_01.bin",
+          "sizeBytes": 142312,
+          "sha256": "306d7e72d12a5d3047b8a189f8d0add51075eaf7f51f935286fda4e1c16dd066",
+          "providerMd5": "5728ceb7ff0d9b0b5ba5e7ef970aced9"
+        },
+        {
+          "path": "textures/steel_frame_shelves_01_arm_2k.jpg",
+          "sizeBytes": 2393901,
+          "sha256": "6aeca77df7c022bec768212cba95011ce4fc67555c5e039e22542db171492a4f",
+          "providerMd5": "08fb268ae9d50baac81cd5e90cc89c3e"
+        }
+      ]
+    },
+    {
+      "id": "polyhaven-level1-crate-plywood",
+      "name": "Plywood",
+      "provider": "polyhaven",
+      "providerAssetId": "plywood",
+      "sourcePage": "https://polyhaven.com/a/plywood",
+      "apiInfoEndpoint": "https://api.polyhaven.com/info/plywood",
+      "apiFilesEndpoint": "https://api.polyhaven.com/files/plywood",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "material",
+      "resolution": "2K JPG PBR maps",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Halls - Crates"
+      ],
+      "intendedUse": "Primary continuous plywood surface candidate for broad, plain crate faces and a fitted lid. Pair it with restrained wood perimeter rails/corner battens based on the Wikidot crate reference. The texture is a material candidate, not a finished crate model.",
+      "realismGrade": "B-candidate",
+      "decision": "priority-download",
+      "downloadStatus": "acquired-and-sha256-verified",
+      "assetDirectory": "public/assets/level-1/plywood",
+      "requiredMaps": [
+        "ao",
+        "arm",
+        "diff",
+        "disp",
+        "nor_gl",
+        "rough"
+      ],
+      "productionApproval": "pending-in-engine-crate-geometry-grain-scale-lighting-material-response-and-performance-review",
+      "notes": "Poly Haven describes this CC0 plywood material as smooth, even, continuous linear grain, a low-sheen raw wood surface, nominal 0.5 m width, 2K option 41 px/cm; author Rob Tuytel. Select it to avoid the repeated horizontal plank seams in the first crate prototype. Verify actual map response and UV scale in Blender and Three.js before production approval.",
+      "downloadedAtUtc": "2026-12-30T09:37:21.839055+00:00",
+      "downloadedBytes": 19466861,
+      "binaryAssetCommit": "a83cc5a6e694679c5d7f9a189c318eef6fcaef667bddb0965dd9061215f0dce1",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md",
+      "committedFiles": [
+        {
+          "path": "plywood_ao_2k.jpg",
+          "sizeBytes": 3215322,
+          "sha256": "27477f84543c9234a20364619bf389ea5d278ae225dca0ffcb05379fea4818b6",
+          "providerMd5": "bc42a0dc48b9c427d119629da4c3514b"
+        },
+        {
+          "path": "plywood_arm_2k.jpg",
+          "sizeBytes": 4039721,
+          "sha256": "d3f2901628fd8532ad9580b87ed5218072826786ecc118610f79c0e1a42341da",
+          "providerMd5": "c677803e975a837f4611b7237abbcd6f"
+        },
+        {
+          "path": "plywood_diff_2k.jpg",
+          "sizeBytes": 4009658,
+          "sha256": "050a15a796413b91c9cd5ca026dd3c4df83746bb1103ae14ae91503577dead8c",
+          "providerMd5": "ce20176e90b0984ca7dec366832e8198"
+        },
+        {
+          "path": "plywood_disp_2k.jpg",
+          "sizeBytes": 2050091,
+          "sha256": "430acfebe624e111516ed598ae53da0bc93c198e010c781fc166c158e2a75627",
+          "providerMd5": "2c4a128b4aefb0fa6b27f24a2331953c"
+        },
+        {
+          "path": "plywood_nor_gl_2k.jpg",
+          "sizeBytes": 2836023,
+          "sha256": "2391dbe49aaecd6584d12731d4470bf91ba33b5c7f05c78ec5900fcae28f0310",
+          "providerMd5": "ed5dbe559ec897ff2c744fca23f98152"
+        },
+        {
+          "path": "plywood_rough_2k.jpg",
+          "sizeBytes": 3316046,
+          "sha256": "bfd6947bca45a306f8c29add227c5eb9c7903d0cf1e72ce114483eb75305aa74",
+          "providerMd5": "e2a088861afd9580f3695ee0c25abf46"
+        }
+      ]
     }
   ]
 }

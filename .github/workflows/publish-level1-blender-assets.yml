@@ -1,0 +1,375 @@
+name: Publish Level 1 Blender-authored asset candidates
+
+on:
+  push:
+    branches:
+      - assets/level1-storage-shelves
+    paths:
+      - '.github/workflows/publish-level1-blender-assets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-level1-blender-assets-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-validate-and-commit:
+    name: Build, validate and commit original Level 1 models
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Configure SHA-256 Git object format before checkout
+        run: git config --global init.defaultObjectFormat sha256
+
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+
+      - name: Record exact source revision used for this build
+        run: echo "SOURCE_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Install Blender runtime libraries and virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            curl xz-utils xvfb \
+            libx11-6 libxxf86vm1 libxi6 libxrender1 libxfixes3 \
+            libxkbcommon0 libsm6 libice6 libgl1 libglu1-mesa \
+            libegl1 libglx-mesa0 libgl1-mesa-dri libdbus-1-3
+
+      - name: Download pinned Blender 4.5.17 LTS
+        env:
+          BLENDER_VERSION: '4.5.17'
+        run: |
+          set -euo pipefail
+          archive="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          url="https://download.blender.org/release/Blender4.5/${archive}"
+          curl --fail --location --retry 4 --retry-delay 3 "$url" -o "/tmp/${archive}"
+          mkdir -p /opt/blender
+          tar -xJf "/tmp/${archive}" -C /opt/blender --strip-components=1
+          /opt/blender/blender --version | head -n 3
+
+      - name: Generate crate Blender source, GLB, colliders and inspection renders
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          BLENDER_USER_CONFIG: /tmp/blender-user-config
+          CRATE_OUTPUT: ${{ github.workspace }}/artifacts/crate/level1_featureless_crate.glb
+          CRATE_BLEND_OUTPUT: ${{ github.workspace }}/artifacts/crate/level1_featureless_crate.blend
+          CRATE_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/crate/level1_featureless_crate_preview.png
+          CRATE_OPEN_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/crate/level1_featureless_crate_open_preview.png
+          CRATE_CONTEXT_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/crate/level1_featureless_crate_floor_context.png
+          CRATE_COLLIDER_OUTPUT: ${{ github.workspace }}/artifacts/crate/level1_featureless_crate_colliders.json
+          CRATE_TEXTURE_DIR: ${{ github.workspace }}/public/assets/level-1/plywood
+          CRATE_CONCRETE_TEXTURE_DIR: ${{ github.workspace }}/public/assets/level-1/concrete_floor_worn_001
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/crate artifacts/panel
+          xvfb-run -a /opt/blender/blender \
+            --background --factory-startup \
+            --python tools/blender/create_level1_featureless_crate.py
+
+      - name: Generate electrical-panel Blender source, GLB, colliders and inspection renders
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          BLENDER_USER_CONFIG: /tmp/blender-user-config
+          PANEL_OUTPUT: ${{ github.workspace }}/artifacts/panel/level1_electrical_panel.glb
+          PANEL_BLEND_OUTPUT: ${{ github.workspace }}/artifacts/panel/level1_electrical_panel.blend
+          PANEL_CLOSED_PREVIEW: ${{ github.workspace }}/artifacts/panel/level1_electrical_panel_closed.png
+          PANEL_OPEN_PREVIEW: ${{ github.workspace }}/artifacts/panel/level1_electrical_panel_open.png
+          PANEL_COLLIDER_OUTPUT: ${{ github.workspace }}/artifacts/panel/level1_electrical_panel_colliders.json
+          PANEL_WALL_TEXTURE_DIR: ${{ github.workspace }}/public/assets/level-1/concrete_wall_008
+        run: |
+          set -euo pipefail
+          xvfb-run -a /opt/blender/blender \
+            --background --factory-startup \
+            --python tools/blender/create_level1_electrical_panel.py
+
+      - name: Compile Blender generators and validators
+        run: |
+          python -m py_compile \
+            tools/blender/create_level1_featureless_crate.py \
+            tools/blender/validate_crate_glb.py \
+            tools/blender/create_level1_electrical_panel.py \
+            tools/blender/validate_level1_electrical_panel.py
+
+      - name: Validate crate GLB and Rapier collider sidecar
+        run: |
+          python tools/blender/validate_crate_glb.py \
+            --input artifacts/crate/level1_featureless_crate.glb \
+            --colliders artifacts/crate/level1_featureless_crate_colliders.json \
+            --report artifacts/crate/level1_featureless_crate_validation.json
+
+      - name: Validate electrical-panel GLB and Rapier collider sidecar
+        run: |
+          python tools/blender/validate_level1_electrical_panel.py \
+            --input artifacts/panel/level1_electrical_panel.glb \
+            --colliders artifacts/panel/level1_electrical_panel_colliders.json \
+            --report artifacts/panel/level1_electrical_panel_validation.json
+
+      - name: Package model binaries, metadata, checksums and license records
+        env:
+          BLENDER_VERSION: '4.5.17'
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import shutil
+          from pathlib import Path
+
+          root = Path(".")
+          source_commit = os.environ["SOURCE_COMMIT"]
+          blender_version = os.environ["BLENDER_VERSION"]
+
+          def sha256(path: Path) -> str:
+              digest = hashlib.sha256()
+              with path.open("rb") as stream:
+                  for block in iter(lambda: stream.read(1024 * 1024), b""):
+                      digest.update(block)
+              return digest.hexdigest()
+
+          def package_asset(asset_id, display_name, source_dir, destination_dir,
+                            file_map, source_script, dimensions, license_text):
+              source_dir = Path(source_dir)
+              destination_dir = Path(destination_dir)
+              destination_dir.mkdir(parents=True, exist_ok=True)
+
+              copied = []
+              for source_name, destination_name in file_map.items():
+                  source = source_dir / source_name
+                  if not source.is_file() or source.stat().st_size == 0:
+                      raise SystemExit(f"Missing or empty required output: {source}")
+                  target = destination_dir / destination_name
+                  shutil.copy2(source, target)
+                  copied.append(target)
+
+              validation_path = destination_dir / "validation-report.json"
+              if validation_path not in copied:
+                  raise SystemExit(f"{asset_id}: validation report was not copied")
+              validation_report = json.loads(validation_path.read_text(encoding="utf-8"))
+
+              script_path = root / source_script
+              if not script_path.is_file():
+                  raise SystemExit(f"Missing source generator: {script_path}")
+
+              files = [
+                  {
+                      "path": path.name,
+                      "sizeBytes": path.stat().st_size,
+                      "sha256": sha256(path),
+                  }
+                  for path in copied
+              ]
+              metadata = {
+                  "schemaVersion": 1,
+                  "assetId": asset_id,
+                  "name": display_name,
+                  "assetKind": "original-project-authored-3d-model",
+                  "source": {
+                      "repository": "RamProjector/Backrooms-Fan-game",
+                      "commit": source_commit,
+                      "generator": source_script,
+                      "generatorSha256": sha256(script_path),
+                      "blenderVersion": blender_version,
+                  },
+                  "dimensionsMeters": dimensions,
+                  "inspection": validation_report,
+                  "files": files,
+                  "productionApproval": "pending-in-engine-review",
+                  "approvalRequirements": [
+                      "verify scale and placement in the actual Level 1 environment",
+                      "inspect materials and lighting using the game renderer",
+                      "verify Rapier collider placement and interaction behavior",
+                      "measure runtime memory, draw calls and physics cost",
+                  ],
+              }
+              (destination_dir / "asset-metadata.json").write_text(
+                  json.dumps(metadata, indent=2) + "\n",
+                  encoding="utf-8",
+              )
+              (destination_dir / "ASSET_LICENSES.md").write_text(
+                  license_text.strip() + "\n",
+                  encoding="utf-8",
+              )
+              print(json.dumps({
+                  "assetId": asset_id,
+                  "destination": str(destination_dir),
+                  "files": files,
+                  "productionApproval": metadata["productionApproval"],
+              }, indent=2))
+
+          crate_license = """
+          # Level 1 featureless crate — source and license record
+
+          - Mesh geometry: original project-authored geometry generated by
+            tools/blender/create_level1_featureless_crate.py. No third-party
+            crate model or mesh is used.
+          - Plywood PBR maps: Poly Haven, Plywood,
+            https://polyhaven.com/a/plywood, CC0 1.0.
+          - The exported GLB embeds the wood albedo (color-adjusted for the
+            intended restrained aged plywood response), normal and metallic/roughness maps.
+          - The editable Blender file packs the material images into the .blend.
+          - The concrete floor used in inspection renders is preview staging
+            only and is not included in the crate GLB.
+          - Original mesh geometry remains subject to the repository's
+            applicable project licensing; this file does not invent a separate
+            license for that geometry.
+          """
+
+          panel_license = """
+          # Level 1 electrical panel — source and license record
+
+          - Cabinet and door geometry: original project-authored Blender
+            geometry generated by tools/blender/create_level1_electrical_panel.py.
+            No third-party electrical-panel model is used.
+          - Cabinet materials: original Principled PBR material definitions
+            authored in the Blender generator.
+          - Preview wall material: Poly Haven, Concrete Wall 008,
+            https://polyhaven.com/a/concrete_wall_008, CC0 1.0.
+          - The Concrete Wall 008 material is packed into the editable Blender
+            scene for contextual renders only; the preview wall is excluded
+            from the exported panel GLB.
+          - Original mesh geometry and material definitions remain subject to
+            the repository's applicable project licensing; this file does not
+            invent a separate license for them.
+          """
+
+          package_asset(
+              "level1-featureless-crate",
+              "Level 1 Featureless Wooden Crate",
+              "artifacts/crate",
+              "public/assets/level-1/generated/featureless-crate",
+              {
+                  "level1_featureless_crate.glb": "level1_featureless_crate.glb",
+                  "level1_featureless_crate.blend": "level1_featureless_crate.blend",
+                  "level1_featureless_crate_colliders.json": "colliders-rapier.json",
+                  "level1_featureless_crate_validation.json": "validation-report.json",
+              },
+              "tools/blender/create_level1_featureless_crate.py",
+              {"width": 0.60, "depth": 0.45, "height": 0.40},
+              crate_license,
+          )
+
+          package_asset(
+              "level1-electrical-panel",
+              "Level 1 Electrical Panel Landmark",
+              "artifacts/panel",
+              "public/assets/level-1/generated/electrical-panel",
+              {
+                  "level1_electrical_panel.glb": "level1_electrical_panel.glb",
+                  "level1_electrical_panel.blend": "level1_electrical_panel.blend",
+                  "level1_electrical_panel_colliders.json": "colliders-rapier.json",
+                  "level1_electrical_panel_validation.json": "validation-report.json",
+              },
+              "tools/blender/create_level1_electrical_panel.py",
+              {"width": 0.48, "height": 0.62, "depth": 0.18},
+              panel_license,
+          )
+          PY
+
+      - name: Verify packaged model files and metadata checksums
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          roots = [
+              Path("public/assets/level-1/generated/featureless-crate"),
+              Path("public/assets/level-1/generated/electrical-panel"),
+          ]
+          for root in roots:
+              metadata = json.loads((root / "asset-metadata.json").read_text(encoding="utf-8"))
+              for item in metadata["files"]:
+                  path = root / item["path"]
+                  if not path.is_file() or path.stat().st_size != item["sizeBytes"]:
+                      raise SystemExit(f"Size or file check failed: {path}")
+                  digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                  if digest != item["sha256"]:
+                      raise SystemExit(f"SHA-256 mismatch: {path}")
+              print(f"Verified {metadata['assetId']}: {len(metadata['files'])} files")
+          PY
+
+      - name: Refuse stale model outputs if Blender inputs changed during build
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch origin "${BRANCH_NAME}"
+          for path in \
+            tools/blender/create_level1_featureless_crate.py \
+            tools/blender/validate_crate_glb.py \
+            tools/blender/create_level1_electrical_panel.py \
+            tools/blender/validate_level1_electrical_panel.py \
+            public/assets/level-1/plywood \
+            public/assets/level-1/concrete_floor_worn_001 \
+            public/assets/level-1/concrete_wall_008; do
+            built_blob="$(git rev-parse "HEAD:${path}")"
+            latest_blob="$(git rev-parse "FETCH_HEAD:${path}")"
+            if [ "${built_blob}" != "${latest_blob}" ]; then
+              echo "Blender source/input changed while building: ${path}"
+              echo "Current run must not publish outputs generated from a stale revision."
+              exit 1
+            fi
+          done
+          echo "All Blender generators, validators and source material directories match the latest branch."
+
+      - name: Commit Blender-authored Level 1 model assets
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add \
+            public/assets/level-1/generated/featureless-crate/ \
+            public/assets/level-1/generated/electrical-panel/
+
+          if git diff --cached --quiet; then
+            echo "Generated Blender assets are already identical to the checked-out branch."
+          else
+            git commit -m "assets: add Blender-authored Level 1 crate and electrical panel"
+
+            # Other validation/acquisition jobs may update this same branch
+            # while Blender is rendering. Rebase this generated-artifact
+            # commit onto the latest branch instead of force-pushing or
+            # discarding their commits.
+            pushed=false
+            for attempt in 1 2 3; do
+              git fetch origin "${BRANCH_NAME}"
+              if ! git rebase FETCH_HEAD; then
+                git rebase --abort
+                echo "Could not safely rebase generated assets onto the latest branch."
+                exit 1
+              fi
+              if git push origin "HEAD:${BRANCH_NAME}"; then
+                pushed=true
+                break
+              fi
+              echo "Branch moved during push attempt ${attempt}; refreshing before retry."
+              sleep 2
+            done
+            if [ "${pushed}" != "true" ]; then
+              echo "Generated assets could not be pushed after three safe attempts."
+              exit 1
+            fi
+          fi
+
+      - name: Upload visual previews and complete build reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: level1-blender-assets-published-build
+          path: |
+            artifacts/crate/*preview.png
+            artifacts/crate/level1_featureless_crate_validation.json
+            artifacts/panel/level1_electrical_panel_closed.png
+            artifacts/panel/level1_electrical_panel_open.png
+            artifacts/panel/level1_electrical_panel_validation.json
+          if-no-files-found: warn
+          retention-days: 14

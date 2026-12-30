@@ -1,0 +1,242 @@
+name: Build Level 1 scratch-authored metal storage shelf
+on:
+  push:
+    branches: [assets/level1-storage-shelves]
+    paths:
+      - '.github/workflows/blender-level1-metal-storage-shelf.yml'
+      - 'tools/blender/create_level1_metal_storage_shelf.py'
+      - 'tools/blender/validate_level1_metal_storage_shelf.py'
+      - 'docs/LEVEL1_METAL_SHELVING_SPEC.md'
+      - 'public/assets/level-1/generated/featureless-crate/level1_featureless_crate.glb'
+      - 'public/assets/level-1/concrete_floor_worn_001/**'
+      - 'public/assets/level-1/concrete_wall_008/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: blender-level1-metal-storage-shelf-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Configure SHA-256 Git object format
+        run: git config --global init.defaultObjectFormat sha256
+
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+
+      - name: Record exact source revision
+        run: echo "SOURCE_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Install Blender runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl xz-utils xvfb \
+            libx11-6 libxxf86vm1 libxi6 libxrender1 libxfixes3 \
+            libxkbcommon0 libsm6 libice6 libgl1 libglu1-mesa \
+            libegl1 libglx-mesa0 libgl1-mesa-dri libdbus-1-3
+
+      - name: Download pinned Blender 4.5.17 LTS
+        env:
+          BLENDER_VERSION: '4.5.17'
+        run: |
+          set -euo pipefail
+          archive="blender-$BLENDER_VERSION-linux-x64.tar.xz"
+          url="https://download.blender.org/release/Blender4.5/$archive"
+          curl --fail --location --retry 4 --retry-delay 3 "$url" -o "/tmp/$archive"
+          mkdir -p /opt/blender
+          tar -xJf "/tmp/$archive" -C /opt/blender --strip-components=1
+          /opt/blender/blender --version | head -n 3
+
+      - name: Generate scratch shelf and inspection renders
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          BLENDER_USER_CONFIG: /tmp/blender-user-config
+          SHELF_OUTPUT: ${{ github.workspace }}/artifacts/shelf/level1_metal_backroom_shelf.glb
+          SHELF_BLEND_OUTPUT: ${{ github.workspace }}/artifacts/shelf/level1_metal_backroom_shelf.blend
+          SHELF_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/shelf/level1_metal_backroom_shelf_preview.png
+          SHELF_EMPTY_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/shelf/level1_metal_backroom_shelf_empty.png
+          SHELF_COLLIDER_OUTPUT: ${{ github.workspace }}/artifacts/shelf/colliders-rapier.json
+          SHELF_CRATE_GLB: ${{ github.workspace }}/public/assets/level-1/generated/featureless-crate/level1_featureless_crate.glb
+          SHELF_FLOOR_TEXTURE_DIR: ${{ github.workspace }}/public/assets/level-1/concrete_floor_worn_001
+          SHELF_WALL_TEXTURE_DIR: ${{ github.workspace }}/public/assets/level-1/concrete_wall_008
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/shelf
+          xvfb-run -a /opt/blender/blender --background --factory-startup \
+            --python tools/blender/create_level1_metal_storage_shelf.py
+
+      - name: Compile shelf scripts and validate the exported GLB and colliders
+        run: |
+          set -euo pipefail
+          python -m py_compile \
+            tools/blender/create_level1_metal_storage_shelf.py \
+            tools/blender/validate_level1_metal_storage_shelf.py
+          python tools/blender/validate_level1_metal_storage_shelf.py \
+            --input artifacts/shelf/level1_metal_backroom_shelf.glb \
+            --colliders artifacts/shelf/colliders-rapier.json \
+            --report artifacts/shelf/validation-report.json
+
+      - name: Package verified shelf outputs and provenance
+        env:
+          BLENDER_VERSION: '4.5.17'
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          build = Path("artifacts/shelf")
+          target = Path("public/assets/level-1/generated/metal-storage-shelf")
+          target.mkdir(parents=True, exist_ok=True)
+          def sha256(path):
+              h = hashlib.sha256()
+              with Path(path).open("rb") as f:
+                  for block in iter(lambda: f.read(1024 * 1024), b""):
+                      h.update(block)
+              return h.hexdigest()
+          names = [
+              "level1_metal_backroom_shelf.glb",
+              "level1_metal_backroom_shelf.blend",
+              "colliders-rapier.json",
+              "validation-report.json",
+          ]
+          copied = []
+          for name in names:
+              source = build / name
+              if not source.is_file() or source.stat().st_size == 0:
+                  raise SystemExit(f"Missing shelf output: {source}")
+              destination = target / name
+              shutil.copy2(source, destination)
+              copied.append(destination)
+          generator = Path("tools/blender/create_level1_metal_storage_shelf.py")
+          validator = Path("tools/blender/validate_level1_metal_storage_shelf.py")
+          report = json.loads((target / "validation-report.json").read_text())
+          metadata = {
+              "schemaVersion": 1,
+              "assetId": "level1_metal_backroom_shelf",
+              "name": "Level 1 scratch-authored retail-backroom metal shelving rack",
+              "assetKind": "original-project-authored-static-3d-model",
+              "loreReference": "https://backrooms-wiki.wikidot.com/level-1",
+              "source": {
+                  "repository": "RamProjector/Backrooms-Fan-game",
+                  "commit": os.environ["SOURCE_COMMIT"],
+                  "generator": str(generator),
+                  "generatorSha256": sha256(generator),
+                  "validator": str(validator),
+                  "validatorSha256": sha256(validator),
+                  "blenderVersion": os.environ["BLENDER_VERSION"]
+              },
+              "dimensionsMeters": {"width": 1.40, "height": 2.40, "depth": 0.60},
+              "shelfDeckHeightsMeters": [0.12, 0.70, 1.28, 1.86],
+              "inspection": report,
+              "files": [
+                  {"path": p.name, "sizeBytes": p.stat().st_size, "sha256": sha256(p)}
+                  for p in copied
+              ],
+              "productionApproval": "pending-in-engine-review"
+          }
+          (target / "asset-metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
+          (target / "ASSET_LICENSES.md").write_text("""# Level 1 metal backroom shelf — source and license record
+
+          - Rack geometry and its five authored PBR material groups are original
+            project-authored Blender work. No third-party shelf mesh is used.
+          - The inspection scene uses Poly Haven Concrete Floor Worn 001 and
+            Concrete Wall 008 (CC0 1.0) as preview context only; they are not
+            included in the shelf GLB.
+          - The inspection scene reuses the project's separately recorded
+            Level 1 crate candidate for scale only; it is excluded from this GLB.
+          - No separate license is invented for project-authored geometry.
+          """.strip() + "\n")
+          print(json.dumps(metadata, indent=2))
+          PY
+
+      - name: Verify packaged shelf files and hashes
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path("public/assets/level-1/generated/metal-storage-shelf")
+          metadata = json.loads((root / "asset-metadata.json").read_text())
+          for item in metadata["files"]:
+              path = root / item["path"]
+              if not path.is_file() or path.stat().st_size != item["sizeBytes"]:
+                  raise SystemExit(f"Missing or wrong-sized file: {path}")
+              if hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
+                  raise SystemExit(f"SHA-256 mismatch: {path}")
+          if not (root / "ASSET_LICENSES.md").is_file():
+              raise SystemExit("Missing license record")
+          print("Packaged shelf and per-file SHA-256 checks passed.")
+          PY
+
+      - name: Refuse stale output if shelf build inputs changed
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch origin "$BRANCH_NAME"
+          for path in \
+            tools/blender/create_level1_metal_storage_shelf.py \
+            tools/blender/validate_level1_metal_storage_shelf.py \
+            public/assets/level-1/generated/featureless-crate/level1_featureless_crate.glb \
+            public/assets/level-1/concrete_floor_worn_001 \
+            public/assets/level-1/concrete_wall_008; do
+            built="$(git rev-parse "HEAD:$path")"
+            current="$(git rev-parse "FETCH_HEAD:$path")"
+            if [ "$built" != "$current" ]; then
+              echo "Build input changed while Blender was running: $path"
+              exit 1
+            fi
+          done
+
+      - name: Commit shelf asset using safe rebase retries
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/assets/level-1/generated/metal-storage-shelf/
+          if git diff --cached --quiet; then
+            echo "Shelf package already matches the branch."
+          else
+            git commit -m "assets: add scratch-authored Level 1 metal backroom shelf"
+            pushed=false
+            for attempt in 1 2 3; do
+              git fetch origin "$BRANCH_NAME"
+              if ! git rebase FETCH_HEAD; then
+                git rebase --abort
+                exit 1
+              fi
+              if git push origin "HEAD:$BRANCH_NAME"; then
+                pushed=true
+                break
+              fi
+              echo "Branch moved during push attempt $attempt."
+              sleep 2
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "Unable to publish shelf package after three attempts."
+              exit 1
+            fi
+          fi
+
+      - name: Upload shelf build, editable source, previews and validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: level1-metal-backroom-shelf-blender-build
+          path: |
+            artifacts/shelf/*.glb
+            artifacts/shelf/*.blend
+            artifacts/shelf/*.json
+            artifacts/shelf/*.png
+            public/assets/level-1/generated/metal-storage-shelf/asset-metadata.json
+            public/assets/level-1/generated/metal-storage-shelf/ASSET_LICENSES.md
+          if-no-files-found: warn
+          retention-days: 14
