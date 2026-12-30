@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "asset": "level1_featureless_crate",
+  "coordinate_system": "glTF Y-up",
+  "units": "meters",
+  "rapier_dimensions": "half-extents; pass directly to ColliderDesc.cuboid(hx, hy, hz)",
+  "body": {
+    "node": "Level1_Featureless_Crate_Body",
+    "origin": "bottom_center",
+    "shape": "compound",
+    "colliders": [
+      {
+        "name": "base_panel",
+        "shape": "cuboid",
+        "center_m": [
+          0.0,
+          0.03,
+          -0.0
+        ],
+        "half_extents_m": [
+          0.27599999999999997,
+          0.006,
+          0.201
+        ]
+      },
+      {
+        "name": "front_wall",
+        "shape": "cuboid",
+        "center_m": [
+          0.0,
+          0.194,
+          0.213
+        ],
+        "half_extents_m": [
+          0.3,
+          0.194,
+          0.012
+        ]
+      },
+      {
+        "name": "back_wall",
+        "shape": "cuboid",
+        "center_m": [
+          0.0,
+          0.194,
+          -0.213
+        ],
+        "half_extents_m": [
+          0.3,
+          0.194,
+          0.012
+        ]
+      },
+      {
+        "name": "left_wall",
+        "shape": "cuboid",
+        "center_m": [
+          -0.288,
+          0.194,
+          -0.0
+        ],
+        "half_extents_m": [
+          0.012,
+          0.194,
+          0.225
+        ]
+      },
+      {
+        "name": "right_wall",
+        "shape": "cuboid",
+        "center_m": [
+          0.288,
+          0.194,
+          -0.0
+        ],
+        "half_extents_m": [
+          0.012,
+          0.194,
+          0.225
+        ]
+      }
+    ]
+  },
+  "lid": {
+    "node": "Crate_Lid_Removable",
+    "origin": "lid_center",
+    "shape": "cuboid",
+    "colliders": [
+      {
+        "shape": "cuboid",
+        "center_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "half_extents_m": [
+          0.29919999999999997,
+          0.006,
+          0.2242
+        ]
+      }
+    ]
+  }
+}

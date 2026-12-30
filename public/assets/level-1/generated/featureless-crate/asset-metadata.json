@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "assetId": "level1-featureless-crate",
+  "name": "Level 1 Featureless Wooden Crate",
+  "assetKind": "original-project-authored-3d-model",
+  "source": {
+    "repository": "RamProjector/Backrooms-Fan-game",
+    "commit": "f6649a875eb13b9334f7647f4067d6f4fdf0772bc69c18346a4908b1b861940c",
+    "generator": "tools/blender/create_level1_featureless_crate.py",
+    "generatorSha256": "6080dd9c30a2f0f05f977328edfe34432470efcac507825b75bf967eb4fe2383",
+    "blenderVersion": "4.5.17"
+  },
+  "dimensionsMeters": {
+    "width": 0.6,
+    "depth": 0.45,
+    "height": 0.4
+  },
+  "inspection": {
+    "asset": "Level 1 featureless wooden crate",
+    "mesh_count": 2,
+    "node_count": 2,
+    "vertex_count": 4752,
+    "triangle_count": 2376,
+    "meshes": {
+      "Crate_Body_Mesh": {
+        "vertices": 3672,
+        "triangles": 1836,
+        "bounds_min": [
+          -0.29999998211860657,
+          -1.862645149230957e-09,
+          -0.22499999403953552
+        ],
+        "bounds_max": [
+          0.29999998211860657,
+          0.3880000114440918,
+          0.22499999403953552
+        ]
+      },
+      "Crate_Lid_Mesh": {
+        "vertices": 1080,
+        "triangles": 540,
+        "bounds_min": [
+          -0.29919999837875366,
+          -0.006000000052154064,
+          -0.22419999539852142
+        ],
+        "bounds_max": [
+          0.29919999837875366,
+          0.006000000052154064,
+          0.22419999539852142
+        ]
+      }
+    },
+    "embedded_images": [
+      {
+        "name": "plywood_nor_gl_2k",
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "level1_crate_plywood_albedo_tinted",
+        "mimeType": "image/png"
+      },
+      {
+        "name": "plywood_arm_2k-plywood_rough_2k",
+        "mimeType": "image/png"
+      }
+    ],
+    "body_top_y_m": 0.3880000114440918,
+    "lid_bottom_y_m": 0.3879999937489629,
+    "lid_top_y_m": 0.399999993853271,
+    "body_lid_contact_error_m": 1.7695128917694092e-08,
+    "glb_sha256": "f2d3492ab7fafe295a734dad6922fce82a309d17687ce65fa5bc159210eace7b",
+    "colliders": {
+      "sidecar_sha256": "f5823a8b5fe12486b19301a7b39095325e86d38f189510aa8f18dee154c9248c",
+      "body_collider_count": 5,
+      "lid_collider_count": 1,
+      "body_collider_union_min_m": [
+        -0.3,
+        0.0,
+        -0.225
+      ],
+      "body_collider_union_max_m": [
+        0.3,
+        0.388,
+        0.225
+      ],
+      "lid_half_extents_m": [
+        0.29919999999999997,
+        0.006,
+        0.2242
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "level1_featureless_crate.glb",
+      "sizeBytes": 17068468,
+      "sha256": "f2d3492ab7fafe295a734dad6922fce82a309d17687ce65fa5bc159210eace7b"
+    },
+    {
+      "path": "level1_featureless_crate.blend",
+      "sizeBytes": 29918202,
+      "sha256": "d991793b94b9fb7351d1b8a95b5b3dd7a688a3b25cc0d9fb4dafb519f4ac0def"
+    },
+    {
+      "path": "colliders-rapier.json",
+      "sizeBytes": 1928,
+      "sha256": "f5823a8b5fe12486b19301a7b39095325e86d38f189510aa8f18dee154c9248c"
+    },
+    {
+      "path": "validation-report.json",
+      "sizeBytes": 1750,
+      "sha256": "2c693c0feffabec2a0ec38b0cdaaaa33e7362b0a54c8d71d8196bd926e0aaf85"
+    }
+  ],
+  "productionApproval": "pending-in-engine-review",
+  "approvalRequirements": [
+    "verify scale and placement in the actual Level 1 environment",
+    "inspect materials and lighting using the game renderer",
+    "verify Rapier collider placement and interaction behavior",
+    "measure runtime memory, draw calls and physics cost"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "assetId": "level1-electrical-panel",
+  "name": "Level 1 Electrical Panel Landmark",
+  "assetKind": "original-project-authored-3d-model",
+  "source": {
+    "repository": "RamProjector/Backrooms-Fan-game",
+    "commit": "f6649a875eb13b9334f7647f4067d6f4fdf0772bc69c18346a4908b1b861940c",
+    "generator": "tools/blender/create_level1_electrical_panel.py",
+    "generatorSha256": "cb976d9c939fba404877bb2123df72ae4fbc6331868acbc6d48cef2947878132",
+    "blenderVersion": "4.5.17"
+  },
+  "dimensionsMeters": {
+    "width": 0.48,
+    "height": 0.62,
+    "depth": 0.18
+  },
+  "inspection": {
+    "asset": "Level 1 scratch-authored electrical-panel landmark",
+    "mesh_count": 2,
+    "node_count": 2,
+    "primitive_count": 16,
+    "vertex_count": 31043,
+    "triangle_count": 26616,
+    "material_count": 12,
+    "glb_bytes": 1133452,
+    "glb_sha256": "a74a3880bba16ee5643b14be6c4fcc9adeb7c845055dd13601071faa6e29d4f2",
+    "colliders": {
+      "sidecar_sha256": "92b7408dda24e9e6f840104e7c5b25b708932bbcefd40c5662564ee14884406d",
+      "cabinet_collider_count": 1,
+      "door_collider_count": 1,
+      "cabinet_center_m": [
+        0.0,
+        0.31,
+        0.096
+      ],
+      "cabinet_half_extents_m": [
+        0.24,
+        0.31,
+        0.096
+      ],
+      "cabinet_mesh_local_bounds_m": {
+        "min": [
+          -0.24000000953674316,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.24000000953674316,
+          0.6200000047683716,
+          0.1915000081062317
+        ]
+      },
+      "cabinet_collider_bounds_m": {
+        "min": [
+          -0.24,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.24,
+          0.62,
+          0.192
+        ]
+      },
+      "door_center_local_m": [
+        0.22940000891685486,
+        0.0,
+        0.0019999975338578224
+      ],
+      "door_half_extents_m": [
+        0.23460000348091126,
+        0.3029999990463257,
+        0.018000005416572096
+      ],
+      "door_mesh_local_bounds_m": {
+        "min": [
+          -0.0031999945640563965,
+          -0.3009999990463257,
+          -0.014000007882714272
+        ],
+        "max": [
+          0.4620000123977661,
+          0.3009999990463257,
+          0.018000002950429916
+        ]
+      },
+      "door_collider_bounds_m": {
+        "min": [
+          -0.005199994564056398,
+          -0.3029999990463257,
+          -0.016000007882714273
+        ],
+        "max": [
+          0.4640000123977661,
+          0.3029999990463257,
+          0.020000002950429918
+        ]
+      },
+      "door_cabinet_self_contact_filter_documented": true
+    }
+  },
+  "files": [
+    {
+      "path": "level1_electrical_panel.glb",
+      "sizeBytes": 1133452,
+      "sha256": "a74a3880bba16ee5643b14be6c4fcc9adeb7c845055dd13601071faa6e29d4f2"
+    },
+    {
+      "path": "level1_electrical_panel.blend",
+      "sizeBytes": 11145082,
+      "sha256": "4c12f9865c7f86843496e3282571419ac2c1f10aa32a08342b333d968ed63bfc"
+    },
+    {
+      "path": "colliders-rapier.json",
+      "sizeBytes": 1192,
+      "sha256": "92b7408dda24e9e6f840104e7c5b25b708932bbcefd40c5662564ee14884406d"
+    },
+    {
+      "path": "validation-report.json",
+      "sizeBytes": 1833,
+      "sha256": "52fdc097dba99b687769d0d019dbaa5d043c5dee225ce680d679741b7ec911da"
+    }
+  ],
+  "productionApproval": "pending-in-engine-review",
+  "approvalRequirements": [
+    "verify scale and placement in the actual Level 1 environment",
+    "inspect materials and lighting using the game renderer",
+    "verify Rapier collider placement and interaction behavior",
+    "measure runtime memory, draw calls and physics cost"
+  ]
+}
