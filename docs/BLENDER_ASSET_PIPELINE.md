@@ -36,6 +36,8 @@ Optional environment variables:
 
     CRATE_OUTPUT=public/assets/level-1/generated/level1_featureless_crate.glb
     CRATE_BLEND_OUTPUT=public/assets/level-1/generated/level1_featureless_crate.blend
+    CRATE_PREVIEW_OUTPUT=public/assets/level-1/generated/level1_featureless_crate_preview.png
+    CRATE_OPEN_PREVIEW_OUTPUT=public/assets/level-1/generated/level1_featureless_crate_open_preview.png
     CRATE_TEXTURE_DIR=public/assets/level-1/wooden_planks
     CRATE_WIDTH=0.60
     CRATE_DEPTH=0.45
