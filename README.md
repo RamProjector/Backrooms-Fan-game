@@ -23,13 +23,13 @@ See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksu
 
 - **Wooden Planks — Level 1 crates** is acquired as a subdued CC0 wood material for future plain, featureless crate geometry. It is not a finished crate model; out-of-sight disappearance and flicker-linked appearance are separate gameplay behaviors.
 - **Steel Frame Shelves 01** is acquired as an optional CC0 Level 1 shelving candidate; the source is tagged clean/modern, so it remains evaluation-only and may be rejected.
-- A Blender Python source generator now defines a plain Level 1 crate body and separate removable lid, with UVs and optional use of the acquired wood PBR maps. It is source code only; no rendered or production-approved model is claimed.
+- A Blender-authored Level 1 crate candidate now has an editable `.blend`, GLB export, closed/open/context renders, and validated Rapier collider metadata. It remains pending in-engine style, lighting, material and interaction review.
 
 ## Blender-authored crate candidate
 
 - `tools/blender/create_level1_featureless_crate.py` builds a lore-constrained Level 1 wooden crate body and separately removable lid.
-- The Blender 4.5.17 LTS workflow generates the GLB, editable .blend source, closed/open studio previews and a Level 1 concrete-floor context render, then validates GLB geometry/materials and body-lid contact.
-- Generated files are available as the GitHub Actions artifact `level1-crate-blender-build`; they are not marked production-approved until visual inspection and in-engine review.
+- The Blender 4.5.17 LTS workflow generates the GLB, editable .blend source, three inspection renders and a Rapier-ready collider sidecar; CI validates GLB geometry, embedded PBR maps, body-lid contact and collider bounds.
+- Generated files are available as the GitHub Actions artifact `level1-crate-blender-build`; the sidecar describes five body panel cuboids plus a separate lid cuboid in glTF Y-up meters. These are source/build artifacts, not a completed runtime integration or production approval.
 - See [Blender Asset Pipeline](docs/BLENDER_ASSET_PIPELINE.md) for dimensions, material review, collision metadata and acceptance criteria.
 
 ## Development principles
