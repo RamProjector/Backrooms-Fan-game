@@ -10,7 +10,7 @@ from pathlib import Path
 from validate_level1_aquila_ceiling_pipework_polyhaven import validate
 
 
-def write_glb(path: Path, include_textures=True, include_anchor=True):
+def write_glb(path: Path, include_textures=True, include_anchor=True, include_preview=False):
     names = [
         "AquilaV2_MainRun_200cm", "AquilaV2_MainRun_Tee",
         "AquilaV2_SecondaryRun_200cm", "AquilaV2_Support_01",
@@ -20,9 +20,11 @@ def write_glb(path: Path, include_textures=True, include_anchor=True):
     ]
     if include_anchor:
         names.append("LeakAnchor_Aquila_01")
-    nodes = [{"name": name, "mesh": index} for index, name in enumerate(names) if name != "LeakAnchor_Aquila_01"]
+    nodes = [{"name": name, "mesh": index % 6} for index, name in enumerate(names) if name != "LeakAnchor_Aquila_01"]
     if include_anchor:
         nodes.append({"name": "LeakAnchor_Aquila_01"})
+    if include_preview:
+        nodes.append({"name": "PreviewOnly_ConcreteCeiling_NotExported"})
     document = {
         "asset": {"version": "2.0"},
         "nodes": nodes,
@@ -57,9 +59,15 @@ def sidecar():
         "units": "meters",
         "bodyType": "fixed",
         "colliders": [
-            {"name": f"Collider_{i}", "shape": "cuboid",
-             "center": [0, 0, 0], "halfExtents": [1.0, 0.04, 0.04]}
-            for i in range(6)
+            {"name": "MainRun", "shape": "cuboid",
+             "center": [0, 0.035, 0.17], "halfExtents": [1.62, 0.032, 0.032]},
+            {"name": "SecondaryRun", "shape": "cuboid",
+             "center": [-0.5, -0.105, -0.17], "halfExtents": [1.12, 0.032, 0.032]},
+            *[
+                {"name": f"SupportStation_{i}", "shape": "cuboid",
+                 "center": [0, 0.13, 0], "halfExtents": [0.035, 0.13, 0.25]}
+                for i in range(1, 5)
+            ],
         ],
         "anchors": [{
             "node": "LeakAnchor_Aquila_01",
@@ -103,6 +111,18 @@ class PolyHavenAquilaValidatorTests(unittest.TestCase):
         data["colliders"][0]["halfExtents"] = [1.0, 0.0, 0.04]
         self.colliders.write_text(json.dumps(data), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "half-extents"):
+            validate(self.glb, self.colliders)
+
+    def test_rejects_swapped_support_collider_axes(self):
+        data = sidecar()
+        data["colliders"][2]["halfExtents"] = [0.035, 0.25, 0.13]
+        self.colliders.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "glTF X/Y/Z axes"):
+            validate(self.glb, self.colliders)
+
+    def test_rejects_preview_geometry_in_runtime_export(self):
+        write_glb(self.glb, include_preview=True)
+        with self.assertRaisesRegex(ValueError, "preview-only geometry"):
             validate(self.glb, self.colliders)
 
     def test_rejects_enabled_leak_anchor(self):
