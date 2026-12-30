@@ -63,14 +63,16 @@ COLLIDER_OUTPUT = Path(os.environ.get(
 ))
 TEXTURE_DIR = Path(os.environ.get(
     "CRATE_TEXTURE_DIR",
-    ROOT / "public/assets/level-1/wooden_planks",
+    ROOT / "public/assets/level-1/plywood",
 ))
 WIDTH = float(os.environ.get("CRATE_WIDTH", "0.60"))
 DEPTH = float(os.environ.get("CRATE_DEPTH", "0.45"))
 HEIGHT = float(os.environ.get("CRATE_HEIGHT", "0.40"))
-BOARD = 0.018
-BEVEL = 0.0012
+BOARD = 0.012
+FRAME_WIDTH = 0.024
+BEVEL = 0.0008
 LID_CLEARANCE = 0.0008
+PANEL_UV_TILE_M = 0.50
 EPSILON = 1e-5
 
 
@@ -106,86 +108,88 @@ def image_node(nodes, image, name):
 
 
 def make_wood_material():
-    material = bpy.data.materials.new("Level1_Crate_Wood_PBR")
-    material.diffuse_color = (0.27, 0.19, 0.12, 1.0)
+    material = bpy.data.materials.new("Level1_Crate_Plywood_PBR")
+    material.diffuse_color = (0.48, 0.34, 0.22, 1.0)
     material.use_nodes = True
     nodes = material.node_tree.nodes
     links = material.node_tree.links
     shader = nodes.get("Principled BSDF")
-    shader.inputs["Roughness"].default_value = 0.78
+    shader.inputs["Roughness"].default_value = 0.82
     shader.inputs["Metallic"].default_value = 0.0
 
     color = load_image(find_map("diff"), "sRGB")
     arm = load_image(find_map("arm"), "Non-Color")
     normal = load_image(find_map("nor_gl"), "Non-Color")
     rough = load_image(find_map("rough"), "Non-Color")
+    missing = [
+        name for name, image in (
+            ("diffuse", color),
+            ("ARM", arm),
+            ("OpenGL normal", normal),
+            ("roughness", rough),
+        )
+        if image is None
+    ]
+    if missing:
+        raise FileNotFoundError(
+            f"Required Poly Haven Plywood 2K maps are missing in {TEXTURE_DIR}: "
+            + ", ".join(missing)
+        )
 
-    # Bake the albedo tint into the image pixels. A Hue/Saturation shader
-    # node is not reliably represented by glTF, so leaving the correction in
-    # the node graph would make the game asset brighter than the Blender view.
-    # Keep the wood visibly aged and matte in the neutral render; final in-game
-    # color still depends on the actual Level 1 light and exposure.
-    albedo_multiplier = np.array((0.38, 0.31, 0.23), dtype=np.float32)
-    if color:
-        pixels = np.empty(len(color.pixels), dtype=np.float32)
-        color.pixels.foreach_get(pixels)
-        rgba = pixels.reshape((-1, 4))
-        rgba[:, :3] *= albedo_multiplier
-        np.clip(rgba[:, :3], 0.0, 1.0, out=rgba[:, :3])
-        color.pixels.foreach_set(pixels)
-        color.update()
-        # Packing an image that still points at its original JPEG can preserve
-        # the source bytes instead of the edited pixel buffer. Write a temporary
-        # PNG first, then pack that exact tinted image for the .blend and GLB.
-        tinted_path = Path("/tmp/level1_crate_wood_albedo_tinted.png")
-        color.filepath_raw = str(tinted_path)
-        color.file_format = "PNG"
-        color.save()
-        color.pack()
-        tinted_path.unlink(missing_ok=True)
-        node = image_node(nodes, color, "Wood_Color_Tinted_For_glTF")
-        links.new(node.outputs["Color"], shader.inputs["Base Color"])
-    else:
-        shader.inputs["Base Color"].default_value = (0.24, 0.15, 0.08, 1.0)
+    # Bake a subtle warm/aged correction into the source albedo. The main
+    # plywood faces should remain light, continuous and low-sheen, not resemble
+    # stacked dark planks or freshly varnished furniture.
+    albedo_multiplier = np.array((0.72, 0.65, 0.53), dtype=np.float32)
+    pixels = np.empty(len(color.pixels), dtype=np.float32)
+    color.pixels.foreach_get(pixels)
+    rgba = pixels.reshape((-1, 4))
+    rgba[:, :3] *= albedo_multiplier
+    np.clip(rgba[:, :3], 0.0, 1.0, out=rgba[:, :3])
+    color.pixels.foreach_set(pixels)
+    color.update()
+
+    # A baked PNG is used because arbitrary shader color-correction nodes are
+    # not guaranteed to survive the glTF export path.
+    tinted_path = Path("/tmp/level1_crate_plywood_albedo_tinted.png")
+    color.filepath_raw = str(tinted_path)
+    color.file_format = "PNG"
+    color.save()
+    color.pack()
+    tinted_path.unlink(missing_ok=True)
+    node = image_node(nodes, color, "Plywood_Color_Tinted_For_glTF")
+    links.new(node.outputs["Color"], shader.inputs["Base Color"])
 
     for image in (arm, normal, rough):
-        if image:
-            image.pack()
+        image.pack()
 
-    if arm:
-        node = image_node(nodes, arm, "Wood_ARM_2K")
-        separate = nodes.new("ShaderNodeSeparateColor")
-        separate.mode = "RGB"
-        links.new(node.outputs["Color"], separate.inputs["Color"])
-        # Poly Haven ARM convention: R=AO, G=roughness, B=metallic.
-        if not rough:
-            links.new(separate.outputs["Green"], shader.inputs["Roughness"])
-        links.new(separate.outputs["Blue"], shader.inputs["Metallic"])
-        # The glTF exporter does not reliably preserve arbitrary AO node
-        # networks; runtime AO remains a separate renderer concern.
+    node = image_node(nodes, arm, "Plywood_ARM_2K")
+    separate = nodes.new("ShaderNodeSeparateColor")
+    separate.mode = "RGB"
+    links.new(node.outputs["Color"], separate.inputs["Color"])
+    # Poly Haven ARM convention: R=AO, G=roughness, B=metallic.
+    links.new(separate.outputs["Blue"], shader.inputs["Metallic"])
 
-    if rough:
-        node = image_node(nodes, rough, "Wood_Roughness_2K")
-        links.new(node.outputs["Color"], shader.inputs["Roughness"])
+    node = image_node(nodes, rough, "Plywood_Roughness_2K")
+    links.new(node.outputs["Color"], shader.inputs["Roughness"])
 
-    if normal:
-        node = image_node(nodes, normal, "Wood_Normal_OpenGL_2K")
-        normal_node = nodes.new("ShaderNodeNormalMap")
-        normal_node.space = "TANGENT"
-        normal_node.inputs["Strength"].default_value = 0.28
-        links.new(node.outputs["Color"], normal_node.inputs["Color"])
-        links.new(normal_node.outputs["Normal"], shader.inputs["Normal"])
+    node = image_node(nodes, normal, "Plywood_Normal_OpenGL_2K")
+    normal_node = nodes.new("ShaderNodeNormalMap")
+    normal_node.space = "TANGENT"
+    normal_node.inputs["Strength"].default_value = 0.18
+    links.new(node.outputs["Color"], normal_node.inputs["Color"])
+    links.new(normal_node.outputs["Normal"], shader.inputs["Normal"])
 
-    material["source_material"] = "Poly Haven Wooden Planks (CC0)"
+    material["source_material"] = "Poly Haven Plywood (CC0)"
     material["texture_directory"] = str(TEXTURE_DIR)
+    material["source_physical_dimensions_m"] = [0.5, 0.5]
+    material["uv_tile_size_m"] = PANEL_UV_TILE_M
     material["albedo_multiplier_linear"] = [float(v) for v in albedo_multiplier]
-    material["albedo_correction_baked_for_gltf"] = True
+    material["albedo_correction_baked_for_glTF"] = True
     material["authoring_note"] = (
-        "Inspect grain scale, color and normal strength in Level 1 lighting. "
-        "This is a source material candidate, not a complete crate asset."
+        "Continuous plywood grain for broad faces. Verify physical UV scale, "
+        "grain orientation and aged color in Level 1 lighting."
     )
     return material
-
 
 def create_board(name, dimensions, location, material, collection):
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=location)
@@ -208,7 +212,7 @@ def create_board(name, dimensions, location, material, collection):
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.cube_project(
-        cube_size=1.0,
+        cube_size=PANEL_UV_TILE_M,
         correct_aspect=True,
         clip_to_bounds=False,
         scale_to_bounds=False,
@@ -497,37 +501,116 @@ def build_crate():
 
     half_w = WIDTH / 2
     half_d = DEPTH / 2
-    wall_height = HEIGHT - 2 * BOARD
     body_height = HEIGHT - BOARD
-    wall_center_z = BOARD + wall_height / 2
-    inner_w = WIDTH - 2 * BOARD
-    inner_d = DEPTH - 2 * BOARD
+    wall_panel_height = body_height - 2 * FRAME_WIDTH
+    wall_center_z = body_height / 2
+    inner_w = WIDTH - 2 * FRAME_WIDTH
+    inner_d = DEPTH - 2 * FRAME_WIDTH
     body_parts = []
 
-    # The base occupies z=[0, BOARD]. Walls start on the base and stop at
-    # z=HEIGHT-BOARD, leaving the lid a separate panel above the open cavity.
-    # Front/back fit between side walls; side walls fit between front/back.
+    # The reference image shows broad, continuous wooden faces with a simple
+    # reinforcing perimeter frame. The article calls the boxes featureless;
+    # no agent-added markings or decorative fittings are part of this model.
+    # Frame details below are an art-direction interpretation of that image,
+    # not a canon-specified construction blueprint.
+
+    # Recessed base panel sits on the lower frame rails, leaving the interior
+    # floor broad and continuous rather than exposing separate narrow slats.
     body_parts.append(create_board(
-        "Base_panel", (WIDTH, DEPTH, BOARD),
-        (0, 0, BOARD / 2), material, collection,
-    ))
-    body_parts.append(create_board(
-        "Front_wall", (inner_w, BOARD, wall_height),
-        (0, -half_d + BOARD / 2, wall_center_z), material, collection,
-    ))
-    body_parts.append(create_board(
-        "Back_wall", (inner_w, BOARD, wall_height),
-        (0, half_d - BOARD / 2, wall_center_z), material, collection,
-    ))
-    body_parts.append(create_board(
-        "Left_wall", (BOARD, inner_d, wall_height),
-        (-half_w + BOARD / 2, 0, wall_center_z), material, collection,
-    ))
-    body_parts.append(create_board(
-        "Right_wall", (BOARD, inner_d, wall_height),
-        (half_w - BOARD / 2, 0, wall_center_z), material, collection,
+        "Plywood_Base_Panel",
+        (inner_w, inner_d, BOARD),
+        (0, 0, FRAME_WIDTH + BOARD / 2),
+        material,
+        collection,
     ))
 
+    # Four broad plywood walls. Their outer faces are recessed behind the
+    # perimeter frame by exactly FRAME_WIDTH; UV projection follows each
+    # face's physical orientation and uses the texture's 0.5 m tile width.
+    front_y = -half_d + FRAME_WIDTH + BOARD / 2
+    back_y = half_d - FRAME_WIDTH - BOARD / 2
+    left_x = -half_w + FRAME_WIDTH + BOARD / 2
+    right_x = half_w - FRAME_WIDTH - BOARD / 2
+    body_parts.append(create_board(
+        "Plywood_Front_Panel",
+        (inner_w, BOARD, wall_panel_height),
+        (0, front_y, wall_center_z),
+        material,
+        collection,
+    ))
+    body_parts.append(create_board(
+        "Plywood_Back_Panel",
+        (inner_w, BOARD, wall_panel_height),
+        (0, back_y, wall_center_z),
+        material,
+        collection,
+    ))
+    body_parts.append(create_board(
+        "Plywood_Left_Panel",
+        (BOARD, inner_d, wall_panel_height),
+        (left_x, 0, wall_center_z),
+        material,
+        collection,
+    ))
+    body_parts.append(create_board(
+        "Plywood_Right_Panel",
+        (BOARD, inner_d, wall_panel_height),
+        (right_x, 0, wall_panel_height),
+        material,
+        collection,
+    ))
+
+    # Four uninterrupted corner posts give the box a credible timber frame.
+    # They are square-section members, not decorative corner caps.
+    for x_sign, x_name in ((-1, "Left"), (1, "Right")):
+        for y_sign, y_name in ((-1, "Front"), (1, "Back")):
+            body_parts.append(create_board(
+                f"Frame_{x_name}_{y_name}_Corner_Post",
+                (FRAME_WIDTH, FRAME_WIDTH, body_height),
+                (
+                    x_sign * (half_w - FRAME_WIDTH / 2),
+                    y_sign * (half_d - FRAME_WIDTH / 2),
+                    body_height / 2,
+                ),
+                material,
+                collection,
+            ))
+
+    # Top and bottom rails connect the posts. The long rails stop at the
+    # posts; the end rails fit between them. All members remain within the
+    # same 0.60 × 0.45 × body-height outer envelope.
+    for z_name, z_center in (
+        ("Bottom", FRAME_WIDTH / 2),
+        ("Top", body_height - FRAME_WIDTH / 2),
+    ):
+        body_parts.append(create_board(
+            f"Frame_Front_{z_name}_Rail",
+            (inner_w, FRAME_WIDTH, FRAME_WIDTH),
+            (0, -half_d + FRAME_WIDTH / 2, z_center),
+            material,
+            collection,
+        ))
+        body_parts.append(create_board(
+            f"Frame_Back_{z_name}_Rail",
+            (inner_w, FRAME_WIDTH, FRAME_WIDTH),
+            (0, half_d - FRAME_WIDTH / 2, z_center),
+            material,
+            collection,
+        ))
+        body_parts.append(create_board(
+            f"Frame_Left_{z_name}_Rail",
+            (FRAME_WIDTH, inner_d, FRAME_WIDTH),
+            (-half_w + FRAME_WIDTH / 2, 0, z_center),
+            material,
+            collection,
+        ))
+        body_parts.append(create_board(
+            f"Frame_Right_{z_name}_Rail",
+            (FRAME_WIDTH, inner_d, FRAME_WIDTH),
+            (half_w - FRAME_WIDTH / 2, 0, z_center),
+            material,
+            collection,
+        ))
     bpy.ops.object.select_all(action="DESELECT")
     for obj in body_parts:
         obj.select_set(True)
@@ -540,55 +623,98 @@ def build_crate():
     body["lore_reference"] = "https://backrooms-wiki.wikidot.com/level-1"
     body["canon_visual_constraint"] = "featureless wooden box"
     body["outer_dimensions_m"] = [WIDTH, DEPTH, body_height]
-    body["wall_board_thickness_m"] = BOARD
+    body["plywood_panel_thickness_m"] = BOARD
+    body["frame_member_width_m"] = FRAME_WIDTH
     body["construction_note"] = (
-        "Plain butt-fitted base and wall panels are art direction; "
-        "the source article provides no construction blueprint."
+        "Broad plywood faces with butt-fitted perimeter rails and four "
+        "corner posts, based on the Wikidot crate reference image. Exact "
+        "dimensions and joinery are art-direction choices, not canon facts."
     )
 
-    # Lid bottom exactly meets wall tops. A small inset perimeter tolerance
-    # leaves it seated on the wall rim without an external overhang.
+    # The removable top uses one broad plywood insert with four flush
+    # perimeter battens. Its bottom plane sits exactly on the body wall/frame
+    # tops; the lid remains one independently selectable game node.
     lid_width = WIDTH - 2 * LID_CLEARANCE
     lid_depth = DEPTH - 2 * LID_CLEARANCE
     lid_center_z = HEIGHT - BOARD / 2
-    lid = create_board(
-        "Crate_Lid_Removable",
-        (lid_width, lid_depth, BOARD),
+    lid_parts = []
+    lid_parts.append(create_board(
+        "Plywood_Lid_Panel",
+        (lid_width - 2 * FRAME_WIDTH, lid_depth - 2 * FRAME_WIDTH, BOARD),
         (0, 0, lid_center_z),
         material,
         collection,
-    )
+    ))
+    lid_parts.append(create_board(
+        "Frame_Lid_Front_Rail",
+        (lid_width - 2 * FRAME_WIDTH, FRAME_WIDTH, BOARD),
+        (0, -lid_depth / 2 + FRAME_WIDTH / 2, lid_center_z),
+        material,
+        collection,
+    ))
+    lid_parts.append(create_board(
+        "Frame_Lid_Back_Rail",
+        (lid_width - 2 * FRAME_WIDTH, FRAME_WIDTH, BOARD),
+        (0, lid_depth / 2 - FRAME_WIDTH / 2, lid_center_z),
+        material,
+        collection,
+    ))
+    lid_parts.append(create_board(
+        "Frame_Lid_Left_Rail",
+        (FRAME_WIDTH, lid_depth - 2 * FRAME_WIDTH, BOARD),
+        (-lid_width / 2 + FRAME_WIDTH / 2, 0, lid_center_z),
+        material,
+        collection,
+    ))
+    lid_parts.append(create_board(
+        "Frame_Lid_Right_Rail",
+        (FRAME_WIDTH, lid_depth - 2 * FRAME_WIDTH, BOARD),
+        (lid_width / 2 - FRAME_WIDTH / 2, 0, lid_center_z),
+        material,
+        collection,
+    ))
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in lid_parts:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = lid_parts[0]
+    bpy.ops.object.join()
+    lid = bpy.context.object
+    lid.name = "Crate_Lid_Removable"
+    lid.data.name = "Crate_Lid_Mesh"
     set_origin_at_world_point(lid, (0, 0, lid_center_z))
     lid.data.name = "Crate_Lid_Mesh"
-    lid["interaction_role"] = "independent removable lid; no hinge or hardware"
+    lid["interaction_role"] = "independent removable plywood lid with perimeter rails; no hinge or hardware"
     lid["lore_reference"] = "https://backrooms-wiki.wikidot.com/level-1"
     lid["lid_clearance_per_side_m"] = LID_CLEARANCE
 
+    # Rapier receives five thin body colliders: one interior floor panel and
+    # one collider for each framed wall. The wall boxes cover the frame rails,
+    # posts and recessed plywood face without filling the crate interior.
     collider_boxes = [
         {
-            "name": "base",
-            "center": [0.0, 0.0, BOARD / 2],
-            "size": [WIDTH, DEPTH, BOARD],
+            "name": "base_panel",
+            "center": [0.0, 0.0, FRAME_WIDTH + BOARD / 2],
+            "size": [inner_w, inner_d, BOARD],
         },
         {
-            "name": "front",
-            "center": [0.0, -half_d + BOARD / 2, wall_center_z],
-            "size": [inner_w, BOARD, wall_height],
+            "name": "front_wall",
+            "center": [0.0, -half_d + FRAME_WIDTH / 2, body_height / 2],
+            "size": [WIDTH, FRAME_WIDTH, body_height],
         },
         {
-            "name": "back",
-            "center": [0.0, half_d - BOARD / 2, wall_center_z],
-            "size": [inner_w, BOARD, wall_height],
+            "name": "back_wall",
+            "center": [0.0, half_d - FRAME_WIDTH / 2, body_height / 2],
+            "size": [WIDTH, FRAME_WIDTH, body_height],
         },
         {
-            "name": "left",
-            "center": [-half_w + BOARD / 2, 0.0, wall_center_z],
-            "size": [BOARD, inner_d, wall_height],
+            "name": "left_wall",
+            "center": [-half_w + FRAME_WIDTH / 2, 0.0, body_height / 2],
+            "size": [FRAME_WIDTH, DEPTH, body_height],
         },
         {
-            "name": "right",
-            "center": [half_w - BOARD / 2, 0.0, wall_center_z],
-            "size": [BOARD, inner_d, wall_height],
+            "name": "right_wall",
+            "center": [half_w - FRAME_WIDTH / 2, 0.0, body_height / 2],
+            "size": [FRAME_WIDTH, DEPTH, body_height],
         },
     ]
     # Collider transforms must use the same basis and units as the exported
@@ -602,7 +728,7 @@ def build_crate():
         "center_m": [0.0, 0.0, 0.0],
         "half_extents_m": [lid_width / 2, BOARD / 2, lid_depth / 2],
     }
-    body["collision_shape"] = "compound-panels"
+    body["collision_shape"] = "compound-frame-and-panels"
     body["collider_coordinate_system"] = "glTF Y-up meters"
     body["collider_boxes_json"] = json.dumps(
         gltf_body_colliders, separators=(",", ":")
