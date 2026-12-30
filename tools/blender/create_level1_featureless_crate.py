@@ -53,6 +53,10 @@ CONCRETE_TEXTURE_DIR = Path(os.environ.get(
     "CRATE_CONCRETE_TEXTURE_DIR",
     ROOT / "public/assets/level-1/concrete_floor_worn_001",
 ))
+COLLIDER_OUTPUT = Path(os.environ.get(
+    "CRATE_COLLIDER_OUTPUT",
+    ROOT / "public/assets/level-1/generated/level1_featureless_crate_colliders.json",
+))
 TEXTURE_DIR = Path(os.environ.get(
     "CRATE_TEXTURE_DIR",
     ROOT / "public/assets/level-1/wooden_planks",
@@ -232,6 +236,22 @@ def world_bounds(obj):
         tuple(min(p[i] for p in points) for i in range(3)),
         tuple(max(p[i] for p in points) for i in range(3)),
     )
+
+
+def blender_box_to_gltf_collider(box):
+    center = box["center"]
+    size = box["size"]
+    # Blender XYZ is Z-up. Exported glTF nodes are Y-up:
+    # (x, y, z)_Blender -> (x, z, -y)_glTF.
+    return {
+        "shape": "cuboid",
+        "center_m": [float(center[0]), float(center[2]), -float(center[1])],
+        "half_extents_m": [
+            float(size[0]) / 2,
+            float(size[2]) / 2,
+            float(size[1]) / 2,
+        ],
+    }
 
 
 def validate_geometry(body, lid, wall_height, lid_width, lid_depth):
@@ -528,6 +548,7 @@ def build_crate():
     PREVIEW_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OPEN_PREVIEW_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     CONTEXT_PREVIEW_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    COLLIDER_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 
     bpy.ops.object.select_all(action="DESELECT")
     body.select_set(True)
@@ -585,6 +606,7 @@ def build_crate():
     print(f"Rendered closed preview: {PREVIEW_OUTPUT}")
     print(f"Rendered open preview: {OPEN_PREVIEW_OUTPUT}")
     print(f"Rendered Level 1 floor context preview: {CONTEXT_PREVIEW_OUTPUT}")
+    print(f"Exported Rapier collider sidecar: {COLLIDER_OUTPUT}")
     # Preserve the final closed, context-staged scene for inspection in Blender.
     bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_OUTPUT))
     print(f"Closed dimensions (m): {WIDTH:.4f} x {DEPTH:.4f} x {HEIGHT:.4f}")
