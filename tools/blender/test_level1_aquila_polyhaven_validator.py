@@ -28,9 +28,10 @@ def write_glb(path: Path, include_textures=True, include_anchor=True, include_pr
         if name == "AquilaV2_MainRun_200cm":
             node["translation"] = [-1.6, 0.035, 0.17]
         elif name == "AquilaV2_MainRun_Tee":
-            node["translation"] = [0.4, 0.035, 0.17]
+            node["translation"] = [0.4, 0.135, 0.17]
+            node["rotation"] = [1.0, 0.0, 0.0, 0.0]
         elif name == "AquilaV2_TeeBranch_010cm":
-            node["translation"] = [0.4, 0.165, 0.17]
+            node["translation"] = [0.4, 0.135, 0.17]
             node["rotation"] = [0.0, 0.0, 0.70710678, 0.70710678]
         nodes.append(node)
     if include_anchor:
@@ -76,7 +77,7 @@ def sidecar():
             {"name": "SecondaryRun", "shape": "cuboid",
              "center": [-0.5, -0.105, -0.17], "halfExtents": [1.12, 0.032, 0.032]},
             {"name": "TeeBranch", "shape": "cuboid",
-             "center": [0.4, 0.215, 0.17], "halfExtents": [0.03, 0.05, 0.03]},
+             "center": [0.4, 0.185, 0.17], "halfExtents": [0.03, 0.05, 0.03]},
             *[
                 {"name": f"SupportStation_{i}", "shape": "cuboid",
                  "center": [0, 0.13, 0], "halfExtents": [0.035, 0.13, 0.25]}
