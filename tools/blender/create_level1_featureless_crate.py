@@ -16,13 +16,11 @@ Requires Blender 4.2+ with the glTF 2.0 exporter.
 """
 from __future__ import annotations
 
-import glob
 import math
 import os
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -129,7 +127,9 @@ def add_board(name: str, location, dimensions, material, collection):
     normal_mod = obj.modifiers.new("Weighted_corner_normals", "WEIGHTED_NORMAL")
     normal_mod.keep_sharp = True
     normal_mod.weight = 35
-    bpy.ops.object.shade_smooth_by_angle()
+    # Keep the board faces flat; weighted normals preserve clean edge shading.
+    for polygon in obj.data.polygons:
+        polygon.use_smooth = False
     # Smart UVs are applied to the actual board mesh, not left to exporter defaults.
     bpy.context.view_layer.objects.active = obj
     obj.select_set(True)
