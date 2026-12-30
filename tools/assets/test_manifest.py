@@ -23,10 +23,18 @@ class ManifestValidationTests(unittest.TestCase):
         ids = [asset["id"] for asset in self.data["assets"]]
         self.assertEqual(len(ids), len(set(ids)))
 
-    def test_all_sources_and_licenses_use_https(self):
+    def test_all_sources_use_https_and_external_licenses_are_verified(self):
         for asset in self.data["assets"]:
             module.require_https(asset["sourcePage"], "sourcePage", asset["id"])
-            module.require_https(asset["licenseUrl"], "licenseUrl", asset["id"])
+            self.assertTrue(asset.get("license"), f'{asset["id"]}: license/provenance description is required')
+            if asset["provider"] == "project-authored":
+                # Do not invent a third-party license URL for work authored
+                # in this repository when the repository has no declared
+                # distribution license. The source reference and provenance
+                # description remain mandatory.
+                self.assertNotIn("licenseUrl", asset)
+            else:
+                module.require_https(asset["licenseUrl"], "licenseUrl", asset["id"])
 
     def test_level_zero_carpet_candidate_is_present(self):
         carpet = next(a for a in self.data["assets"] if a["id"] == "ambientcg-carpet-016")
