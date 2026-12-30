@@ -53,6 +53,10 @@ CONCRETE_TEXTURE_DIR = Path(os.environ.get(
     "CRATE_CONCRETE_TEXTURE_DIR",
     ROOT / "public/assets/level-1/concrete_floor_worn_001",
 ))
+CONCRETE_WALL_TEXTURE_DIR = Path(os.environ.get(
+    "CRATE_CONCRETE_WALL_TEXTURE_DIR",
+    ROOT / "public/assets/level-1/concrete_wall_008",
+))
 COLLIDER_OUTPUT = Path(os.environ.get(
     "CRATE_COLLIDER_OUTPUT",
     ROOT / "public/assets/level-1/generated/level1_featureless_crate_colliders.json",
@@ -119,7 +123,9 @@ def make_wood_material():
     # Bake the albedo tint into the image pixels. A Hue/Saturation shader
     # node is not reliably represented by glTF, so leaving the correction in
     # the node graph would make the game asset brighter than the Blender view.
-    albedo_multiplier = np.array((0.50, 0.42, 0.32), dtype=np.float32)
+    # Keep the wood visibly aged and matte in the neutral render; final in-game
+    # color still depends on the actual Level 1 light and exposure.
+    albedo_multiplier = np.array((0.38, 0.31, 0.23), dtype=np.float32)
     if color:
         pixels = np.empty(len(color.pixels), dtype=np.float32)
         color.pixels.foreach_get(pixels)
@@ -340,10 +346,63 @@ def make_concrete_floor_material():
     return material
 
 
+def make_concrete_wall_material():
+    material = bpy.data.materials.new("Level1_Discolored_Concrete_Wall_PBR")
+    material.use_nodes = True
+    nodes = material.node_tree.nodes
+    links = material.node_tree.links
+    shader = nodes.get("Principled BSDF")
+    shader.inputs["Roughness"].default_value = 0.9
+    shader.inputs["Metallic"].default_value = 0.0
+
+    def surface_map(suffix, color_space, name):
+        matches = sorted(CONCRETE_WALL_TEXTURE_DIR.glob(f"*_{suffix}_2k.jpg"))
+        if not matches:
+            return None
+        image = bpy.data.images.load(str(matches[0]), check_existing=True)
+        image.colorspace_settings.name = color_space
+        image.pack()
+        return image_node(nodes, image, name)
+
+    color = surface_map("diff", "sRGB", "Concrete_Wall_Color_2K")
+    rough = surface_map("rough", "Non-Color", "Concrete_Wall_Roughness_2K")
+    arm = surface_map("arm", "Non-Color", "Concrete_Wall_ARM_2K")
+    normal = surface_map("nor_gl", "Non-Color", "Concrete_Wall_Normal_OpenGL_2K")
+
+    if color:
+        links.new(color.outputs["Color"], shader.inputs["Base Color"])
+    else:
+        shader.inputs["Base Color"].default_value = (0.20, 0.21, 0.20, 1.0)
+    if rough:
+        links.new(rough.outputs["Color"], shader.inputs["Roughness"])
+    elif arm:
+        separate = nodes.new("ShaderNodeSeparateColor")
+        separate.mode = "RGB"
+        links.new(arm.outputs["Color"], separate.inputs["Color"])
+        links.new(separate.outputs["Green"], shader.inputs["Roughness"])
+    if normal:
+        normal_node = nodes.new("ShaderNodeNormalMap")
+        normal_node.space = "TANGENT"
+        normal_node.inputs["Strength"].default_value = 0.38
+        links.new(normal.outputs["Color"], normal_node.inputs["Color"])
+        links.new(normal_node.outputs["Normal"], shader.inputs["Normal"])
+    if arm:
+        separate = nodes.new("ShaderNodeSeparateColor")
+        separate.mode = "RGB"
+        links.new(arm.outputs["Color"], separate.inputs["Color"])
+        links.new(separate.outputs["Blue"], shader.inputs["Metallic"])
+
+    material["source_material"] = "Poly Haven Concrete Wall 008 (CC0)"
+    material["source_texture_directory"] = str(CONCRETE_WALL_TEXTURE_DIR)
+    material["preview_only"] = True
+    return material
+
+
 def add_level1_floor_context(collection):
-    # This is preview-only staging. It is in the editable .blend but excluded
-    # from the exported crate GLB because only body/lid are selected at export.
-    bpy.ops.mesh.primitive_plane_add(size=2.0, location=(0.0, 0.0, -0.002))
+    # Preview-only architecture is deliberately kept out of the game GLB.
+    # The floor top sits 0.5 mm below the crate base to avoid z-fighting while
+    # preserving a convincing contact shadow.
+    bpy.ops.mesh.primitive_plane_add(size=2.0, location=(0.0, 0.0, -0.0005))
     floor = bpy.context.object
     floor.name = "Preview_Only_Level1_Worn_Concrete_Floor"
     floor.dimensions = (3.0, 3.0, 0.0)
@@ -354,7 +413,26 @@ def add_level1_floor_context(collection):
     collection.objects.link(floor)
     floor["preview_only"] = True
     floor["source_lore_context"] = "Level 1 Halls: concrete floors"
-    return floor
+    floor["contact_offset_m"] = -0.0005
+
+    # The Level 1 Halls include bland, discolored concrete walls. This is a
+    # neutral wall-context backdrop, not a claim about a specific room layout.
+    bpy.ops.mesh.primitive_plane_add(
+        size=2.0,
+        location=(0.0, 0.62, 1.10),
+        rotation=(math.radians(90), 0.0, 0.0),
+    )
+    wall = bpy.context.object
+    wall.name = "Preview_Only_Level1_Discolored_Concrete_Wall"
+    wall.dimensions = (3.0, 2.2, 0.0)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    wall.data.materials.append(make_concrete_wall_material())
+    for old_collection in list(wall.users_collection):
+        old_collection.objects.unlink(wall)
+    collection.objects.link(wall)
+    wall["preview_only"] = True
+    wall["source_lore_context"] = "Level 1 Halls: bland, discolored concrete walls"
+    return floor, wall
 
 
 def make_studio_setup(collection):
@@ -633,11 +711,40 @@ def build_crate():
     scene.render.filepath = str(OPEN_PREVIEW_OUTPUT)
     bpy.ops.render.render(write_still=True)
 
-    # A third preview places the closed crate on the repository's actual
-    # CC0 worn-concrete floor candidate. The staging floor is preview-only
-    # and is never included in the crate GLB export.
+    # A third preview places the closed crate against concrete floor/wall
+    # candidates. Hide product softboxes for this pass and use one restrained
+    # overhead practical-like source so the asset is judged under flatter,
+    # cooler warehouse-style illumination. This is art-direction lighting,
+    # not a claim that every Level 1 area has this exact fixture or intensity.
     lid.location = (0.0, 0.0, lid_center_z)
     lid.rotation_euler = (0.0, 0.0, 0.0)
+    for obj in studio.objects:
+        if obj.type == "LIGHT" and obj.name.startswith("Studio_"):
+            obj.hide_render = True
+
+    bpy.ops.object.light_add(type="AREA", location=(0.0, -0.05, 2.15))
+    context_light = bpy.context.object
+    context_light.name = "Preview_Only_Level1_Overhead_Area_Light"
+    context_light.data.energy = 165
+    context_light.data.shape = "RECTANGLE"
+    context_light.data.size = 0.75
+    context_light.data.size_y = 0.12
+    context_light.data.color = (0.82, 0.88, 1.0)
+    context_target = Vector((0.0, 0.05, 0.15))
+    context_light.rotation_euler = (
+        context_target - context_light.location
+    ).to_track_quat("-Z", "Y").to_euler()
+    for old_collection in list(context_light.users_collection):
+        old_collection.objects.unlink(context_light)
+    studio.objects.link(context_light)
+    context_light["preview_only"] = True
+    context_light["note"] = "Neutral/cool overhead stress light; not a canon-specific lighting specification."
+
+    world_background = scene.world.node_tree.nodes.get("Background")
+    world_background.inputs["Color"].default_value = (0.12, 0.13, 0.14, 1.0)
+    world_background.inputs["Strength"].default_value = 0.10
+    scene.view_settings.exposure = -0.55
+
     scene.camera.location = (1.45, -2.15, 1.05)
     target = Vector((0.0, 0.0, HEIGHT * 0.36))
     scene.camera.rotation_euler = (target - scene.camera.location).to_track_quat("-Z", "Y").to_euler()
