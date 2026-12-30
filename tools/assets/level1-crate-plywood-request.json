@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "resolution": "2K",
+  "format": "jpg",
+  "assets": [
+    {
+      "manifestId": "polyhaven-level1-crate-plywood",
+      "providerAssetId": "plywood",
+      "name": "Plywood",
+      "sourcePage": "https://polyhaven.com/a/plywood",
+      "license": "CC0 1.0",
+      "targetDirectory": "public/assets/level-1/plywood",
+      "requiredMaps": [
+        "ao",
+        "arm",
+        "diff",
+        "disp",
+        "nor_gl",
+        "rough"
+      ],
+      "intendedUse": "Primary broad plywood panel surface for a plain, featureless Level 1 wooden box. Use on large continuous faces and a simple fitted lid; geometry should add restrained perimeter reinforcing rails and corner battens inspired by the Wikidot crate reference image. Do not add agent markings, red numbering, logos, labels, rope, locks, metal corners or decorative trim. The plywood texture is a surface candidate, not a ready-made crate."
+    }
+  ]
+}
