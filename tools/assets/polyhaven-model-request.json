@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "assetId": "polyhaven-mounted-fluorescent-lights",
+  "provider": "Poly Haven",
+  "providerAssetId": "mounted_fluorescent_lights",
+  "resolution": "2K",
+  "format": "gltf",
+  "destination": "public/assets/level-0/mounted_fluorescent_lights",
+  "license": "CC0 1.0",
+  "notes": "Fixture candidate only; preserve source variants and inspect scene geometry, bounds, PBR maps, and ceiling mounting in engine."
+}

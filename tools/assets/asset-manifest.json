@@ -203,6 +203,30 @@
           "sha256": "0ca21e724a0a29c20505e6827fb667ab652db434bb9147399aaf1a1063461318"
         }
       ]
+    },
+    {
+      "id": "polyhaven-mounted-fluorescent-lights",
+      "name": "Mounted Fluorescent Lights",
+      "provider": "polyhaven",
+      "providerAssetId": "mounted_fluorescent_lights",
+      "sourcePage": "https://polyhaven.com/a/mounted_fluorescent_lights",
+      "apiInfoEndpoint": "https://api.polyhaven.com/info/mounted_fluorescent_lights",
+      "apiFilesEndpoint": "https://api.polyhaven.com/files/mounted_fluorescent_lights",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "model",
+      "resolution": "2K glTF",
+      "reportedTriangles": 18000,
+      "reportedDimensions": "approximately 0.91 m wide by 0.65 m deep; confirm from downloaded scene bounds",
+      "intendedLevels": [
+        "Level 0 (fluorescent fixture candidate)"
+      ],
+      "intendedUse": "Overhead fluorescent fixture candidate. The lore specifies fluorescent lighting but not a specific housing; inspect all source variants and choose only a plausible ceiling-mounted option.",
+      "realismGrade": "B-candidate",
+      "decision": "priority-download",
+      "downloadStatus": "queued-for-acquisition",
+      "productionApproval": "pending-in-engine-geometry-material-scale-and-lighting-review",
+      "notes": "Use official Poly Haven API only. Acquire the 2K glTF plus listed dependencies; inspect scene variants, bounds, nodes, meshes, materials, maps, mounting and draw calls before production approval."
     }
   ]
 }
