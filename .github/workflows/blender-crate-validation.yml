@@ -143,6 +143,7 @@ jobs:
         run: |
           python tools/blender/validate_crate_glb.py \
             --input artifacts/level1_featureless_crate.glb \
+            --colliders artifacts/level1_featureless_crate_colliders.json \
             --report artifacts/level1_crate_glb_validation.json
 
       - name: Upload Blender build artifacts for visual inspection
