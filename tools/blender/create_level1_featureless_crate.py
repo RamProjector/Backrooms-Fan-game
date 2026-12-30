@@ -513,11 +513,53 @@ def build_crate():
             "size": [BOARD, inner_d, wall_height],
         },
     ]
+    # Collider transforms must use the same basis and units as the exported
+    # glTF nodes. Rapier cuboids consume half-extents, not full dimensions.
+    gltf_body_colliders = [
+        {"name": box["name"], **blender_box_to_gltf_collider(box)}
+        for box in collider_boxes
+    ]
+    gltf_lid_collider = {
+        "shape": "cuboid",
+        "center_m": [0.0, 0.0, 0.0],
+        "half_extents_m": [lid_width / 2, BOARD / 2, lid_depth / 2],
+    }
     body["collision_shape"] = "compound-panels"
-    body["collider_boxes_json"] = json.dumps(collider_boxes, separators=(",", ":"))
-    lid["collision_shape"] = "box"
-    lid["collision_size_m"] = [lid_width, lid_depth, BOARD]
+    body["collider_coordinate_system"] = "glTF Y-up meters"
+    body["collider_boxes_json"] = json.dumps(
+        gltf_body_colliders, separators=(",", ":")
+    )
+    lid["collision_shape"] = "cuboid"
+    lid["collision_coordinate_system"] = "glTF Y-up meters"
+    lid["collision_half_extents_m"] = gltf_lid_collider["half_extents_m"]
     lid["collision_center_local_m"] = [0.0, 0.0, 0.0]
+
+    collider_data = {
+        "schema_version": 1,
+        "asset": "level1_featureless_crate",
+        "coordinate_system": "glTF Y-up",
+        "units": "meters",
+        "rapier_dimensions": (
+            "half-extents; pass directly to ColliderDesc.cuboid(hx, hy, hz)"
+        ),
+        "body": {
+            "node": "Level1_Featureless_Crate_Body",
+            "origin": "bottom_center",
+            "shape": "compound",
+            "colliders": gltf_body_colliders,
+        },
+        "lid": {
+            "node": "Crate_Lid_Removable",
+            "origin": "lid_center",
+            "shape": "cuboid",
+            "colliders": [gltf_lid_collider],
+        },
+    }
+    COLLIDER_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    COLLIDER_OUTPUT.write_text(
+        json.dumps(collider_data, indent=2) + "\\n",
+        encoding="utf-8",
+    )
 
     validation = validate_geometry(body, lid, wall_height, lid_width, lid_depth)
     body["geometry_validation"] = "passed"
