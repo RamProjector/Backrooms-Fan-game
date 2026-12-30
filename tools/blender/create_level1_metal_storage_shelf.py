@@ -273,27 +273,33 @@ def make_preview_concrete_material(name, directory: Path, fallback_color):
 def create_rack(collection):
     frame_mat = make_metal_material(
         "Shelf_Powder_Coated_Steel",
-        (0.105, 0.125, 0.135),
-        metallic=0.62,
-        roughness=0.62,
+        (0.045, 0.055, 0.060),
+        metallic=0.32,
+        roughness=0.82,
     )
     pan_mat = make_metal_material(
         "Shelf_Galvanized_Deck_Sheet",
-        (0.24, 0.255, 0.25),
-        metallic=0.58,
-        roughness=0.68,
+        (0.13, 0.145, 0.150),
+        metallic=0.34,
+        roughness=0.84,
     )
     hardware_mat = make_metal_material(
         "Shelf_Dark_Fasteners",
-        (0.065, 0.078, 0.082),
-        metallic=0.78,
-        roughness=0.55,
+        (0.025, 0.030, 0.034),
+        metallic=0.58,
+        roughness=0.78,
     )
     slot_mat = make_metal_material(
         "Shelf_Upright_Slot_Recesses",
-        (0.035, 0.042, 0.045),
-        metallic=0.35,
-        roughness=0.82,
+        (0.008, 0.012, 0.014),
+        metallic=0.18,
+        roughness=0.92,
+    )
+    wear_mat = make_metal_material(
+        "Shelf_Localized_Bare_Steel_Scuffs",
+        (0.18, 0.19, 0.18),
+        metallic=0.42,
+        roughness=0.74,
     )
 
     parts = []
@@ -442,6 +448,37 @@ def create_rack(collection):
         0.012, frame_mat, collection,
     ))
 
+    # A few narrow, localized abrasions break up the clean coating at
+    # common handling/contact height. These are sparse art-direction details,
+    # not a blanket grunge pass or a canon-specific damage pattern.
+    front_surface_y = -RACK_DEPTH / 2 - 0.00015
+    for upright_index, x in enumerate(x_positions):
+        scuff_specs = (
+            (-0.010, 0.34, 0.010, 0.0018),
+            (0.008, 0.92, 0.008, 0.0012),
+            (-0.006, 1.54, 0.009, 0.0014),
+        )
+        for scuff_index, (offset_x, z, width, height) in enumerate(scuff_specs):
+            parts.append(add_box(
+                f"Front_Upright_{upright_index}_Localized_Scuff_{scuff_index}",
+                (width, 0.00030, height),
+                (x + offset_x, front_surface_y, z),
+                wear_mat, collection,
+                bevel=0.00008,
+            ))
+
+    # A few scuffs on the front edge of the lower two deck pans are visible
+    # when crates are removed; they remain small and non-decorative.
+    for tier, level in enumerate(SHELF_LEVELS[:2]):
+        for side in (-1, 1):
+            parts.append(add_box(
+                f"Tier_{tier}_Front_Lip_Scuff_{side}",
+                (0.014, 0.00030, 0.0010),
+                (side * 0.43, -inside_depth / 2 - 0.00015, level + 0.008),
+                wear_mat, collection,
+                bevel=0.00005,
+            ))
+
     # Small top tie bars keep the four posts visually tied together.
     for side_name, y in (("Front", front_y), ("Rear", rear_y)):
         parts.append(add_box(
@@ -521,9 +558,9 @@ def add_camera_and_lights(scene, collection):
     move_to_collection(camera, collection)
 
     lights = [
-        ("Shelf_Key_Area", (1.1, -2.2, 3.45), 1050, 2.6),
-        ("Shelf_Fill_Area", (-2.4, -1.2, 2.35), 650, 2.2),
-        ("Shelf_Rim_Area", (0.4, 2.0, 3.1), 900, 2.0),
+        ("Shelf_Key_Area", (1.1, -2.2, 3.45), 720, 2.6),
+        ("Shelf_Fill_Area", (-2.4, -1.2, 2.35), 360, 2.2),
+        ("Shelf_Rim_Area", (0.4, 2.0, 3.1), 520, 2.0),
     ]
     for name, location, power, size in lights:
         bpy.ops.object.light_add(type="AREA", location=location)
