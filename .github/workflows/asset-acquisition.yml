@@ -1,0 +1,38 @@
+name: Asset acquisition toolkit
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/asset-acquisition.yml'
+      - 'tools/assets/**'
+      - 'docs/ASSET_ACQUISITION.md'
+      - '.gitignore'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/asset-acquisition.yml'
+      - 'tools/assets/**'
+      - 'docs/ASSET_ACQUISITION.md'
+      - '.gitignore'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: asset-acquisition-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate manifest, ZIP, tests, and offline dry-run
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate committed toolkit
+        run: python tools/assets/validate_asset_kit.py
