@@ -27,7 +27,7 @@ EXPECTED_DECKS = {
     "shelf_deck_3",
     "shelf_deck_4",
 }
-EXPECTED_LEVELS = (0.12, 0.64, 1.16, 1.68)
+EXPECTED_LEVELS = (0.12, 0.72, 1.32, 1.92)
 POST = 0.040
 RACK_WIDTH = 1.40
 RACK_DEPTH = 0.60
