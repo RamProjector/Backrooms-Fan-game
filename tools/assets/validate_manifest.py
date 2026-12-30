@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools" / "assets" / "asset-manifest.json"
-ALLOWED_PROVIDERS = {"ambientcg", "polyhaven"}
+ALLOWED_PROVIDERS = {"ambientcg", "polyhaven", "project-authored"}
 ALLOWED_KINDS = {"material", "model"}
 ALLOWED_DECISIONS = {"priority-download", "evaluation-only", "later-pack"}
 
@@ -33,8 +33,13 @@ def validate(data: dict) -> None:
         asset_id = item.get("id", f"assets[{index}]")
         required = (
             "id", "name", "provider", "sourcePage", "license",
-            "licenseUrl", "assetKind", "intendedLevels", "decision",
+            "assetKind", "intendedLevels", "decision",
         )
+        # External downloads must carry a verifiable provider license URL.
+        # Original project-authored work can have a source reference while the
+        # repository owner is still deciding the repository-wide distribution license.
+        if item.get("provider") != "project-authored":
+            required += ("licenseUrl",)
         missing = [key for key in required if not item.get(key)]
         if missing:
             raise ValueError(f"{asset_id}: missing required fields: {', '.join(missing)}")
@@ -52,7 +57,10 @@ def validate(data: dict) -> None:
             raise ValueError(f"{asset_id}: intendedLevels must be a non-empty list")
 
         require_https(item["sourcePage"], "sourcePage", asset_id)
-        require_https(item["licenseUrl"], "licenseUrl", asset_id)
+        if item.get("licenseUrl"):
+            require_https(item["licenseUrl"], "licenseUrl", asset_id)
+        elif item.get("provider") != "project-authored":
+            raise ValueError(f"{asset_id}: external assets must provide licenseUrl")
         for url_field in ("downloadUrl",):
             if item.get(url_field):
                 require_https(item[url_field], url_field, asset_id)
