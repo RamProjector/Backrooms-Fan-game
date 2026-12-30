@@ -120,7 +120,7 @@ These remain comparison candidates until their 2K maps are acquired, hash-verifi
 CC0 permits broad reuse, but it does not establish lore accuracy, scale, realism, visual fit, or performance. Preserve source/license records and verify the actual files before accepting any future download.
 
 
-## Level 1 — The Habitable Zone: verified pipe kit and queued concrete materials
+## Level 1 — The Habitable Zone: acquired pipe and concrete materials
 
 The Backrooms Wikidot Level 1 article distinguishes broad halls from narrow, more navigable concrete corridors. In the Aquila Sector it describes grey walls and flooring, large pillars, and small ceiling pipes that can leak damp water. Keep halls and corridors as separate generation grammars; do not reuse the Level 0 mono-yellow palette throughout Level 1.
 
@@ -144,7 +144,9 @@ The kit contains metal and PVC parts, fittings and valves. Select only individua
 - Source: https://polyhaven.com/a/concrete_floor_worn_001
 - Official API: `https://api.polyhaven.com/info/concrete_floor_worn_001` and `https://api.polyhaven.com/files/concrete_floor_worn_001`.
 - License: CC0 1.0.
-- Planned location: `public/assets/level-1/concrete_floor_worn_001/`.
+- Location: `public/assets/level-1/concrete_floor_worn_001/`.
+- Acquired: 6 files, 4,094,383 bytes. Binary commit: `5f67238acc9aff2ddadaa013a600f28cc802cfd5cf4e480cb57fb530f4580f2c`.
+- Per-file SHA-256 and provider MD5 values are recorded in `asset-metadata.json` and the asset manifest.
 - Required maps: 2K JPG AO, ARM, diffuse, displacement, OpenGL normal and roughness.
 - Intended use: worn grey floor candidate for Level 1 halls; actual puddles and water behavior remain separate systems.
 
@@ -153,7 +155,9 @@ The kit contains metal and PVC parts, fittings and valves. Select only individua
 - Source: https://polyhaven.com/a/concrete_wall_008
 - Official API: `https://api.polyhaven.com/info/concrete_wall_008` and `https://api.polyhaven.com/files/concrete_wall_008`.
 - License: CC0 1.0.
-- Planned location: `public/assets/level-1/concrete_wall_008/`.
+- Location: `public/assets/level-1/concrete_wall_008/`.
+- Acquired: 6 files, 12,563,216 bytes. Binary commit: `5f67238acc9aff2ddadaa013a600f28cc802cfd5cf4e480cb57fb530f4580f2c`.
+- Per-file SHA-256 and provider MD5 values are recorded in `asset-metadata.json` and the asset manifest.
 - Required maps: 2K JPG AO, ARM, diffuse, displacement, OpenGL normal and roughness.
 - Intended use: selected grey concrete wall and pillar surfaces with worn/chipped variation.
 
