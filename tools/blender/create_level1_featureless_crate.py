@@ -613,8 +613,12 @@ def build_crate():
         export_yup=True,
     )
 
-    # Closed preview.
+    # Closed studio preview.
     bpy.ops.render.render(write_still=True)
+
+    # Add the preview-only Level 1 concrete floor before the open-lid view so
+    # the removed lid visibly rests on a surface rather than appearing to float.
+    add_level1_floor_context(studio)
 
     # Second inspection view: remove the lid from the opening, move it beside
     # the crate and tilt it slightly around its own center. This is a static
@@ -634,7 +638,6 @@ def build_crate():
     # and is never included in the crate GLB export.
     lid.location = (0.0, 0.0, lid_center_z)
     lid.rotation_euler = (0.0, 0.0, 0.0)
-    add_level1_floor_context(studio)
     scene.camera.location = (1.45, -2.15, 1.05)
     target = Vector((0.0, 0.0, HEIGHT * 0.36))
     scene.camera.rotation_euler = (target - scene.camera.location).to_track_quat("-Z", "Y").to_euler()
