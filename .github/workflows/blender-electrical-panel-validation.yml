@@ -124,6 +124,7 @@ jobs:
             --report artifacts/level1_electrical_panel_validation.json
 
       - name: Upload editable model and inspection renders
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: level1-electrical-panel-blender-build
