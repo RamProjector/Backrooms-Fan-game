@@ -28,7 +28,7 @@ See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksu
 ## Blender-authored crate candidate
 
 - `tools/blender/create_level1_featureless_crate.py` builds a lore-constrained Level 1 wooden crate body and separately removable lid.
-- The Blender 4.5.17 LTS workflow generates and validates the GLB, editable .blend source, closed-crate preview and open-lid preview.
+- The Blender 4.5.17 LTS workflow generates the GLB, editable .blend source, closed/open studio previews and a Level 1 concrete-floor context render, then validates GLB geometry/materials and body-lid contact.
 - Generated files are available as the GitHub Actions artifact `level1-crate-blender-build`; they are not marked production-approved until visual inspection and in-engine review.
 - See [Blender Asset Pipeline](docs/BLENDER_ASSET_PIPELINE.md) for dimensions, material review, collision metadata and acceptance criteria.
 
