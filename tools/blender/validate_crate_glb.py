@@ -108,14 +108,14 @@ def validate_collider_sidecar(
     require(body.get("shape") == "compound", "Body collider must be compound")
     body_colliders = body.get("colliders", [])
     expected_names = {
-        "base_panel",
+        "base_floor",
         "front_wall",
         "back_wall",
         "left_wall",
         "right_wall",
     }
     require({item.get("name") for item in body_colliders} == expected_names,
-            "Body sidecar must contain the plywood base and four framed wall colliders")
+            "Body sidecar must contain one bottom assembly and four upper wall shells")
     require(len(body_colliders) == 5, "Body must have exactly five compound colliders")
 
     body_union_min = [float("inf")] * 3
@@ -142,14 +142,17 @@ def validate_collider_sidecar(
         require(abs(body_union_max[axis] - expected_body_max[axis]) < 1e-4,
                 f"Body collider union maximum differs from render mesh on axis {axis}")
 
-    # Verify the five compound boxes match the plywood-frame construction,
-    # not merely the body's overall bounding box. A union-only test could pass
-    # while leaving the recessed plywood panels without collision coverage.
+    # Verify the five boxes match the actual construction and meet only at
+    # their boundary planes. A union-only test can pass while panels are left
+    # uncovered or multiple collision volumes occupy the same solid space.
     frame_width = float(body.get("frame_member_width_m", 0.0))
     panel_thickness = float(body.get("plywood_panel_thickness_m", 0.0))
+    base_shell_height = float(body.get("base_shell_height_m", 0.0))
     wall_thickness = float(body.get("wall_shell_thickness_m", 0.0))
     require(frame_width > 0 and panel_thickness > 0,
             "Collider sidecar must provide frame and plywood thickness metadata")
+    require(abs(base_shell_height - (frame_width + panel_thickness)) < 1e-6,
+            "Bottom shell must cover the lower frame rail plus plywood floor thickness")
     require(abs(wall_thickness - (frame_width + panel_thickness)) < 1e-6,
             "Wall collider thickness must cover the frame member plus plywood panel")
 
@@ -158,51 +161,71 @@ def validate_collider_sidecar(
     body_depth = expected_body_max[2] - expected_body_min[2]
     center_x = (expected_body_min[0] + expected_body_max[0]) / 2
     center_z = (expected_body_min[2] + expected_body_max[2]) / 2
-    base_center_y = expected_body_min[1] + frame_width + panel_thickness / 2
-    expected_panels = {
-        "base_panel": (
+    upper_wall_height = body_height - base_shell_height
+    require(upper_wall_height > 0,
+            "Upper wall collision shells must have positive height")
+    base_center_y = expected_body_min[1] + base_shell_height / 2
+    wall_center_y = expected_body_min[1] + base_shell_height + upper_wall_height / 2
+
+    expected_layout = {
+        "base_floor": (
             [center_x, base_center_y, center_z],
-            [
-                (body_width - 2 * frame_width) / 2,
-                panel_thickness / 2,
-                (body_depth - 2 * frame_width) / 2,
-            ],
+            [body_width / 2, base_shell_height / 2, body_depth / 2],
         ),
         "front_wall": (
-            [center_x, expected_body_min[1] + body_height / 2,
-             expected_body_max[2] - wall_thickness / 2],
-            [body_width / 2, body_height / 2, wall_thickness / 2],
+            [center_x, wall_center_y, expected_body_max[2] - wall_thickness / 2],
+            [body_width / 2, upper_wall_height / 2, wall_thickness / 2],
         ),
         "back_wall": (
-            [center_x, expected_body_min[1] + body_height / 2,
-             expected_body_min[2] + wall_thickness / 2],
-            [body_width / 2, body_height / 2, wall_thickness / 2],
+            [center_x, wall_center_y, expected_body_min[2] + wall_thickness / 2],
+            [body_width / 2, upper_wall_height / 2, wall_thickness / 2],
         ),
         "left_wall": (
-            [expected_body_min[0] + wall_thickness / 2,
-             expected_body_min[1] + body_height / 2, center_z],
-            [wall_thickness / 2, body_height / 2,
+            [expected_body_min[0] + wall_thickness / 2, wall_center_y, center_z],
+            [wall_thickness / 2, upper_wall_height / 2,
              max(0.0, body_depth - 2 * wall_thickness) / 2],
         ),
         "right_wall": (
-            [expected_body_max[0] - wall_thickness / 2,
-             expected_body_min[1] + body_height / 2, center_z],
-            [wall_thickness / 2, body_height / 2,
+            [expected_body_max[0] - wall_thickness / 2, wall_center_y, center_z],
+            [wall_thickness / 2, upper_wall_height / 2,
              max(0.0, body_depth - 2 * wall_thickness) / 2],
         ),
     }
+
     by_name = {item.get("name"): item for item in body_colliders}
-    for name, (expected_center, expected_half) in expected_panels.items():
+    collider_bounds = {}
+    for name, (expected_center, expected_half) in expected_layout.items():
         collider = by_name[name]
         actual_center = [float(value) for value in collider["center_m"]]
         actual_half = [float(value) for value in collider["half_extents_m"]]
         require(all(abs(a - b) < 1e-4 for a, b in zip(actual_center, expected_center)),
-                f"{name} center does not match its framed-wall layout")
+                f"{name} center does not match its intended non-overlapping layout")
         require(all(abs(a - b) < 1e-4 for a, b in zip(actual_half, expected_half)),
-                f"{name} half-extents do not cover the corresponding frame and plywood panel")
+                f"{name} half-extents do not match its intended frame/panel coverage")
+        collider_bounds[name] = (
+            [actual_center[i] - actual_half[i] for i in range(3)],
+            [actual_center[i] + actual_half[i] for i in range(3)],
+        )
+
+    # Pairwise positive-volume overlap is forbidden. Touching faces/edges are
+    # acceptable; a small tolerance absorbs float32 GLB round-trip noise.
+    overlap_tolerance = 1e-6
+    names = list(collider_bounds)
+    for index, first_name in enumerate(names):
+        first_min, first_max = collider_bounds[first_name]
+        for second_name in names[index + 1:]:
+            second_min, second_max = collider_bounds[second_name]
+            overlap = [
+                min(first_max[axis], second_max[axis])
+                - max(first_min[axis], second_min[axis])
+                for axis in range(3)
+            ]
+            require(
+                not all(value > overlap_tolerance for value in overlap),
+                f"Body colliders {first_name} and {second_name} have overlapping volume",
+            )
     require(body_depth > 2 * wall_thickness,
             "Crate depth is insufficient for non-overlapping side-wall colliders")
-
     lid = data.get("lid", {})
     require(lid.get("node") == "Crate_Lid_Removable", "Lid collider node does not match GLB")
     require(lid.get("origin") == "lid_center", "Lid collider origin must be lid_center")
@@ -234,8 +257,9 @@ def validate_collider_sidecar(
     return {
         "sidecar_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "body_collider_count": len(body_colliders),
+        "base_shell_height_m": base_shell_height,
         "wall_shell_thickness_m": wall_thickness,
-        "body_collider_layout": "five frame-and-panel colliders; side shells trimmed between front/back shells",
+        "body_collider_layout": "one bottom assembly plus four non-overlapping upper wall shells",
         "lid_collider_count": len(lid_colliders),
         "body_collider_union_min_m": body_union_min,
         "body_collider_union_max_m": body_union_max,
