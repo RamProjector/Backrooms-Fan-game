@@ -10,9 +10,11 @@ This is a Blender Python source generator, not a claim that a rendered or valida
 
 The current Level 1 article describes featureless wooden boxes found on shelves or floors. It does not define exact dimensions, board count, lid construction, joinery, or hardware. The generator therefore uses a restrained proposed construction:
 
-- Default dimensions: 0.60 m wide × 0.45 m deep × 0.40 m high.
-- Plain body assembled from six simple board surfaces.
-- Separate, plain removable lid.
+- Default closed dimensions: 0.60 m wide × 0.45 m deep × 0.40 m high.
+- Body assembled from a base and four butt-fitted walls; the front/back panels fit between the side panels.
+- Separate, plain removable lid with a small inset fit tolerance; it seats directly on the wall tops.
+- UV cube projection is applied to each board to preserve face proportions and orientation.
+- Body origin is set at the bottom center; the lid has an independent center pivot.
 - No handles, rope, metal corners, labels, locks, stencils, logos, or decorative trim.
 - Small edge breaks only; no exaggerated bevels or artificial damage.
 
@@ -33,12 +35,13 @@ Run from the repository root:
 Optional environment variables:
 
     CRATE_OUTPUT=public/assets/level-1/generated/level1_featureless_crate.glb
+    CRATE_BLEND_OUTPUT=public/assets/level-1/generated/level1_featureless_crate.blend
     CRATE_TEXTURE_DIR=public/assets/level-1/wooden_planks
     CRATE_WIDTH=0.60
     CRATE_DEPTH=0.45
     CRATE_HEIGHT=0.40
 
-The generated output is intentionally not committed by this source-only change. Generate it with Blender, inspect it, then record the Blender version, source script revision, output hash, dimensions, triangle count, texture dependencies, and license/provenance before adding a binary artifact.
+The script saves both an editable .blend source file and a GLB export. The generated outputs are intentionally not committed by this source-only change. Generate them with Blender, inspect them, then record the Blender version, source script revision, output hashes, dimensions, triangle count, texture dependencies, and license/provenance before adding binary artifacts.
 
 ### Required review before game integration
 
@@ -48,7 +51,7 @@ The generated output is intentionally not committed by this source-only change. 
 4. Confirm the PBR maps are assigned correctly and the crate does not look varnished, ornate, or freshly manufactured.
 5. Inspect the crate in Level 1 lighting, not only in a neutral studio render.
 6. Measure triangle count, draw calls, texture memory and collider cost in the target runtime.
-7. Build simple body and lid colliders separately; do not use render mesh collision by default.
+7. Build a compound body collider from the base and four walls, plus a separate lid collider; do not use one solid box collider that fills the crate interior or use render-mesh collision by default.
 8. Confirm lid interaction and physical behavior in the actual game before production approval.
 
 ### What this does not implement
