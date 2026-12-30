@@ -100,7 +100,7 @@ jobs:
 
           with open_preview.open("rb") as stream:
               open_header = stream.read(24)
-          if open_header[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+          if open_header[:8] != b"\x89PNG\r\n\x1a\n":
               raise SystemExit("Open-lid preview is not a PNG image")
           open_width, open_height = struct.unpack(">II", open_header[16:24])
           if open_width < 1000 or open_height < 1000:
