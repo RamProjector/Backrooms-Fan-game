@@ -40,6 +40,10 @@ PREVIEW_OUTPUT = Path(os.environ.get(
     "CRATE_PREVIEW_OUTPUT",
     ROOT / "public/assets/level-1/generated/level1_featureless_crate_preview.png",
 ))
+OPEN_PREVIEW_OUTPUT = Path(os.environ.get(
+    "CRATE_OPEN_PREVIEW_OUTPUT",
+    ROOT / "public/assets/level-1/generated/level1_featureless_crate_open_preview.png",
+))
 TEXTURE_DIR = Path(os.environ.get(
     "CRATE_TEXTURE_DIR",
     ROOT / "public/assets/level-1/wooden_planks",
@@ -102,7 +106,12 @@ def make_wood_material():
 
     if color:
         node = image_node(nodes, color, "Wood_Color_2K")
-        links.new(node.outputs["Color"], shader.inputs["Base Color"])
+        correction = nodes.new("ShaderNodeHueSaturation")
+        correction.name = "Muted_Aged_Wood_Color"
+        correction.inputs["Saturation"].default_value = 0.78
+        correction.inputs["Value"].default_value = 0.68
+        links.new(node.outputs["Color"], correction.inputs["Color"])
+        links.new(correction.outputs["Color"], shader.inputs["Base Color"])
 
     if arm:
         node = image_node(nodes, arm, "Wood_ARM_2K")
@@ -124,7 +133,7 @@ def make_wood_material():
         node = image_node(nodes, normal, "Wood_Normal_OpenGL_2K")
         normal_node = nodes.new("ShaderNodeNormalMap")
         normal_node.space = "TANGENT"
-        normal_node.inputs["Strength"].default_value = 0.45
+        normal_node.inputs["Strength"].default_value = 0.32
         links.new(node.outputs["Color"], normal_node.inputs["Color"])
         links.new(normal_node.outputs["Normal"], shader.inputs["Normal"])
 
@@ -258,16 +267,16 @@ def make_studio_setup(collection):
             old_collection.objects.unlink(obj)
         collection.objects.link(obj)
 
-    area_light("Studio_Key_Softbox", (0.0, -1.05, 1.35), 420, 1.0, (1.0, 0.91, 0.80))
-    area_light("Studio_Fill_Softbox", (1.15, 0.25, 0.78), 220, 0.85, (0.78, 0.86, 1.0))
-    area_light("Studio_Rim_Softbox", (-0.8, 0.75, 1.15), 320, 0.75, (1.0, 0.96, 0.88))
+    area_light("Studio_Key_Softbox", (0.0, -1.05, 1.35), 240, 1.0, (1.0, 0.91, 0.80))
+    area_light("Studio_Fill_Softbox", (1.15, 0.25, 0.78), 80, 0.85, (0.78, 0.86, 1.0))
+    area_light("Studio_Rim_Softbox", (-0.8, 0.75, 1.15), 150, 0.75, (1.0, 0.96, 0.88))
 
     world = bpy.data.worlds.new("Crate_Studio_World") if not bpy.data.worlds else bpy.data.worlds[0]
     bpy.context.scene.world = world
     world.use_nodes = True
     background = world.node_tree.nodes.get("Background")
     background.inputs["Color"].default_value = (0.18, 0.18, 0.18, 1.0)
-    background.inputs["Strength"].default_value = 0.35
+    background.inputs["Strength"].default_value = 0.20
 
 
 def build_crate():
@@ -406,12 +415,15 @@ def build_crate():
     scene.render.image_settings.color_mode = "RGBA"
     scene.render.film_transparent = False
     scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = "AgX - Medium High Contrast"
+    scene.view_settings.exposure = -0.25
     scene.render.filepath = str(PREVIEW_OUTPUT)
     scene.render.image_settings.compression = 15
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     BLEND_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     PREVIEW_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OPEN_PREVIEW_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 
     bpy.ops.object.select_all(action="DESELECT")
     body.select_set(True)
@@ -434,14 +446,27 @@ def build_crate():
         export_yup=True,
     )
 
-    # Render after export; do not modify the game meshes between the validated
-    # export and preview. The preview file is uploaded by the CI workflow.
+    # Closed preview.
+    bpy.ops.render.render(write_still=True)
+
+    # Second inspection view: remove the lid from the opening, move it beside
+    # the crate and tilt it slightly around its own center. This is a static
+    # removable-lid presentation, not an animation or a hinge claim.
+    lid.location.x = WIDTH / 2 + lid_width / 2 + 0.08
+    lid.location.z += 0.10
+    lid.rotation_euler.y = math.radians(-7)
+    scene.camera.location = (1.55, -2.45, 1.72)
+    target = Vector((0.22, 0.0, HEIGHT * 0.48))
+    scene.camera.rotation_euler = (target - scene.camera.location).to_track_quat("-Z", "Y").to_euler()
+    scene.camera.data.lens = 45
+    scene.render.filepath = str(OPEN_PREVIEW_OUTPUT)
     bpy.ops.render.render(write_still=True)
 
     print(f"Blender: {bpy.app.version_string}")
     print(f"Saved editable source: {BLEND_OUTPUT}")
     print(f"Exported GLB: {OUTPUT}")
-    print(f"Rendered preview: {PREVIEW_OUTPUT}")
+    print(f"Rendered closed preview: {PREVIEW_OUTPUT}")
+    print(f"Rendered open preview: {OPEN_PREVIEW_OUTPUT}")
     print(f"Closed dimensions (m): {WIDTH:.4f} x {DEPTH:.4f} x {HEIGHT:.4f}")
     print(f"Validated bounds: {json.dumps(validation, sort_keys=True)}")
     print(f"Body triangle count: {sum(len(poly.vertices) - 2 for poly in body.data.polygons)}")
