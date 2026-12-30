@@ -16,7 +16,7 @@ def write_glb(path: Path, include_textures=True, include_anchor=True):
         "AquilaV2_SecondaryRun_200cm", "AquilaV2_Support_01",
         "AquilaV2_Support_02", "AquilaV2_Support_03",
         "AquilaV2_Support_04", "AquilaV2_Clamp_01",
-        "AquilaV2_HangerRod_01",
+        "AquilaV2_HangerRod_01", "AquilaV2_Support_05",
     ]
     if include_anchor:
         names.append("LeakAnchor_Aquila_01")
