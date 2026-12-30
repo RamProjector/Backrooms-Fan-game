@@ -22,7 +22,7 @@ These measurements and construction choices are art direction, not Wikidot canon
 
 ### Requirements
 
-- Blender 4.2 or later.
+- Blender 4.5 LTS or later. The automated build pins Blender 4.5.17 LTS.
 - Blender's bundled glTF 2.0 exporter.
 - The repository's Wooden Planks 2K PBR maps for textured export. If the maps are unavailable, the script creates a neutral fallback material.
 
@@ -41,17 +41,17 @@ Optional environment variables:
     CRATE_DEPTH=0.45
     CRATE_HEIGHT=0.40
 
-The script saves both an editable .blend source file and a GLB export. The generated outputs are intentionally not committed by this source-only change. Generate them with Blender, inspect them, then record the Blender version, source script revision, output hashes, dimensions, triangle count, texture dependencies, and license/provenance before adding binary artifacts.
+The script saves an editable .blend source file, a GLB export and a 1200 × 1200 neutral studio PNG preview. The `Blender crate build and render validation` workflow executes the generator in headless Blender, checks the GLB header and preview dimensions, and uploads all three outputs as a downloadable GitHub Actions artifact. Generated binary outputs are deliberately not committed to the source branch until visual review approves them.
 
 ### Required review before game integration
 
-1. Open the .blend source or import the generated GLB into Blender and inspect the body/lid separation.
-2. Verify dimensions and floor placement using the metric scene units.
+1. Inspect the automated studio PNG, then open the .blend source or import the GLB into Blender and inspect the body/lid separation.
+2. Verify dimensions and floor placement using the metric scene units. The generator checks body bounds, lid bounds and the wall/lid contact plane before export.
 3. Inspect UV islands and wood grain direction; avoid obvious repeated or stretched grain.
 4. Confirm the PBR maps are assigned correctly and the crate does not look varnished, ornate, or freshly manufactured.
 5. Inspect the crate in Level 1 lighting, not only in a neutral studio render.
 6. Measure triangle count, draw calls, texture memory and collider cost in the target runtime.
-7. Build a compound body collider from the base and four walls, plus a separate lid collider; do not use one solid box collider that fills the crate interior or use render-mesh collision by default.
+7. The Blender source writes compound collider panel dimensions and local positions into body metadata; translate those into separate Rapier colliders and a lid collider. Do not use one solid box collider that fills the crate interior or use render-mesh collision by default.
 8. Confirm lid interaction and physical behavior in the actual game before production approval.
 
 ### What this does not implement
