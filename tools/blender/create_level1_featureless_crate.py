@@ -116,7 +116,15 @@ def make_wood_material():
         np.clip(rgba[:, :3], 0.0, 1.0, out=rgba[:, :3])
         color.pixels.foreach_set(pixels)
         color.update()
+        # Packing an image that still points at its original JPEG can preserve
+        # the source bytes instead of the edited pixel buffer. Write a temporary
+        # PNG first, then pack that exact tinted image for the .blend and GLB.
+        tinted_path = Path("/tmp/level1_crate_wood_albedo_tinted.png")
+        color.filepath_raw = str(tinted_path)
+        color.file_format = "PNG"
+        color.save()
         color.pack()
+        tinted_path.unlink(missing_ok=True)
         node = image_node(nodes, color, "Wood_Color_Tinted_For_glTF")
         links.new(node.outputs["Color"], shader.inputs["Base Color"])
     else:
