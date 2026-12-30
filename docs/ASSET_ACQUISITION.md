@@ -226,20 +226,25 @@ A small overhead pipework module has been authored in Blender as a structural ca
 
 **Quality status: C-candidate / evaluation-only.** The first inspection renders look like a clean structural prototype, not a photoreal final asset. It has no dedicated high-resolution weathering/roughness/normal texture set, and it has not been integrated into a running Three.js scene. Do not mark it production-approved or use the presence of a Blender file as proof of in-game visual quality. Next art pass should refine metal response, accumulated grime, joint variation, scale and attachment detail against the separately acquired Poly Haven Modular Pipes source kit, then compare them in the actual Level 1 lighting. The procedural damp-water effect, puddles, dripping audio and wet-floor behavior remain separate runtime systems.
 
-## Level 1 — Aquila source-kit assembly pass (in validation)
+## Level 1 — Aquila Sector ceiling pipework: sourced assembly candidate
 
-A second Aquila pipework pass is being built from selected components in the repository's already-acquired Poly Haven Modular Pipes kit, rather than relying only on project-authored primitive geometry.
+A second Aquila pipework model has been generated from selected components in the repository's already-acquired Poly Haven Modular Pipes kit. It keeps the source kit's weathered metal PBR maps and adds a project-authored pipe arrangement, ceiling supports, clamps and physics reference data.
 
-- Source kit: `public/assets/level-1/modular_pipes/`.
-- Original source page: https://polyhaven.com/a/modular_pipes.
-- Creator: Kuutti Siitonen. License: CC0 1.0.
-- Source package: 2K glTF with weathered metal/PVC variants and six PBR image maps (metal/PVC diffuse, OpenGL normal and packed AO/roughness/metallic).
-- New assembly script: `tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py`.
-- Dedicated validator and offline tests: `tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py` and `tools/blender/test_level1_aquila_polyhaven_validator.py`.
-- Selected source components are small-diameter metal straight sections, a T fitting and a small support component. The assembly adds restrained project-authored hangers/clamps and keeps the source kit textures.
-- The existing authored Blender model remains preserved separately.
+- **Lore boundary:** the Level 1 article describes grey walls and flooring, huge concrete pillars, and small ceiling pipes that leak damp water in the Aquila Sector. It does not prescribe this assembly's exact route, pipe diameter, material finish, fittings, support spacing or leak position. Those remain art-direction choices.
+- **Source kit:** `public/assets/level-1/modular_pipes/`.
+- **Original source:** https://polyhaven.com/a/modular_pipes.
+- **Creator / license:** Kuutti Siitonen; CC0 1.0. Source provenance is preserved in `ASSET_PROVENANCE.md`.
+- **Geometry:** two parallel 3.2 m small-diameter runs; the main run has one T fitting and a short vertical ceiling riser. The lower parallel run now spans the complete support grid. Five paired hanger stations use project-authored clamps, rods, anchor plates and fasteners.
+- **Source components:** thin metal 200 cm, 100 cm, 60 cm, 40 cm, 20 cm and 10 cm pipe sections; a thin T fitting; and a small support component.
+- **PBR payload:** one material with three embedded 2K metal maps in the GLB (diffuse, OpenGL normal, and packed ambient-occlusion/roughness/metallic). The source kit's PVC maps are not included in this metal-only assembly.
+- **Generated output:** `public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven/`.
+- **Editable Blender source:** `level1_aquila_ceiling_pipework_polyhaven.blend`; deterministic generator: `tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py`.
+- **Runtime interchange:** `level1_aquila_ceiling_pipework_polyhaven.glb` (GLB 2.0, approximately 9.65 MB).
+- **Measured geometry:** 46 glTF nodes, 43 meshes, 17,342 triangles, 1 PBR material, 3 embedded images/textures.
+- **Physics reference:** 8 fixed cuboid proxies in glTF Y-up meters: two complete pipe runs, one vertical T-riser proxy, and five support-station proxies. The sidecar is conservative broad-phase data and still requires checking against the real ceiling and Rapier integration.
+- **Leak point:** `LeakAnchor_Aquila_01` is an attachment marker disabled by default. It does not implement water, droplets, puddles, audio, wet-floor behavior or gameplay.
+- **Build verification:** pinned Blender 4.5.17 LTS; generation, 1600 × 1200 overview/detail PNG checks, GLB/PBR checks, collider checks and SHA-256 publication passed in GitHub Actions. Eleven offline contract tests cover texture presence, node placement, support count/clearance, collider orientation and the disabled leak anchor.
 
-The Level 1 article describes small ceiling pipes in the Aquila Sector; it does not specify this assembly's exact route, dimensions, supports, fittings or material finish. Those remain art-direction decisions. The leak anchor is metadata only and remains disabled by default; there is no water, droplet, puddle, audio or wet-floor simulation in this asset.
+**Quality status: B-candidate / evaluation-only.** The inspection renders now show a continuous T junction, ceiling riser and five support stations with the lower pipe extending beneath every hanger. This is a structurally validated source-kit assembly, not a photoreal final asset or a canon-exact installation. It has not been placed in the live Three.js level or tested for player scale, in-engine lighting, draw calls, GPU memory, Rapier contact behavior or collision clearance. Production approval remains pending those checks.
 
-**Status:** source kit and authoring/validation code are committed; the reproducible Blender build and visual inspection are still pending. The new assembly must not be treated as generated, photoreal, runtime-integrated or production-approved until the current Blender workflow succeeds and its renders have been inspected in-engine.
-
+Keep this assembly scoped to Aquila-like areas where ceiling pipework is supported by the article. Do not reuse it as generic decoration throughout the Level 1 Halls or Corridors.
