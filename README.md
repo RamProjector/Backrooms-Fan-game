@@ -32,6 +32,14 @@ See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksu
 - Generated files are available as the GitHub Actions artifact `level1-crate-blender-build`; the sidecar describes five body panel cuboids plus a separate lid cuboid in glTF Y-up meters. These are source/build artifacts, not a completed runtime integration or production approval.
 - See [Blender Asset Pipeline](docs/BLENDER_ASSET_PIPELINE.md) for dimensions, material review, collision metadata and acceptance criteria.
 
+## Blender-authored Level 1 electrical-panel landmark
+
+- The current Level 1 Wikidot page names an electric panel as one possible Halls navigation landmark; it does not define a specific model or appearance.
+- `tools/blender/create_level1_electrical_panel.py` creates a generic industrial cabinet and independently hinged door entirely from Blender geometry.
+- The Blender 4.5.17 LTS workflow generates an editable `.blend`, GLB, closed/open renders and a Rapier collider sidecar, then validates the exported mesh/material structure and collider metadata.
+- The model is an art-direction interpretation, not a canon-specific replica. It remains pending in-engine style, scale, lighting and interaction review.
+- See [Level 1 Landmark Specification](docs/LEVEL1_LANDMARKS_SPEC.md) for source boundaries and acceptance criteria.
+
 ## Development principles
 
 1. Preserve the previous Three.js/Rapier/Next.js game architecture when importing the original source workspace; do not replace it with a mock project.
