@@ -329,17 +329,19 @@ def create_rack(collection):
                 ))
 
             # Recessed modular slots at a regular pitch along the exposed web.
-            slot_y = y + outward * (POST / 2 - 0.0005)
+            # A narrow dark inset face sits just proud of the exposed web
+            # so it remains visible in the render; it is not a printed marking.
+            slot_y = web_y + outward * (POST_SKIN / 2 + 0.00012)
             for slot_index in range(27):
                 slot_z = 0.14 + slot_index * 0.070
                 if slot_z > RACK_HEIGHT - 0.08:
                     continue
                 parts.append(add_box(
                     f"Upright_{x_index}_{y_index}_Slot_{slot_index:02d}",
-                    (0.008, 0.001, 0.0045),
+                    (0.008, 0.00024, 0.0045),
                     (x, slot_y, slot_z),
                     slot_mat, collection,
-                    bevel=0.0003,
+                    bevel=0.00005,
                 ))
 
     # Each tier uses front/back support beams, short side beams, two underside
