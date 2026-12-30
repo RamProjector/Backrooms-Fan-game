@@ -13,7 +13,7 @@ from validate_level1_aquila_ceiling_pipework_polyhaven import validate
 def write_glb(path: Path, include_textures=True, include_anchor=True, include_preview=False):
     names = [
         "AquilaV2_MainRun_200cm", "AquilaV2_MainRun_Tee",
-        "AquilaV2_SecondaryRun_200cm", "AquilaV2_Support_01",
+        "AquilaV2_TeeBranch_010cm", "AquilaV2_SecondaryRun_200cm", "AquilaV2_Support_01",
         "AquilaV2_Support_02", "AquilaV2_Support_03",
         "AquilaV2_Support_04", "AquilaV2_Clamp_01",
         "AquilaV2_HangerRod_01", "AquilaV2_Support_05",
@@ -63,6 +63,8 @@ def sidecar():
              "center": [0, 0.035, 0.17], "halfExtents": [1.62, 0.032, 0.032]},
             {"name": "SecondaryRun", "shape": "cuboid",
              "center": [-0.5, -0.105, -0.17], "halfExtents": [1.12, 0.032, 0.032]},
+            {"name": "TeeBranch", "shape": "cuboid",
+             "center": [0.4, 0.215, 0.17], "halfExtents": [0.03, 0.05, 0.03]},
             *[
                 {"name": f"SupportStation_{i}", "shape": "cuboid",
                  "center": [0, 0.13, 0], "halfExtents": [0.035, 0.13, 0.25]}
@@ -94,7 +96,7 @@ class PolyHavenAquilaValidatorTests(unittest.TestCase):
         self.assertEqual(report["validation"], "passed")
         self.assertEqual(report["images"], 3)
         self.assertEqual(report["textures"], 3)
-        self.assertEqual(report["colliders"], 6)
+        self.assertEqual(report["colliders"], 7)
 
     def test_rejects_missing_embedded_pbr_textures(self):
         write_glb(self.glb, include_textures=False)
@@ -113,9 +115,16 @@ class PolyHavenAquilaValidatorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "half-extents"):
             validate(self.glb, self.colliders)
 
+    def test_rejects_swapped_tee_branch_axes(self):
+        data = sidecar()
+        data["colliders"][2]["halfExtents"] = [0.03, 0.03, 0.05]
+        self.colliders.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "vertical riser"):
+            validate(self.glb, self.colliders)
+
     def test_rejects_swapped_support_collider_axes(self):
         data = sidecar()
-        data["colliders"][2]["halfExtents"] = [0.035, 0.25, 0.13]
+        data["colliders"][3]["halfExtents"] = [0.035, 0.25, 0.13]
         self.colliders.write_text(json.dumps(data), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "glTF X/Y/Z axes"):
             validate(self.glb, self.colliders)
