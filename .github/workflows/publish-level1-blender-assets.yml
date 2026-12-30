@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: publish-level1-blender-assets-\${{ github.ref }}
+  group: publish-level1-blender-assets-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
       - name: Check out selected branch
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref_name }}
+          ref: ${{ github.ref_name }}
           fetch-depth: 1
 
       - name: Install Blender runtime libraries and virtual display
@@ -44,25 +44,25 @@ jobs:
           BLENDER_VERSION: '4.5.17'
         run: |
           set -euo pipefail
-          archive="blender-\${BLENDER_VERSION}-linux-x64.tar.xz"
-          url="https://download.blender.org/release/Blender4.5/\${archive}"
-          curl --fail --location --retry 4 --retry-delay 3 "$url" -o "/tmp/\${archive}"
+          archive="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          url="https://download.blender.org/release/Blender4.5/${archive}"
+          curl --fail --location --retry 4 --retry-delay 3 "$url" -o "/tmp/${archive}"
           mkdir -p /opt/blender
-          tar -xJf "/tmp/\${archive}" -C /opt/blender --strip-components=1
+          tar -xJf "/tmp/${archive}" -C /opt/blender --strip-components=1
           /opt/blender/blender --version | head -n 3
 
       - name: Generate crate Blender source, GLB, colliders and inspection renders
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           BLENDER_USER_CONFIG: /tmp/blender-user-config
-          CRATE_OUTPUT: \${{ github.workspace }}/artifacts/crate/level1_featureless_crate.glb
-          CRATE_BLEND_OUTPUT: \${{ github.workspace }}/artifacts/crate/level1_featureless_crate.blend
-          CRATE_PREVIEW_OUTPUT: \${{ github.workspace }}/artifacts/crate/level1_featureless_crate_preview.png
-          CRATE_OPEN_PREVIEW_OUTPUT: \${{ github.workspace }}/artifacts/crate/level1_featureless_crate_open_preview.png
-          CRATE_CONTEXT_PREVIEW_OUTPUT: \${{ github.workspace }}/artifacts/crate/level1_featureless_crate_floor_context.png
-          CRATE_COLLIDER_OUTPUT: \${{ github.workspace }}/artifacts/crate/level1_featureless_crate_colliders.json
-          CRATE_TEXTURE_DIR: \${{ github.workspace }}/public/assets/level-1/wooden_planks
-          CRATE_CONCRETE_TEXTURE_DIR: \${{ github.workspace }}/public/assets/level-1/concrete_floor_worn_001
+          CRATE_OUTPUT: ${{ github.workspace }}/artifacts/crate/level1_featureless_crate.glb
+          CRATE_BLEND_OUTPUT: ${{ github.workspace }}/artifacts/crate/level1_featureless_crate.blend
+          CRATE_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/crate/level1_featureless_crate_preview.png
+          CRATE_OPEN_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/crate/level1_featureless_crate_open_preview.png
+          CRATE_CONTEXT_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/crate/level1_featureless_crate_floor_context.png
+          CRATE_COLLIDER_OUTPUT: ${{ github.workspace }}/artifacts/crate/level1_featureless_crate_colliders.json
+          CRATE_TEXTURE_DIR: ${{ github.workspace }}/public/assets/level-1/wooden_planks
+          CRATE_CONCRETE_TEXTURE_DIR: ${{ github.workspace }}/public/assets/level-1/concrete_floor_worn_001
         run: |
           set -euo pipefail
           mkdir -p artifacts/crate artifacts/panel
@@ -74,12 +74,12 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           BLENDER_USER_CONFIG: /tmp/blender-user-config
-          PANEL_OUTPUT: \${{ github.workspace }}/artifacts/panel/level1_electrical_panel.glb
-          PANEL_BLEND_OUTPUT: \${{ github.workspace }}/artifacts/panel/level1_electrical_panel.blend
-          PANEL_CLOSED_PREVIEW: \${{ github.workspace }}/artifacts/panel/level1_electrical_panel_closed.png
-          PANEL_OPEN_PREVIEW: \${{ github.workspace }}/artifacts/panel/level1_electrical_panel_open.png
-          PANEL_COLLIDER_OUTPUT: \${{ github.workspace }}/artifacts/panel/level1_electrical_panel_colliders.json
-          PANEL_WALL_TEXTURE_DIR: \${{ github.workspace }}/public/assets/level-1/concrete_wall_008
+          PANEL_OUTPUT: ${{ github.workspace }}/artifacts/panel/level1_electrical_panel.glb
+          PANEL_BLEND_OUTPUT: ${{ github.workspace }}/artifacts/panel/level1_electrical_panel.blend
+          PANEL_CLOSED_PREVIEW: ${{ github.workspace }}/artifacts/panel/level1_electrical_panel_closed.png
+          PANEL_OPEN_PREVIEW: ${{ github.workspace }}/artifacts/panel/level1_electrical_panel_open.png
+          PANEL_COLLIDER_OUTPUT: ${{ github.workspace }}/artifacts/panel/level1_electrical_panel_colliders.json
+          PANEL_WALL_TEXTURE_DIR: ${{ github.workspace }}/public/assets/level-1/concrete_wall_008
         run: |
           set -euo pipefail
           xvfb-run -a /opt/blender/blender \
@@ -110,7 +110,7 @@ jobs:
 
       - name: Package model binaries, metadata, checksums and license records
         env:
-          SOURCE_COMMIT: \${{ github.sha }}
+          SOURCE_COMMIT: ${{ github.sha }}
           BLENDER_VERSION: '4.5.17'
         run: |
           python - <<'PY'
@@ -295,7 +295,7 @@ jobs:
 
       - name: Commit Blender-authored Level 1 model assets
         env:
-          BRANCH_NAME: \${{ github.ref_name }}
+          BRANCH_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
@@ -304,7 +304,7 @@ jobs:
             public/assets/level-1/generated/featureless-crate/ \
             public/assets/level-1/generated/electrical-panel/
           git commit -m "assets: add Blender-authored Level 1 crate and electrical panel"
-          git push origin "HEAD:\${BRANCH_NAME}"
+          git push origin "HEAD:${BRANCH_NAME}"
 
       - name: Upload visual previews and complete build reports
         uses: actions/upload-artifact@v4
