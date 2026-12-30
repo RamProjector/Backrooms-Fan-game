@@ -44,8 +44,8 @@
       ],
       "halfExtents": [
         0.035,
-        0.25,
-        0.13
+        0.13,
+        0.25
       ],
       "purpose": "Conservative proxy for the paired hanger station."
     },
@@ -59,8 +59,8 @@
       ],
       "halfExtents": [
         0.035,
-        0.25,
-        0.13
+        0.13,
+        0.25
       ],
       "purpose": "Conservative proxy for the paired hanger station."
     },
@@ -74,8 +74,8 @@
       ],
       "halfExtents": [
         0.035,
-        0.25,
-        0.13
+        0.13,
+        0.25
       ],
       "purpose": "Conservative proxy for the paired hanger station."
     },
@@ -89,8 +89,8 @@
       ],
       "halfExtents": [
         0.035,
-        0.25,
-        0.13
+        0.13,
+        0.25
       ],
       "purpose": "Conservative proxy for the paired hanger station."
     }

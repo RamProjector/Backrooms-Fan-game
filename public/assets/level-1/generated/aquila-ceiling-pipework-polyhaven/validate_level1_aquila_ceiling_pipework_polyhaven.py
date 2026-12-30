@@ -49,6 +49,14 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
         name for name in node_names
         if isinstance(name, str) and name.startswith("AquilaV2_")
     )
+    if any(isinstance(name, str) and name.startswith("PreviewOnly_") for name in node_names):
+        raise ValueError("preview-only geometry must not be present in the runtime GLB")
+    for node in nodes:
+        mesh_index = node.get("mesh")
+        if mesh_index is not None and (
+            not isinstance(mesh_index, int) or mesh_index < 0 or mesh_index >= len(meshes)
+        ):
+            raise ValueError(f"node references an invalid mesh: {node.get('name')}")
     if len(assembly_nodes) < 10:
         raise ValueError(f"expected at least 10 AquilaV2 assembly nodes, found {len(assembly_nodes)}")
     if len(meshes) < 6:
@@ -109,6 +117,12 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
             raise ValueError(f"non-numeric collider center: {collider.get('name')}")
         if any(not isinstance(v, (int, float)) or v <= 0 for v in extents):
             raise ValueError(f"non-positive collider half-extents: {collider.get('name')}")
+        if str(collider.get("name", "")).startswith("SupportStation_"):
+            expected = (0.035, 0.13, 0.25)
+            if any(abs(float(actual) - target) > 1e-5 for actual, target in zip(extents, expected)):
+                raise ValueError(
+                    f"support collider extents must be mapped into glTF X/Y/Z axes: {collider.get('name')}"
+                )
 
     anchors = sidecar.get("anchors", [])
     if not any(
