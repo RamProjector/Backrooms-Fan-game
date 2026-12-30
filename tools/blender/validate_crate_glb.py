@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import struct
 from pathlib import Path
 from typing import Any
@@ -88,7 +89,97 @@ def vector3_bounds(value: dict[str, Any], label: str):
     return [float(x) for x in minimum], [float(x) for x in maximum]
 
 
-def validate(document: dict[str, Any], binary_chunk: bytes, glb_path: Path) -> dict[str, Any]:
+def validate_collider_sidecar(
+    path: Path,
+    body_bounds: tuple[list[float], list[float]],
+    lid_bounds: tuple[list[float], list[float]],
+) -> dict[str, Any]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    require(data.get("schema_version") == 1, "Unsupported collider sidecar schema")
+    require(data.get("asset") == "level1_featureless_crate", "Collider sidecar asset ID is invalid")
+    require(data.get("coordinate_system") == "glTF Y-up", "Collider sidecar must use glTF Y-up coordinates")
+    require(data.get("units") == "meters", "Collider sidecar units must be meters")
+    require("ColliderDesc.cuboid(hx, hy, hz)" in data.get("rapier_dimensions", ""),
+            "Collider sidecar does not document Rapier half-extents")
+
+    body = data.get("body", {})
+    require(body.get("node") == "Level1_Featureless_Crate_Body", "Body collider node does not match GLB")
+    require(body.get("origin") == "bottom_center", "Body collider origin must be bottom_center")
+    require(body.get("shape") == "compound", "Body collider must be compound")
+    body_colliders = body.get("colliders", [])
+    expected_names = {"base", "front", "back", "left", "right"}
+    require({item.get("name") for item in body_colliders} == expected_names,
+            "Body sidecar must contain base/front/back/left/right collider panels")
+    require(len(body_colliders) == 5, "Body must have exactly five collider panels")
+
+    body_union_min = [float("inf")] * 3
+    body_union_max = [float("-inf")] * 3
+    for index, collider in enumerate(body_colliders):
+        require(collider.get("shape") == "cuboid", f"Body collider {index} is not a cuboid")
+        center = collider.get("center_m")
+        half = collider.get("half_extents_m")
+        require(isinstance(center, list) and len(center) == 3, f"Body collider {index} center is invalid")
+        require(isinstance(half, list) and len(half) == 3, f"Body collider {index} half-extents are invalid")
+        center = [float(value) for value in center]
+        half = [float(value) for value in half]
+        require(all(math.isfinite(value) for value in center), f"Body collider {index} center is not finite")
+        require(all(math.isfinite(value) and value > 0 for value in half),
+                f"Body collider {index} half-extents must be positive and finite")
+        for axis in range(3):
+            body_union_min[axis] = min(body_union_min[axis], center[axis] - half[axis])
+            body_union_max[axis] = max(body_union_max[axis], center[axis] + half[axis])
+
+    expected_body_min, expected_body_max = body_bounds
+    for axis in range(3):
+        require(abs(body_union_min[axis] - expected_body_min[axis]) < 1e-4,
+                f"Body collider union minimum differs from render mesh on axis {axis}")
+        require(abs(body_union_max[axis] - expected_body_max[axis]) < 1e-4,
+                f"Body collider union maximum differs from render mesh on axis {axis}")
+
+    lid = data.get("lid", {})
+    require(lid.get("node") == "Crate_Lid_Removable", "Lid collider node does not match GLB")
+    require(lid.get("origin") == "lid_center", "Lid collider origin must be lid_center")
+    require(lid.get("shape") == "cuboid", "Lid collider must be a cuboid")
+    lid_colliders = lid.get("colliders", [])
+    require(len(lid_colliders) == 1, "Lid must have exactly one collider")
+    lid_collider = lid_colliders[0]
+    require(lid_collider.get("shape") == "cuboid", "Lid collider is not a cuboid")
+    lid_center = lid_collider.get("center_m")
+    lid_half = lid_collider.get("half_extents_m")
+    require(isinstance(lid_center, list) and len(lid_center) == 3,
+            "Lid collider center is invalid")
+    require(isinstance(lid_half, list) and len(lid_half) == 3,
+            "Lid collider half-extents are invalid")
+    lid_center = [float(value) for value in lid_center]
+    lid_half = [float(value) for value in lid_half]
+    require(all(math.isfinite(value) for value in lid_center), "Lid collider center is not finite")
+    require(all(math.isfinite(value) and value > 0 for value in lid_half),
+            "Lid collider half-extents must be positive and finite")
+    require(all(abs(value) < 1e-6 for value in lid_center),
+            "Lid collider must be centered on its own node origin")
+
+    lid_min, lid_max = lid_bounds
+    for axis in range(3):
+        expected_half = (lid_max[axis] - lid_min[axis]) / 2
+        require(abs(lid_half[axis] - expected_half) < 1e-4,
+                f"Lid collider half-extents differ from render mesh on axis {axis}")
+
+    return {
+        "sidecar_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "body_panel_count": len(body_colliders),
+        "lid_collider_count": len(lid_colliders),
+        "body_collider_union_min_m": body_union_min,
+        "body_collider_union_max_m": body_union_max,
+        "lid_half_extents_m": lid_half,
+    }
+
+
+def validate(
+    document: dict[str, Any],
+    binary_chunk: bytes,
+    glb_path: Path,
+    colliders_path: Path,
+) -> dict[str, Any]:
     buffers = document.get("buffers", [])
     require(len(buffers) == 1, "Expected exactly one embedded glTF buffer")
     require(buffers[0].get("uri") is None, "GLB buffer unexpectedly references an external URI")
@@ -205,6 +296,12 @@ def validate(document: dict[str, Any], binary_chunk: bytes, glb_path: Path) -> d
             "albedo_tinted" in albedo.get("name", ""),
             "Expected the GLB-safe baked, tinted wood albedo PNG")
 
+    collider_report = validate_collider_sidecar(
+        colliders_path,
+        bounds_by_name["Crate_Body_Mesh"],
+        bounds_by_name["Crate_Lid_Mesh"],
+    )
+
     return {
         "asset": "Level 1 featureless wooden crate",
         "mesh_count": len(meshes),
@@ -221,17 +318,19 @@ def validate(document: dict[str, Any], binary_chunk: bytes, glb_path: Path) -> d
         "lid_top_y_m": lid_world_max[1],
         "body_lid_contact_error_m": abs(body_max[1] - lid_world_min[1]),
         "glb_sha256": hashlib.sha256(glb_path.read_bytes()).hexdigest(),
+        "colliders": collider_report,
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", required=True, type=Path)
+    parser.add_argument("--colliders", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
     args = parser.parse_args()
 
     document, binary_chunk = read_glb(args.input)
-    report = validate(document, binary_chunk, args.input)
+    report = validate(document, binary_chunk, args.input, args.colliders)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
