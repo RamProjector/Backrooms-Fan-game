@@ -53,7 +53,7 @@
       "name": "SupportStation_1",
       "shape": "cuboid",
       "center": [
-        -1.25,
+        -1.35,
         0.13,
         -0.0
       ],
@@ -68,7 +68,7 @@
       "name": "SupportStation_2",
       "shape": "cuboid",
       "center": [
-        -0.45,
+        -0.68,
         0.13,
         -0.0
       ],
@@ -83,7 +83,7 @@
       "name": "SupportStation_3",
       "shape": "cuboid",
       "center": [
-        0.45,
+        0.0,
         0.13,
         -0.0
       ],
@@ -98,7 +98,22 @@
       "name": "SupportStation_4",
       "shape": "cuboid",
       "center": [
-        1.25,
+        0.68,
+        0.13,
+        -0.0
+      ],
+      "halfExtents": [
+        0.035,
+        0.13,
+        0.25
+      ],
+      "purpose": "Conservative proxy for the paired hanger station."
+    },
+    {
+      "name": "SupportStation_5",
+      "shape": "cuboid",
+      "center": [
+        1.35,
         0.13,
         -0.0
       ],

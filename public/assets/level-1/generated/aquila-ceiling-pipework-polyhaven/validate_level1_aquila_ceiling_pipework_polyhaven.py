@@ -139,8 +139,8 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
     ):
         raise ValueError("sidecar must use schema 1, fixed body, glTF Y-up and meters")
     colliders = sidecar.get("colliders")
-    if not isinstance(colliders, list) or len(colliders) < 7:
-        raise ValueError("sidecar must contain seven static collider proxies, including the T riser")
+    if not isinstance(colliders, list) or len(colliders) != 8:
+        raise ValueError("sidecar must contain exactly eight proxies: two pipe runs, the T riser and five support stations")
     for collider in colliders:
         center, extents = collider.get("center"), collider.get("halfExtents")
         if collider.get("shape") != "cuboid":
@@ -166,6 +166,17 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
                 )
     if not any(collider.get("name") == "TeeBranch" for collider in colliders):
         raise ValueError("sidecar is missing the vertical T-branch collider")
+    support_colliders = [
+        collider for collider in colliders
+        if str(collider.get("name", "")).startswith("SupportStation_")
+    ]
+    if len(support_colliders) != 5:
+        raise ValueError(f"expected exactly five suspended support stations, found {len(support_colliders)}")
+    tee_x = 0.4
+    for collider in support_colliders:
+        center_x = float(collider["center"][0])
+        if abs(center_x - tee_x) < 0.12:
+            raise ValueError(f"support station crowds the vertical T riser: {collider.get('name')}")
 
     anchors = sidecar.get("anchors", [])
     if not any(
