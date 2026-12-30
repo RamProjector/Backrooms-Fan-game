@@ -7,7 +7,7 @@ on:
     paths:
       - '.github/workflows/blender-crate-validation.yml'
       - 'tools/blender/**'
-      - 'public/assets/level-1/wooden_planks/**'
+      - 'public/assets/level-1/plywood/**'
       - 'public/assets/level-1/concrete_floor_worn_001/**'
       - 'public/assets/level-1/concrete_wall_008/**'
   workflow_dispatch:
