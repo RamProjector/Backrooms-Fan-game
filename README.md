@@ -25,6 +25,7 @@ See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksu
 - **Steel Frame Shelves 01** is acquired as an optional CC0 Level 1 shelving candidate; the source is tagged clean/modern, so it remains evaluation-only and may be rejected.
 - A Blender-authored Level 1 crate candidate now uses broad inset plywood panels, four corner posts, perimeter rails and a separately removable framed lid. Its generated GLB, editable `.blend`, collider sidecar, validation report, metadata and license record are committed under `public/assets/level-1/generated/featureless-crate/`.
 - A scratch-authored Level 1 electrical-panel landmark is committed under `public/assets/level-1/generated/electrical-panel/`, including its GLB, editable `.blend`, separate door/cabinet collider sidecar, validation report, metadata and license record.
+- A scratch-authored retail-backroom metal shelving rack for Level 1 is committed under `public/assets/level-1/generated/metal-storage-shelf/`, with its `.blend`, GLB, eight-collider Rapier sidecar, validation report, metadata and license record. It is designed around the repository's crate dimensions and remains pending in-engine approval.
 - Both models were generated with Blender 4.5.17 LTS and passed GLB structure, PBR embedding, collider and SHA-256 package validation. They remain art-direction candidates pending actual game integration, Level 1 lighting/style review, and runtime performance/interaction testing.
 
 ## Blender-authored crate candidate
@@ -43,6 +44,19 @@ See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksu
 - The GLB contains 2 meshes, 16 primitives, 31,043 vertices and 26,616 triangles. Its sidecar provides one cabinet cuboid and one hinged-door cuboid in glTF Y-up meters, with a documented self-contact filter.
 - The model is an art-direction interpretation, not a canon-specific replica. It remains pending in-engine style, scale, lighting, physics and interaction review.
 - See [Level 1 Landmark Specification](docs/LEVEL1_LANDMARKS_SPEC.md) for source boundaries and acceptance criteria.
+
+## Blender-authored Level 1 retail-backroom metal shelving
+
+- The Level 1 Wikidot describes a large corridor lined with metal shelves resembling retail-store back rooms, stocked with wooden crates. It does not prescribe a rack manufacturer, dimensions, tier count, finish or construction method.
+- `tools/blender/create_level1_metal_storage_shelf.py` creates an original four-tier rack from Blender geometry: formed C-channel uprights, sheet-metal decks, support beams, retaining lips, underside stiffeners, a rear X-brace, top ties, fasteners and sparse localized handling scuffs.
+- Proposed dimensions are 1.40 m wide × 2.40 m high × 0.60 m deep. Deck surfaces are at 0.12, 0.70, 1.28 and 1.86 m. Two 0.60 × 0.45 × 0.40 m crate candidates fit side-by-side on each tier, with about 0.14 m clearance above a crate on the top tier. These are art-direction choices, not Wikidot specifications.
+- The Blender 4.5.17 LTS workflow generates and commits the editable `.blend`, GLB, Rapier sidecar, validation report, metadata and source/license record under `public/assets/level-1/generated/metal-storage-shelf/`.
+- The GLB contains 5 mesh nodes / 5 material groups, 42,480 vertices and 21,272 triangles. The five authored materials are Principled PBR color/metallic/roughness values; the GLB currently contains no embedded image textures.
+- The Rapier sidecar defines four upright cuboids and four deck cuboids in glTF Y-up meters. Validation confirmed the 1.40 × 2.40 × 0.60 m envelope, complete collider bounds and zero positive-volume collider overlaps.
+- Inspection renders include both a loaded rack with the project's crate model and an empty rack. The preview wall, floor, lighting and crates are excluded from the shelf GLB.
+- This remains a build-validated art-direction candidate. It is not yet connected to the playable Three.js/Rapier runtime or approved for final Level 1 placement, lighting, physics, performance or interaction.
+
+See [Level 1 Metal Shelving Specification](docs/LEVEL1_METAL_SHELVING_SPEC.md) for lore boundaries, geometry choices, collider rules and the acceptance gate.
 
 ## Development principles
 
