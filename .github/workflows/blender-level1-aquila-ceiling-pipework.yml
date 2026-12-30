@@ -159,7 +159,7 @@ jobs:
 
       - name: Validate Poly Haven source-kit model and PBR payload
         run: |
-          python tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py \\
+          python tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py \
             --input artifacts/level1_aquila_ceiling_pipework_polyhaven.glb \
             --colliders artifacts/level1_aquila_ceiling_pipework_polyhaven_colliders.json \
             --report artifacts/level1_aquila_ceiling_pipework_polyhaven_validation.json
