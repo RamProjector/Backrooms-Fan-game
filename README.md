@@ -15,14 +15,14 @@ This GitHub repository is being populated from the prior project workspace in ve
 - **Mounted Fluorescent Lights** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-0/mounted_fluorescent_lights/`.
 - **Modular Pipes** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-1/modular_pipes/`, as a candidate source kit for the small overhead pipes described in Level 1's Aquila Sector.
 - **Concrete Floor Worn 001** and **Concrete Wall 008** are acquired as distinct Level 1 2K PBR floor/wall candidates; in-engine approval remains pending.
-- All seven acquired packages have source/license records and per-file SHA-256 checksums.
+- All eight acquired packages have source/license records and per-file SHA-256 checksums.
 - CI re-hashes every acquired file from the committed repository tree and cross-checks the manifest, metadata, and license records.
 - All assets remain pending in-engine approval for scale, tiling, material response, lighting, geometry, and performance.
 
 See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksums, licenses, and remaining candidates. See [Level 1 Crate System Specification](docs/LEVEL1_CRATE_SYSTEM_SPEC.md) for the lore boundary and future acceptance tests. See [Blender Asset Pipeline](docs/BLENDER_ASSET_PIPELINE.md) for procedural model authoring and review requirements.
 
 - **Wooden Planks — Level 1 crates** is acquired as a subdued CC0 wood material for future plain, featureless crate geometry. It is not a finished crate model; out-of-sight disappearance and flicker-linked appearance are separate gameplay behaviors.
-- **Steel Frame Shelves 01** is queued as an optional CC0 Level 1 shelving candidate; the source is tagged clean/modern, so it remains evaluation-only and may be rejected.
+- **Steel Frame Shelves 01** is acquired as an optional CC0 Level 1 shelving candidate; the source is tagged clean/modern, so it remains evaluation-only and may be rejected.
 - A Blender Python source generator now defines a plain Level 1 crate body and separate removable lid, with UVs and optional use of the acquired wood PBR maps. It is source code only; no rendered or production-approved model is claimed.
 
 ## Development principles
