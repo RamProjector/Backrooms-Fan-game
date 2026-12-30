@@ -38,6 +38,7 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
     required_nodes = {
         "AquilaV2_MainRun_200cm",
         "AquilaV2_MainRun_Tee",
+        "AquilaV2_TeeBranch_010cm",
         "AquilaV2_SecondaryRun_200cm",
         "LeakAnchor_Aquila_01",
     }
@@ -103,8 +104,8 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
     ):
         raise ValueError("sidecar must use schema 1, fixed body, glTF Y-up and meters")
     colliders = sidecar.get("colliders")
-    if not isinstance(colliders, list) or len(colliders) < 6:
-        raise ValueError("sidecar must contain at least six static collider proxies")
+    if not isinstance(colliders, list) or len(colliders) < 7:
+        raise ValueError("sidecar must contain seven static collider proxies, including the T riser")
     for collider in colliders:
         center, extents = collider.get("center"), collider.get("halfExtents")
         if collider.get("shape") != "cuboid":
@@ -117,12 +118,19 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
             raise ValueError(f"non-numeric collider center: {collider.get('name')}")
         if any(not isinstance(v, (int, float)) or v <= 0 for v in extents):
             raise ValueError(f"non-positive collider half-extents: {collider.get('name')}")
-        if str(collider.get("name", "")).startswith("SupportStation_"):
+        collider_name = str(collider.get("name", ""))
+        if collider_name == "TeeBranch":
+            expected = (0.03, 0.05, 0.03)
+            if any(abs(float(actual) - target) > 1e-5 for actual, target in zip(extents, expected)):
+                raise ValueError("tee branch collider extents must map the vertical riser into glTF Y-up axes")
+        if collider_name.startswith("SupportStation_"):
             expected = (0.035, 0.13, 0.25)
             if any(abs(float(actual) - target) > 1e-5 for actual, target in zip(extents, expected)):
                 raise ValueError(
-                    f"support collider extents must be mapped into glTF X/Y/Z axes: {collider.get('name')}"
+                    f"support collider extents must be mapped into glTF X/Y/Z axes: {collider_name}"
                 )
+    if not any(collider.get("name") == "TeeBranch" for collider in colliders):
+        raise ValueError("sidecar is missing the vertical T-branch collider")
 
     anchors = sidecar.get("anchors", [])
     if not any(
