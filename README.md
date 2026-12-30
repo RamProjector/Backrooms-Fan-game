@@ -19,10 +19,11 @@ This GitHub repository is being populated from the prior project workspace in ve
 - CI re-hashes every acquired file from the committed repository tree and cross-checks the manifest, metadata, and license records.
 - All assets remain pending in-engine approval for scale, tiling, material response, lighting, geometry, and performance.
 
-See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksums, licenses, and remaining candidates. See [Level 1 Crate System Specification](docs/LEVEL1_CRATE_SYSTEM_SPEC.md) for the lore boundary and future acceptance tests.
+See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksums, licenses, and remaining candidates. See [Level 1 Crate System Specification](docs/LEVEL1_CRATE_SYSTEM_SPEC.md) for the lore boundary and future acceptance tests. See [Blender Asset Pipeline](docs/BLENDER_ASSET_PIPELINE.md) for procedural model authoring and review requirements.
 
 - **Wooden Planks — Level 1 crates** is acquired as a subdued CC0 wood material for future plain, featureless crate geometry. It is not a finished crate model; out-of-sight disappearance and flicker-linked appearance are separate gameplay behaviors.
 - **Steel Frame Shelves 01** is queued as an optional CC0 Level 1 shelving candidate; the source is tagged clean/modern, so it remains evaluation-only and may be rejected.
+- A Blender Python source generator now defines a plain Level 1 crate body and separate removable lid, with UVs and optional use of the acquired wood PBR maps. It is source code only; no rendered or production-approved model is claimed.
 
 ## Development principles
 
