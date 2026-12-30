@@ -52,7 +52,7 @@
   "lid_bottom_y_m": 0.3879999937489629,
   "lid_top_y_m": 0.399999993853271,
   "body_lid_contact_error_m": 1.7695128917694092e-08,
-  "glb_sha256": "d9f23f3d075f73ede6f4850f9f5009405703bbe6f60923b38d8cfe51cd5c4bc5",
+  "glb_sha256": "a7f995c6e0a87dd1d96c50cf653d52707e0d1fd05fa3f14605cf96efc01ef9c2",
   "colliders": {
     "sidecar_sha256": "81306ab8d27369ea1582258674712c092713006e2c546ea941890e87c1d46ecb",
     "body_collider_count": 5,

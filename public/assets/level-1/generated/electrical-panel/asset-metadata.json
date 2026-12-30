@@ -5,7 +5,7 @@
   "assetKind": "original-project-authored-3d-model",
   "source": {
     "repository": "RamProjector/Backrooms-Fan-game",
-    "commit": "1faaa4c11ec8fd965520c357b05829521d15301055a4fc4a331a4c1ece489d94",
+    "commit": "5f67b183a8a55d9b7337dbe8e136c7211685c629b55b0a852bd9f3c9377479b4",
     "generator": "tools/blender/create_level1_electrical_panel.py",
     "generatorSha256": "cb976d9c939fba404877bb2123df72ae4fbc6331868acbc6d48cef2947878132",
     "blenderVersion": "4.5.17"
@@ -24,7 +24,7 @@
     "triangle_count": 26616,
     "material_count": 12,
     "glb_bytes": 1133452,
-    "glb_sha256": "45875bd974a6af68bb0915e725179fe2d8697379d640d6f5c78d750fba7a33f3",
+    "glb_sha256": "1b38b261001c76f37efb9cc45f924d32dd2ec45d9232bc6bf5500e1307357bcc",
     "colliders": {
       "sidecar_sha256": "92b7408dda24e9e6f840104e7c5b25b708932bbcefd40c5662564ee14884406d",
       "cabinet_collider_count": 1,
@@ -104,12 +104,12 @@
     {
       "path": "level1_electrical_panel.glb",
       "sizeBytes": 1133452,
-      "sha256": "45875bd974a6af68bb0915e725179fe2d8697379d640d6f5c78d750fba7a33f3"
+      "sha256": "1b38b261001c76f37efb9cc45f924d32dd2ec45d9232bc6bf5500e1307357bcc"
     },
     {
       "path": "level1_electrical_panel.blend",
       "sizeBytes": 11145082,
-      "sha256": "3fe910ee5860a67360853f7b2ab2ca538bf342262f29eba2742598666c188f33"
+      "sha256": "0335902931d35e16905cf4d01f2d58189f1beabd863d16a19297ebe8fd081438"
     },
     {
       "path": "colliders-rapier.json",
@@ -119,7 +119,7 @@
     {
       "path": "validation-report.json",
       "sizeBytes": 1833,
-      "sha256": "92b7b72fd97c8c5447f2629a88a7e5bd5126393a2b386af8ad4dafddc17205a8"
+      "sha256": "9eccd7bf7b3d3a91ca1c5373b2696f14aa553627fc32ade961a1679b11e3dc78"
     }
   ],
   "productionApproval": "pending-in-engine-review",
