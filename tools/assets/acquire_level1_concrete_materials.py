@@ -21,6 +21,14 @@ USER_AGENT = "BackroomsFanGameAssetPipeline/1.0 (https://github.com/RamProjector
 MAX_FILE_BYTES = 96 * 1024 * 1024
 MAX_TOTAL_BYTES = 384 * 1024 * 1024
 EXPECTED_MAPS = {"ao", "arm", "diff", "disp", "nor_gl", "rough"}
+API_MAP_ALIASES = {
+    "ao": ("AO", "ao"),
+    "arm": ("arm", "ARM", "AO/Rough/Metal"),
+    "diff": ("Diffuse", "diff"),
+    "disp": ("Displacement", "disp"),
+    "nor_gl": ("nor_gl", "Normal (GL)"),
+    "rough": ("Rough", "rough"),
+}
 
 
 def safe_relative_path(name: str) -> PurePosixPath:
@@ -116,22 +124,31 @@ def select_2k_jpg_maps(file_tree: dict, required_maps: list[str]) -> list[dict]:
         raise ValueError("Poly Haven texture file tree must be an object.")
     plan = []
     for map_name in required_maps:
+        api_key = next((key for key in API_MAP_ALIASES.get(map_name, (map_name,)) if key in file_tree), None)
+        if api_key is None:
+            raise ValueError(
+                f"Required 2K JPG map {map_name!r} is unavailable; "
+                f"API map keys returned: {sorted(file_tree.keys())}"
+            )
+        branch = file_tree.get(api_key, {})
         try:
-            record = file_tree[map_name]["2k"]["jpg"]
+            record = branch["2k"]["jpg"]
         except (KeyError, TypeError) as exc:
-            branch = file_tree.get(map_name, {})
             resolution = branch.get("2k", {}) if isinstance(branch, dict) else {}
             available = sorted(resolution.keys()) if isinstance(resolution, dict) else []
-            raise ValueError(f"Required 2K JPG map {map_name!r} is unavailable; formats found: {available}") from exc
+            raise ValueError(
+                f"Required 2K JPG map {map_name!r} (API key {api_key!r}) is unavailable; "
+                f"formats found: {available}"
+            ) from exc
         if not isinstance(record, dict) or not isinstance(record.get("url"), str):
-            raise ValueError(f"Malformed Poly Haven map record: {map_name}")
+            raise ValueError(f"Malformed Poly Haven map record: {map_name} (API key {api_key})")
         ensure_polyhaven_https(record["url"])
         url_path = urllib.parse.urlparse(record["url"]).path
         file_name = urllib.parse.unquote(url_path.rsplit("/", 1)[-1])
         rel = safe_relative_path(file_name)
         if rel.suffix.lower() not in {".jpg", ".jpeg"}:
             raise ValueError(f"2K JPG endpoint returned an unexpected file: {file_name}")
-        plan.append({"map": map_name, "path": str(rel), "metadata": record})
+        plan.append({"map": map_name, "apiMap": api_key, "path": str(rel), "metadata": record})
     if len({item["path"] for item in plan}) != len(plan):
         raise ValueError("Poly Haven returned duplicate map filenames.")
     return plan

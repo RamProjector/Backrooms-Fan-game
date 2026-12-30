@@ -77,6 +77,19 @@ class Level1ConcreteMaterialTests(unittest.TestCase):
         del tree["nor_gl"]
         with self.assertRaisesRegex(ValueError, "Required 2K JPG map"):
             acquirer.select_2k_jpg_maps(tree, self.asset["requiredMaps"])
+    def test_title_case_polyhaven_api_map_keys_are_normalized(self):
+        aliases = {
+            "ao": "AO",
+            "arm": "arm",
+            "diff": "Diffuse",
+            "disp": "Displacement",
+            "nor_gl": "nor_gl",
+            "rough": "Rough",
+        }
+        title_case_tree = {aliases[name]: record for name, record in self.file_tree.items()}
+        plan = acquirer.select_2k_jpg_maps(title_case_tree, self.asset["requiredMaps"])
+        self.assertEqual({item["map"] for item in plan}, acquirer.EXPECTED_MAPS)
+        self.assertEqual({item["apiMap"] for item in plan}, set(aliases.values()))
 
     def test_insecure_download_host_is_rejected_during_selection(self):
         tree = dict(self.file_tree)
