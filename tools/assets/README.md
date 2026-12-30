@@ -1,7 +1,28 @@
 # Asset acquisition toolkit
 
-See `backrooms-asset-acquisition-kit.zip` for the standalone downloader source, manifest, documentation, and tests.
+This repository tracks the curated manifest, offline validation script, and a ZIP containing the standalone acquisition tool and its seven tests.
 
-Extract the archive at the repository root. The bundle includes the provider adapters, a curated six-asset manifest, integrity checks, safe ZIP extraction, and automated tests.
+## Validate the committed package
 
-**No game asset binaries are bundled or claimed downloaded.** Once run in a network-enabled environment, inspect `asset-library/download-report.json` and each resulting map/model. Only promote assets after the license, geometry, dimensions, materials, scale, lore suitability, and performance have been reviewed.
+Run from the repository root:
+
+```bash
+python tools/assets/validate_asset_kit.py
+```
+
+The validator checks the ZIP CRC, safe archive paths, required members, embedded-versus-standalone manifest equality, license/source metadata, unique IDs, then runs the package's unit tests, Python compilation, manifest listing, and an offline dry run. It does not attempt network downloads.
+
+## Run a real download
+
+After validation, extract the kit to a temporary directory and use its downloader:
+
+```bash
+mkdir -p /tmp/backrooms-asset-kit
+python -m zipfile -e tools/assets/backrooms-asset-acquisition-kit.zip /tmp/backrooms-asset-kit
+cd /tmp/backrooms-asset-kit/backrooms-asset-acquisition-kit
+python tools/assets/download_assets.py --asset ambientcg-carpet-016 --output /path/to/asset-library
+```
+
+Downloads require external network access. The tool records source/license metadata and checksums. Failed or blocked downloads remain failures; no asset is reported as acquired until the actual files are present and verified.
+
+**No texture or model binaries are currently committed.**
