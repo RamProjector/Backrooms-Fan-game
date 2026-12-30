@@ -436,6 +436,59 @@ def build_panel():
                                  (0.08, -0.078, 0.17), (0.10, -0.064, 0.20)],
                                 0.0018, black_wire, asset_collection))
 
+    # A lower DIN rail and six compact terminal blocks give the lower half
+    # a functional cable-distribution layout instead of leaving it empty.
+    body_parts.append(add_box("Lower_DIN_Rail", (0.35, 0.010, 0.012),
+                              (0.0, -0.031, 0.135), dark_metal, asset_collection, 0.001))
+    lower_terminal_xs = (-0.15, -0.09, -0.03, 0.03, 0.09, 0.15)
+    for index, x in enumerate(lower_terminal_xs, start=1):
+        body_parts.append(add_box(f"Lower_Terminal_Block_{index}",
+                                  (0.034, 0.022, 0.032),
+                                  (x, -0.049, 0.135),
+                                  plastic, asset_collection, 0.001))
+        body_parts.append(add_cylinder(f"Lower_Terminal_Screw_{index}",
+                                       0.0028, 0.0025,
+                                       (x, -0.061, 0.135),
+                                       copper, asset_collection, axis="Y", vertices=16))
+
+    # Three compression glands seat on the cabinet floor.
+    for index, x in enumerate((-0.12, 0.0, 0.12), start=1):
+        body_parts.append(add_cylinder(f"Bottom_Cable_Gland_Base_{index}",
+                                       0.014, 0.007,
+                                       (x, -0.070, 0.007),
+                                       dark_metal, asset_collection, axis="Z", vertices=24))
+        body_parts.append(add_cylinder(f"Bottom_Cable_Gland_Nut_{index}",
+                                       0.009, 0.005,
+                                       (x, -0.070, 0.013),
+                                       fastener, asset_collection, axis="Z", vertices=20))
+
+    # Branch conductors route from breaker outputs to the lower terminal strip
+    # and continue to the compression glands; no wires hang loose in the box.
+    body_parts.append(add_curve("Red_Branch_Output",
+                                [(-0.135, -0.103, 0.235), (-0.135, -0.093, 0.190),
+                                 (-0.130, -0.075, 0.158), (-0.150, -0.063, 0.135)],
+                                0.0018, red_wire, asset_collection))
+    body_parts.append(add_curve("Blue_Branch_Output",
+                                [(0.075, -0.103, 0.272), (0.080, -0.092, 0.215),
+                                 (0.065, -0.074, 0.165), (0.090, -0.063, 0.135)],
+                                0.0018, blue_wire, asset_collection))
+    body_parts.append(add_curve("Black_Branch_Output",
+                                [(0.145, -0.103, 0.272), (0.155, -0.092, 0.215),
+                                 (0.130, -0.074, 0.165), (0.150, -0.063, 0.135)],
+                                0.0018, black_wire, asset_collection))
+    body_parts.append(add_curve("Red_Cable_Entry_Lead",
+                                [(-0.150, -0.063, 0.135), (-0.130, -0.067, 0.090),
+                                 (-0.120, -0.070, 0.052), (-0.120, -0.070, 0.018)],
+                                0.0020, red_wire, asset_collection))
+    body_parts.append(add_curve("Blue_Cable_Entry_Lead",
+                                [(0.090, -0.063, 0.135), (0.055, -0.067, 0.090),
+                                 (0.020, -0.070, 0.052), (0.000, -0.070, 0.018)],
+                                0.0020, blue_wire, asset_collection))
+    body_parts.append(add_curve("Black_Cable_Entry_Lead",
+                                [(0.150, -0.063, 0.135), (0.140, -0.067, 0.090),
+                                 (0.130, -0.070, 0.052), (0.120, -0.070, 0.018)],
+                                0.0020, black_wire, asset_collection))
+
     # Three simple hinges attached to the fixed cabinet body.
     hinge_x = -DOOR_WIDTH / 2
     hinge_y = -DEPTH - 0.006
@@ -613,10 +666,10 @@ def build_panel():
 
     # Open render: hinge pivot is real geometry origin, not a fake door offset.
     door.rotation_euler.z = math.radians(-105)
-    scene.camera.location = (0.92, -1.42, 0.90)
-    target = Vector((0.0, -0.08, HEIGHT * 0.53))
+    scene.camera.location = (0.45, -2.25, 0.98)
+    target = Vector((-0.16, -0.08, HEIGHT * 0.53))
     scene.camera.rotation_euler = (target - scene.camera.location).to_track_quat("-Z", "Y").to_euler()
-    scene.camera.data.lens = 48
+    scene.camera.data.lens = 40
     scene.render.filepath = str(OPEN_PREVIEW)
     bpy.ops.render.render(write_still=True)
 
