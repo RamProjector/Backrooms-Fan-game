@@ -1,4 +1,4 @@
-"""Build a restrained, physically coherent Level 1 wooden crate in Blender.
+"""Create, validate and render a plain Level 1 wooden crate in Blender.
 
 Run from the repository root:
   blender --background --python tools/blender/create_level1_featureless_crate.py
@@ -6,22 +6,25 @@ Run from the repository root:
 Optional environment variables:
   CRATE_OUTPUT=public/assets/level-1/generated/level1_featureless_crate.glb
   CRATE_BLEND_OUTPUT=public/assets/level-1/generated/level1_featureless_crate.blend
+  CRATE_PREVIEW_OUTPUT=public/assets/level-1/generated/level1_featureless_crate_preview.png
   CRATE_TEXTURE_DIR=public/assets/level-1/wooden_planks
   CRATE_WIDTH=0.60 CRATE_DEPTH=0.45 CRATE_HEIGHT=0.40
 
-The Level 1 article calls these featureless wooden boxes. It does not define
-dimensions, joinery, board count or lid mechanics. Those remain art-direction
-choices. This model deliberately avoids decorative hardware and markings.
+The Level 1 article describes featureless wooden boxes. It does not define
+dimensions, board count, joinery or lid mechanics. Those are art-direction
+choices. This model intentionally has no decorative hardware or markings.
 
-Requires Blender 4.2+ and its bundled glTF 2.0 exporter.
+Requires Blender 4.5 LTS or later and its bundled glTF 2.0 exporter.
 """
 from __future__ import annotations
 
+import json
 import math
 import os
 from pathlib import Path
 
 import bpy
+from mathutils import Vector
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,6 +36,10 @@ BLEND_OUTPUT = Path(os.environ.get(
     "CRATE_BLEND_OUTPUT",
     ROOT / "public/assets/level-1/generated/level1_featureless_crate.blend",
 ))
+PREVIEW_OUTPUT = Path(os.environ.get(
+    "CRATE_PREVIEW_OUTPUT",
+    ROOT / "public/assets/level-1/generated/level1_featureless_crate_preview.png",
+))
 TEXTURE_DIR = Path(os.environ.get(
     "CRATE_TEXTURE_DIR",
     ROOT / "public/assets/level-1/wooden_planks",
@@ -43,6 +50,7 @@ HEIGHT = float(os.environ.get("CRATE_HEIGHT", "0.40"))
 BOARD = 0.018
 BEVEL = 0.0012
 LID_CLEARANCE = 0.0008
+EPSILON = 1e-5
 
 
 def clear_scene() -> None:
@@ -64,10 +72,11 @@ def load_image(path: Path | None, color_space: str):
         return None
     image = bpy.data.images.load(str(path), check_existing=True)
     image.colorspace_settings.name = color_space
+    image.pack()
     return image
 
 
-def image_node(nodes, links, image, name):
+def image_node(nodes, image, name):
     node = nodes.new("ShaderNodeTexImage")
     node.name = name
     node.label = name
@@ -92,11 +101,11 @@ def make_wood_material():
     rough = load_image(find_map("rough"), "Non-Color")
 
     if color:
-        node = image_node(nodes, links, color, "Wood_Color_2K")
+        node = image_node(nodes, color, "Wood_Color_2K")
         links.new(node.outputs["Color"], shader.inputs["Base Color"])
 
     if arm:
-        node = image_node(nodes, links, arm, "Wood_ARM_2K")
+        node = image_node(nodes, arm, "Wood_ARM_2K")
         separate = nodes.new("ShaderNodeSeparateColor")
         separate.mode = "RGB"
         links.new(node.outputs["Color"], separate.inputs["Color"])
@@ -104,15 +113,15 @@ def make_wood_material():
         if not rough:
             links.new(separate.outputs["Green"], shader.inputs["Roughness"])
         links.new(separate.outputs["Blue"], shader.inputs["Metallic"])
-        # AO is intentionally not multiplied into base color here. The glTF
-        # exporter does not reliably preserve arbitrary AO shader networks.
+        # The glTF exporter does not reliably preserve arbitrary AO node
+        # networks; runtime AO remains a separate renderer concern.
 
     if rough:
-        node = image_node(nodes, links, rough, "Wood_Roughness_2K")
+        node = image_node(nodes, rough, "Wood_Roughness_2K")
         links.new(node.outputs["Color"], shader.inputs["Roughness"])
 
     if normal:
-        node = image_node(nodes, links, normal, "Wood_Normal_OpenGL_2K")
+        node = image_node(nodes, normal, "Wood_Normal_OpenGL_2K")
         normal_node = nodes.new("ShaderNodeNormalMap")
         normal_node.space = "TANGENT"
         normal_node.inputs["Strength"].default_value = 0.45
@@ -122,8 +131,8 @@ def make_wood_material():
     material["source_material"] = "Poly Haven Wooden Planks (CC0)"
     material["texture_directory"] = str(TEXTURE_DIR)
     material["authoring_note"] = (
-        "Inspect physical grain scale and normal strength in the target level. "
-        "The source texture is a material candidate, not a finished crate."
+        "Inspect grain scale, color and normal strength in Level 1 lighting. "
+        "This is a source material candidate, not a complete crate asset."
     )
     return material
 
@@ -142,14 +151,8 @@ def create_board(name, dimensions, location, material, collection):
     bevel.limit_method = "ANGLE"
     bevel.angle_limit = math.radians(30)
 
-    weighted = obj.modifiers.new("Weighted_corner_normals", "WEIGHTED_NORMAL")
-    weighted.keep_sharp = True
-    weighted.weight = 30
-    for polygon in obj.data.polygons:
-        polygon.use_smooth = False
-
-    # Cube projection preserves physical proportions and gives each face a
-    # stable orientation. It is preferable here to unrelated smart islands.
+    # UVs are generated before modifiers are applied. Each panel keeps its own
+    # orientation while cube projection uses physical dimensions.
     bpy.context.view_layer.objects.active = obj
     obj.select_set(True)
     bpy.ops.object.mode_set(mode="EDIT")
@@ -161,6 +164,11 @@ def create_board(name, dimensions, location, material, collection):
         scale_to_bounds=False,
     )
     bpy.ops.object.mode_set(mode="OBJECT")
+
+    # Apply each panel's bevel before joining. Otherwise Blender's object-join
+    # operation would retain only the active panel's modifier stack.
+    for modifier in list(obj.modifiers):
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
     obj.select_set(False)
 
     for old_collection in list(obj.users_collection):
@@ -178,47 +186,136 @@ def set_origin_at_world_point(obj, point):
     obj.select_set(False)
 
 
+def world_bounds(obj):
+    points = [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+    return (
+        tuple(min(p[i] for p in points) for i in range(3)),
+        tuple(max(p[i] for p in points) for i in range(3)),
+    )
+
+
+def validate_geometry(body, lid, wall_height, lid_width, lid_depth):
+    body_min, body_max = world_bounds(body)
+    lid_min, lid_max = world_bounds(lid)
+    expected = {
+        "body_min_z": 0.0,
+        "body_max_z": HEIGHT - BOARD,
+        "lid_min_z": HEIGHT - BOARD,
+        "lid_max_z": HEIGHT,
+    }
+    actual = {
+        "body_min_z": body_min[2],
+        "body_max_z": body_max[2],
+        "lid_min_z": lid_min[2],
+        "lid_max_z": lid_max[2],
+    }
+    for key, expected_value in expected.items():
+        if abs(actual[key] - expected_value) > EPSILON:
+            raise RuntimeError(
+                f"Crate geometry validation failed: {key}={actual[key]:.6f}, "
+                f"expected {expected_value:.6f}"
+            )
+    if abs((body_max[0] - body_min[0]) - WIDTH) > EPSILON:
+        raise RuntimeError("Crate body width does not match the configured width.")
+    if abs((body_max[1] - body_min[1]) - DEPTH) > EPSILON:
+        raise RuntimeError("Crate body depth does not match the configured depth.")
+    if abs((lid_max[0] - lid_min[0]) - lid_width) > EPSILON:
+        raise RuntimeError("Crate lid width is invalid.")
+    if abs((lid_max[1] - lid_min[1]) - lid_depth) > EPSILON:
+        raise RuntimeError("Crate lid depth is invalid.")
+    if wall_height <= 0:
+        raise RuntimeError("Crate wall height must be positive.")
+    return actual
+
+
+def make_studio_setup(collection):
+    target = Vector((0.0, 0.0, HEIGHT * 0.48))
+
+    bpy.ops.object.camera_add(location=(1.18, -1.55, 1.12))
+    camera = bpy.context.object
+    camera.name = "Studio_Camera"
+    camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
+    camera.data.lens = 58
+    camera.data.dof.use_dof = False
+    bpy.context.scene.camera = camera
+
+    def area_light(name, location, power, size, color):
+        bpy.ops.object.light_add(type="AREA", location=location)
+        light = bpy.context.object
+        light.name = name
+        light.data.energy = power
+        light.data.shape = "DISK"
+        light.data.size = size
+        light.data.color = color
+        light.rotation_euler = (target - light.location).to_track_quat("-Z", "Y").to_euler()
+        for old_collection in list(light.users_collection):
+            old_collection.objects.unlink(light)
+        collection.objects.link(light)
+        return light
+
+    for obj in (camera,):
+        for old_collection in list(obj.users_collection):
+            old_collection.objects.unlink(obj)
+        collection.objects.link(obj)
+
+    area_light("Studio_Key_Softbox", (0.0, -1.05, 1.35), 420, 1.0, (1.0, 0.91, 0.80))
+    area_light("Studio_Fill_Softbox", (1.15, 0.25, 0.78), 220, 0.85, (0.78, 0.86, 1.0))
+    area_light("Studio_Rim_Softbox", (-0.8, 0.75, 1.15), 320, 0.75, (1.0, 0.96, 0.88))
+
+    world = bpy.data.worlds.new("Crate_Studio_World") if not bpy.data.worlds else bpy.data.worlds[0]
+    bpy.context.scene.world = world
+    world.use_nodes = True
+    background = world.node_tree.nodes.get("Background")
+    background.inputs["Color"].default_value = (0.18, 0.18, 0.18, 1.0)
+    background.inputs["Strength"].default_value = 0.35
+
+
 def build_crate():
-    if WIDTH <= 4 * BOARD or DEPTH <= 4 * BOARD or HEIGHT <= 4 * BOARD:
+    if bpy.app.version < (4, 5, 0):
+        raise RuntimeError(
+            f"Blender 4.5+ required; found {bpy.app.version_string}"
+        )
+    if min(WIDTH, DEPTH, HEIGHT) <= 4 * BOARD:
         raise ValueError("Crate dimensions are too small for the selected board thickness.")
 
     clear_scene()
-    bpy.context.scene.unit_settings.system = "METRIC"
-    bpy.context.scene.unit_settings.scale_length = 1.0
-
+    scene = bpy.context.scene
+    scene.unit_settings.system = "METRIC"
+    scene.unit_settings.scale_length = 1.0
     collection = bpy.data.collections.new("Level1_Featureless_Crate")
-    bpy.context.scene.collection.children.link(collection)
+    scene.collection.children.link(collection)
     material = make_wood_material()
 
     half_w = WIDTH / 2
     half_d = DEPTH / 2
+    wall_height = HEIGHT - 2 * BOARD
     body_height = HEIGHT - BOARD
-    wall_center_z = BOARD + body_height / 2
+    wall_center_z = BOARD + wall_height / 2
     inner_w = WIDTH - 2 * BOARD
     inner_d = DEPTH - 2 * BOARD
     body_parts = []
 
-    # The base occupies z=[0, BOARD]. Side walls start at its top and terminate
-    # at z=HEIGHT-BOARD. Front/back fit between the side walls; the side walls
-    # fit between front/back. This avoids intersecting corner panels and gaps.
+    # The base occupies z=[0, BOARD]. Walls start on the base and stop at
+    # z=HEIGHT-BOARD, leaving the lid a separate panel above the open cavity.
+    # Front/back fit between side walls; side walls fit between front/back.
     body_parts.append(create_board(
         "Base_panel", (WIDTH, DEPTH, BOARD),
         (0, 0, BOARD / 2), material, collection,
     ))
     body_parts.append(create_board(
-        "Front_wall", (inner_w, BOARD, body_height),
+        "Front_wall", (inner_w, BOARD, wall_height),
         (0, -half_d + BOARD / 2, wall_center_z), material, collection,
     ))
     body_parts.append(create_board(
-        "Back_wall", (inner_w, BOARD, body_height),
+        "Back_wall", (inner_w, BOARD, wall_height),
         (0, half_d - BOARD / 2, wall_center_z), material, collection,
     ))
     body_parts.append(create_board(
-        "Left_wall", (BOARD, inner_d, body_height),
+        "Left_wall", (BOARD, inner_d, wall_height),
         (-half_w + BOARD / 2, 0, wall_center_z), material, collection,
     ))
     body_parts.append(create_board(
-        "Right_wall", (BOARD, inner_d, body_height),
+        "Right_wall", (BOARD, inner_d, wall_height),
         (half_w - BOARD / 2, 0, wall_center_z), material, collection,
     ))
 
@@ -234,13 +331,14 @@ def build_crate():
     body["lore_reference"] = "https://backrooms-wiki.wikidot.com/level-1"
     body["canon_visual_constraint"] = "featureless wooden box"
     body["outer_dimensions_m"] = [WIDTH, DEPTH, body_height]
+    body["wall_board_thickness_m"] = BOARD
     body["construction_note"] = (
-        "Plain butt-jointed panel layout is an art-direction choice; "
+        "Plain butt-fitted base and wall panels are art direction; "
         "the source article provides no construction blueprint."
     )
 
-    # The lid rests directly on the wall tops. A tiny perimeter clearance is
-    # provided for a removable fit, rather than suspending it above the body.
+    # Lid bottom exactly meets wall tops. A small inset perimeter tolerance
+    # leaves it seated on the wall rim without an external overhang.
     lid_width = WIDTH - 2 * LID_CLEARANCE
     lid_depth = DEPTH - 2 * LID_CLEARANCE
     lid_center_z = HEIGHT - BOARD / 2
@@ -254,23 +352,76 @@ def build_crate():
     set_origin_at_world_point(lid, (0, 0, lid_center_z))
     lid["interaction_role"] = "independent removable lid; no hinge or hardware"
     lid["lore_reference"] = "https://backrooms-wiki.wikidot.com/level-1"
-    lid["outer_dimensions_m"] = [lid_width, lid_depth, BOARD]
+    lid["lid_clearance_per_side_m"] = LID_CLEARANCE
 
-    # Add a non-rendering metadata object for the intended simple collider
-    # dimensions. Runtime should build its own Rapier collider from metadata.
+    collider_boxes = [
+        {
+            "name": "base",
+            "center": [0.0, 0.0, BOARD / 2],
+            "size": [WIDTH, DEPTH, BOARD],
+        },
+        {
+            "name": "front",
+            "center": [0.0, -half_d + BOARD / 2, wall_center_z],
+            "size": [inner_w, BOARD, wall_height],
+        },
+        {
+            "name": "back",
+            "center": [0.0, half_d - BOARD / 2, wall_center_z],
+            "size": [inner_w, BOARD, wall_height],
+        },
+        {
+            "name": "left",
+            "center": [-half_w + BOARD / 2, 0.0, wall_center_z],
+            "size": [BOARD, inner_d, wall_height],
+        },
+        {
+            "name": "right",
+            "center": [half_w - BOARD / 2, 0.0, wall_center_z],
+            "size": [BOARD, inner_d, wall_height],
+        },
+    ]
     body["collision_shape"] = "compound-panels"
-    body["collision_note"] = "Use separate bottom and four wall colliders; do not fill the crate interior with one solid box."
+    body["collider_boxes_json"] = json.dumps(collider_boxes, separators=(",", ":"))
     lid["collision_shape"] = "box"
-    lid["collision_dimensions_m"] = [lid_width, lid_depth, BOARD]
+    lid["collision_size_m"] = [lid_width, lid_depth, BOARD]
+    lid["collision_center_local_m"] = [0.0, 0.0, 0.0]
+
+    validation = validate_geometry(body, lid, wall_height, lid_width, lid_depth)
+    body["geometry_validation"] = "passed"
+    lid["geometry_validation"] = "passed"
+
+    studio = bpy.data.collections.new("Studio_Render_Setup")
+    scene.collection.children.link(studio)
+    make_studio_setup(studio)
+
+    # Stable render configuration for automated visual review. This render is
+    # an authoring preview, not a substitute for the actual Level 1 lighting.
+    scene.render.engine = "BLENDER_EEVEE_NEXT"
+    scene.eevee.taa_render_samples = 64
+    scene.render.resolution_x = 1200
+    scene.render.resolution_y = 1200
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGBA"
+    scene.render.film_transparent = False
+    scene.view_settings.view_transform = "AgX"
+    scene.render.filepath = str(PREVIEW_OUTPUT)
+    scene.render.image_settings.compression = 15
+
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    BLEND_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    PREVIEW_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 
     bpy.ops.object.select_all(action="DESELECT")
     body.select_set(True)
     lid.select_set(True)
     bpy.context.view_layer.objects.active = body
 
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    BLEND_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    # Save an editable scene including the neutral studio camera and lighting.
     bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_OUTPUT))
+
+    # Export only the two game objects; studio camera and lights are excluded.
     bpy.ops.export_scene.gltf(
         filepath=str(OUTPUT),
         export_format="GLB",
@@ -282,16 +433,19 @@ def build_crate():
         export_tangents=True,
         export_yup=True,
     )
-    print(f"Saved Blender source: {BLEND_OUTPUT}")
-    print(f"Exported game asset: {OUTPUT}")
-    print(
-        f"Closed dimensions (m): {lid_width:.4f} x "
-        f"{lid_depth:.4f} x {HEIGHT:.4f}"
-    )
-    print(
-        "Body and removable lid are separate. Runtime collision, "
-        "opening animation and anomaly behavior are not included."
-    )
+
+    # Render after export; do not modify the game meshes between the validated
+    # export and preview. The preview file is uploaded by the CI workflow.
+    bpy.ops.render.render(write_still=True)
+
+    print(f"Blender: {bpy.app.version_string}")
+    print(f"Saved editable source: {BLEND_OUTPUT}")
+    print(f"Exported GLB: {OUTPUT}")
+    print(f"Rendered preview: {PREVIEW_OUTPUT}")
+    print(f"Closed dimensions (m): {WIDTH:.4f} x {DEPTH:.4f} x {HEIGHT:.4f}")
+    print(f"Validated bounds: {json.dumps(validation, sort_keys=True)}")
+    print(f"Body triangle count: {sum(len(poly.vertices) - 2 for poly in body.data.polygons)}")
+    print("Body and removable lid remain separate. Gameplay behavior is not included.")
 
 
 if __name__ == "__main__":
