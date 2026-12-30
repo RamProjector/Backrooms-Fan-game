@@ -197,8 +197,13 @@ def build_assembly(source_objects, metal, collection):
     # The source mesh crossbar sits at its local origin while its stem rises
     # 13 cm along local Y. Keep the upright orientation and align that origin
     # with the horizontal run; the short riser begins at the stem's upper end.
+    # The source T barrel centerline is +10 cm on its local vertical axis.
+    # Invert around its crossbar so the stem rises from the main run to the
+    # ceiling; place the origin 10 cm above the main pipe's centerline.
+    tee_origin_z = z_main + 0.10
     component(source_objects, "AquilaV2_MainRun_Tee", "pipe_thin_junction_t_metal",
-              (0.4, y_main, z_main), collection=collection)
+              (0.4, y_main, tee_origin_z), z_rotation=180.0,
+              rotation_axis="X", collection=collection)
     component(source_objects, "AquilaV2_MainRun_060cm", "pipe_thin_60cm_metal",
               (0.5, y_main, z_main), collection=collection)
     component(source_objects, "AquilaV2_MainRun_040cm", "pipe_thin_40cm_metal",
@@ -208,7 +213,7 @@ def build_assembly(source_objects, metal, collection):
     # The source T fitting's third opening points vertically upward.
     # A 10 cm sourced segment continues that riser to the ceiling plane.
     component(source_objects, "AquilaV2_TeeBranch_010cm", "pipe_thin_10cm_metal",
-              (0.4, y_main, z_main + 0.13), z_rotation=-90.0,
+              (0.4, y_main, tee_origin_z), z_rotation=-90.0,
               rotation_axis="Y", collection=collection)
 
     # A shorter second run uses the same sourced weathered metal finish.
@@ -262,7 +267,7 @@ def build_assembly(source_objects, metal, collection):
             {"name": "SecondaryRun", "center": (-0.5, y_secondary, z_secondary), "halfExtents": (1.12, 0.032, 0.032)},
         ],
         "teeBranch": {
-            "center": (0.4, y_main, z_main + 0.18),
+            "center": (0.4, y_main, z_main + 0.15),
             "halfExtents": (0.03, 0.03, 0.05),
         },
         "supportStations": stations,
