@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 1,
+  "project": "Backrooms Fan Game",
+  "licensePolicy": "Only acquire assets with an explicit, verifiable license. This initial manifest uses ambientCG CC0 1.0 and Poly Haven CC0 assets.",
+  "assets": [
+    {
+      "id": "ambientcg-carpet-016",
+      "name": "Carpet 016",
+      "provider": "ambientcg",
+      "providerAssetId": "Carpet016",
+      "downloadUrl": "https://ambientcg.com/get?file=Carpet016_2K-JPG.zip",
+      "sourcePage": "https://ambientcg.com/view?id=Carpet016",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "assetKind": "material",
+      "resolution": "2K JPG",
+      "reportedArchiveSize": "30 MB",
+      "photographyTechnique": "Surface photogrammetry",
+      "reportedDimensions": "approximately 1.7 m x 1.7 m",
+      "intendedLevels": [
+        "Level 0"
+      ],
+      "intendedUse": "Primary beige carpet candidate for evaluation against the Level 0 description.",
+      "realismGrade": "A-candidate",
+      "decision": "priority-download",
+      "notes": "Do not assume the candidate is approved until map channels, scale, tiling, and in-engine lighting are inspected.",
+      "downloadStatus": "acquired-and-sha256-verified",
+      "downloadedAtUtc": "2026-12-30T06:56:00.092870+00:00",
+      "downloadArchiveSha256": "a57bceafe6f2e37ed931b02f7310f6df1f7bbef5653cc5811e04f57048bc533f",
+      "binaryAssetCommit": "6023caf008278f35840c7c46c378a51d6f2e2b8127eff01c5b38490be00cc2ef",
+      "committedFiles": [
+        {
+          "file": "Carpet016_2K-JPG_AmbientOcclusion.jpg",
+          "sizeBytes": 2841478,
+          "sha256": "cefb82c369d7abca801b2836bf0d4be1965606b21d916d24dd1efd20e7bf36a0"
+        },
+        {
+          "file": "Carpet016_2K-JPG_Color.jpg",
+          "sizeBytes": 4452422,
+          "sha256": "3b22ad51cc1d4a081959e71f50b53f1a353a48252cbd6e3a7461b7a30fec001e"
+        },
+        {
+          "file": "Carpet016_2K-JPG_Displacement.jpg",
+          "sizeBytes": 2443288,
+          "sha256": "0977dece0f4e837749a980be378cdc2ff8878f1710acd35db399cf4aea99921c"
+        },
+        {
+          "file": "Carpet016_2K-JPG_NormalGL.jpg",
+          "sizeBytes": 8658884,
+          "sha256": "03d722fdddeec83dfd53c9d5df5a6ba83a11d406dec38c6bcbd856e840e86b8c"
+        },
+        {
+          "file": "Carpet016_2K-JPG_Roughness.jpg",
+          "sizeBytes": 2492596,
+          "sha256": "90e161ca5512cff21caea08e891f242feb926ec82a0e38f3f176aa49d63ed31a"
+        }
+      ],
+      "productionApproval": "pending-in-engine-visual-scale-and-performance-review",
+      "assetDirectory": "public/assets/level-0/carpet016",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md"
+    },
+    {
+      "id": "polyhaven-yellow-plaster",
+      "name": "Yellow Plaster",
+      "provider": "polyhaven",
+      "providerAssetId": "yellow_plaster",
+      "sourcePage": "https://polyhaven.com/a/yellow_plaster",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/our-api",
+      "assetKind": "material",
+      "resolution": "2K",
+      "intendedLevels": [
+        "Level 0 (comparison only)",
+        "industrial interiors (as appropriate)"
+      ],
+      "intendedUse": "Comparison material; worn cement/plaster, not accepted as the canon wallpaper by default.",
+      "realismGrade": "B-candidate",
+      "decision": "evaluation-only",
+      "notes": "The asset page describes a worn cement surface. Do not substitute it for patterned wallpaper without visual approval."
+    },
+    {
+      "id": "polyhaven-beige-wall-002",
+      "name": "Beige Wall 002",
+      "provider": "polyhaven",
+      "providerAssetId": "beige_wall_002",
+      "sourcePage": "https://polyhaven.com/a/beige_wall_002",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/our-api",
+      "assetKind": "material",
+      "resolution": "2K",
+      "intendedLevels": [
+        "Level 0 (comparison only)"
+      ],
+      "intendedUse": "Comparison for subtle plaster grain only; not a replacement for the yellow wallpaper.",
+      "realismGrade": "B-candidate",
+      "decision": "evaluation-only",
+      "notes": "Poly Haven lists it as painted plaster with a rough, granular surface."
+    },
+    {
+      "id": "polyhaven-decrepit-wallpaper",
+      "name": "Decrepit Wallpaper",
+      "provider": "polyhaven",
+      "providerAssetId": "decrepit_wallpaper",
+      "sourcePage": "https://polyhaven.com/a/decrepit_wallpaper",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/our-api",
+      "assetKind": "material",
+      "resolution": "2K",
+      "intendedLevels": [
+        "Level 0 (localized damage comparison only)",
+        "other damaged interiors when lore-appropriate"
+      ],
+      "intendedUse": "Localized peeling/damaged wall comparison, not the normal Level 0 wallpaper.",
+      "realismGrade": "B-candidate",
+      "decision": "evaluation-only",
+      "notes": "Use sparingly; visual damage must match the intended environment and level state."
+    },
+    {
+      "id": "polyhaven-modular-industrial-pipes-01",
+      "name": "Modular Industrial Pipes 01",
+      "provider": "polyhaven",
+      "providerAssetId": "modular_industrial_pipes_01",
+      "sourcePage": "https://polyhaven.com/a/modular_industrial_pipes_01",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/our-api",
+      "assetKind": "model",
+      "resolution": "2K",
+      "intendedLevels": [
+        "industrial levels only; assign after lore review"
+      ],
+      "intendedUse": "Industrial pipe kit; not for indiscriminate placement in Level 0.",
+      "reportedTriangles": 12000,
+      "reportedHeight": "approximately 2 m",
+      "realismGrade": "B-candidate",
+      "decision": "later-pack",
+      "notes": "Inspect glTF contents, UVs, texture channels, scale and draw-call impact after download.",
+      "format": "glTF with API-listed dependencies"
+    },
+    {
+      "id": "polyhaven-modular-electric-cables",
+      "name": "Modular Electric Cables",
+      "provider": "polyhaven",
+      "providerAssetId": "modular_electric_cables",
+      "sourcePage": "https://polyhaven.com/a/modular_electric_cables",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/our-api",
+      "assetKind": "model",
+      "resolution": "2K",
+      "intendedLevels": [
+        "industrial/utility levels only; assign after lore review"
+      ],
+      "intendedUse": "Industrial wiring, junction boxes and connectors; not for indiscriminate placement in Level 0.",
+      "reportedTriangles": 42000,
+      "reportedWidth": "approximately 2.1 m",
+      "realismGrade": "B-candidate",
+      "decision": "later-pack",
+      "notes": "Inspect glTF contents, UVs, texture channels, scale and draw-call impact after download.",
+      "format": "glTF with API-listed dependencies"
+    },
+    {
+      "id": "ambientcg-wallpaper-001a",
+      "name": "Wallpaper 001 A",
+      "provider": "ambientcg",
+      "providerAssetId": "Wallpaper001A",
+      "downloadUrl": "https://ambientcg.com/get?file=Wallpaper001A_2K-JPG.zip",
+      "sourcePage": "https://ambientcg.com/view?id=Wallpaper001A",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "assetKind": "material",
+      "resolution": "2K JPG",
+      "reportedArchiveSize": "19 MB",
+      "photographyTechnique": "Procedural",
+      "intendedLevels": [
+        "Level 0"
+      ],
+      "intendedUse": "Neutral woodchip wallpaper substrate candidate; tint the albedo to Level 0's sickly mono-yellow rather than treating the neutral source color as canon.",
+      "realismGrade": "B-candidate",
+      "decision": "priority-download",
+      "notes": "The current Level 0 article specifies sickly yellow wallpaper but does not prescribe an exact print. Evaluate fiber scale, tiling and warm-yellow albedo treatment under Level 0 lighting before production approval.",
+      "downloadStatus": "acquired-and-sha256-verified",
+      "productionApproval": "pending-in-engine-visual-scale-tint-and-performance-review",
+      "downloadedAtUtc": "2026-12-30T07:02:53.372059+00:00",
+      "reportedArchiveSizeBytes": 20346947,
+      "downloadArchiveSha256": "23d7add92ef4d3498ec1fb08ad1a0af71f93d9118f8e23e35c9ea88f1dfb8cb4",
+      "binaryAssetCommit": "f97e735e3573f827351f499573fc8e873b312779d590537e365ebaad47f8e07f",
+      "committedFiles": [
+        {
+          "file": "Wallpaper001A_2K-JPG_Color.jpg",
+          "sizeBytes": 2026092,
+          "sha256": "6eca101abcf312d9e4579c20ad07d9ce6c4e5e76cdc4f0abd5456d15fb996d6b"
+        },
+        {
+          "file": "Wallpaper001A_2K-JPG_Displacement.jpg",
+          "sizeBytes": 2148006,
+          "sha256": "638e8107bdc800ba17f870e07b5c9461372a53f0b7c1337f42056eb401178550"
+        },
+        {
+          "file": "Wallpaper001A_2K-JPG_NormalGL.jpg",
+          "sizeBytes": 6558819,
+          "sha256": "bb709a58fc41dbc31814358e098a66f0ad3a9e755879576eca62b0ae7b92070b"
+        },
+        {
+          "file": "Wallpaper001A_2K-JPG_Roughness.jpg",
+          "sizeBytes": 1604794,
+          "sha256": "0ca21e724a0a29c20505e6827fb667ab652db434bb9147399aaf1a1063461318"
+        }
+      ],
+      "assetDirectory": "public/assets/level-0/wallpaper001a",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md"
+    },
+    {
+      "id": "polyhaven-mounted-fluorescent-lights",
+      "name": "Mounted Fluorescent Lights",
+      "provider": "polyhaven",
+      "providerAssetId": "mounted_fluorescent_lights",
+      "sourcePage": "https://polyhaven.com/a/mounted_fluorescent_lights",
+      "apiInfoEndpoint": "https://api.polyhaven.com/info/mounted_fluorescent_lights",
+      "apiFilesEndpoint": "https://api.polyhaven.com/files/mounted_fluorescent_lights",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "model",
+      "resolution": "2K glTF",
+      "reportedTriangles": 17820,
+      "reportedDimensions": "approximately 0.91 m wide by 0.65 m deep; confirm from downloaded scene bounds",
+      "intendedLevels": [
+        "Level 0 (fluorescent fixture candidate)"
+      ],
+      "intendedUse": "Overhead fluorescent fixture candidate. The lore specifies fluorescent lighting but not a specific housing; inspect all source variants and choose only a plausible ceiling-mounted option.",
+      "realismGrade": "B-candidate",
+      "decision": "priority-download",
+      "downloadStatus": "acquired-and-sha256-verified",
+      "productionApproval": "pending-in-engine-variant-mounting-material-scale-and-lighting-review",
+      "notes": "Use official Poly Haven API only. Acquire the 2K glTF plus listed dependencies; inspect scene variants, bounds, nodes, meshes, materials, maps, mounting and draw calls before production approval.",
+      "downloadedAtUtc": "2026-12-30T07:14:03.648009+00:00",
+      "downloadedBytes": 5168388,
+      "binaryAssetCommit": "b44ae39d7246111c5a4900ebec274f88e54a2aec4c569b32d3884ffafd4e1cdd",
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "reportedDimensionsMm": [
+        912.1809005737305,
+        645.4365849494934,
+        35.35318718786584
+      ],
+      "inspectedMeshCount": 7,
+      "inspectedMaterialCount": 2,
+      "committedFiles": [
+        {
+          "path": "mounted_fluorescent_lights_2k.gltf",
+          "sizeBytes": 21071,
+          "sha256": "4b103d87a23069802d033cdbafd16356715bdb42494c23f608f2f19d01dcb3ca"
+        },
+        {
+          "path": "mounted_fluorescent_lights.bin",
+          "sizeBytes": 551720,
+          "sha256": "587851c1b4e09e4cf3438f3d8bb084d4591f6be3a7bb1b4324b84af97b3c5f03"
+        },
+        {
+          "path": "textures/mounted_fluorescent_lights_arm_2k.jpg",
+          "sizeBytes": 2442201,
+          "sha256": "521e6afd5297234f4a23ea9c61506745c9b7c74f06510857636e863dd2ed7d32"
+        },
+        {
+          "path": "textures/mounted_fluorescent_lights_diff_2k.jpg",
+          "sizeBytes": 1176268,
+          "sha256": "b519a5b02cf7b220dff62b50862e98f5cfa15483158ca09845a75f73f828cfcd"
+        },
+        {
+          "path": "textures/mounted_fluorescent_lights_emission_2k.jpg",
+          "sizeBytes": 204959,
+          "sha256": "8f19530ed341bd219f87d4561b5575bb78cc879eac5390b7b95d86605862ebb4"
+        },
+        {
+          "path": "textures/mounted_fluorescent_lights_nor_gl_2k.jpg",
+          "sizeBytes": 772169,
+          "sha256": "e64a97826f538b4136bcf37851b85e75d6864c3e3f1cc195bb2b93e200def731"
+        }
+      ],
+      "assetDirectory": "public/assets/level-0/mounted_fluorescent_lights",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md"
+    },
+    {
+      "id": "polyhaven-modular-pipes-level1",
+      "name": "Modular Pipes",
+      "provider": "polyhaven",
+      "providerAssetId": "modular_pipes",
+      "sourcePage": "https://polyhaven.com/a/modular_pipes",
+      "apiInfoEndpoint": "https://api.polyhaven.com/info/modular_pipes",
+      "apiFilesEndpoint": "https://api.polyhaven.com/files/modular_pipes",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "model",
+      "resolution": "2K glTF",
+      "reportedTriangles": 94856,
+      "reportedWidth": "approximately 4.2 m kit span; check API dimensions and scene bounds after download",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Halls"
+      ],
+      "intendedUse": "Candidate component kit for the small ceiling pipes described in the Aquila Sector. Use only appropriately scaled and routed elements; avoid treating the entire kit as one monolithic prop.",
+      "realismGrade": "B-candidate",
+      "decision": "priority-download",
+      "downloadStatus": "acquired-and-sha256-verified",
+      "productionApproval": "pending-in-engine-component-scale-routing-material-and-performance-review",
+      "notes": "Acquired official 2K glTF package with API-listed dependencies and per-file SHA-256. Source metadata reports 106 meshes, 2 materials, 6 images and ~94,856 triangles, with dimensions ~4.187 x 0.458 x 2.435 m. The Level 1 article specifies small ceiling pipes; use a deliberately chosen subset of mesh components and resize/reroute only after inspecting actual bounds and supports. The source includes metal and PVC variants; not every part belongs in the halls. This asset does not provide water leaks, puddles or acoustic simulation. In-engine approval remains pending.",
+      "downloadedAtUtc": "2026-12-30T07:24:22.942436+00:00",
+      "downloadedBytes": 18486725,
+      "binaryAssetCommit": "ec35cece92a6e570f4bc7fa32225b71d105ab55fd8ea738e73bb0ad1d8ee1b4d",
+      "assetDirectory": "public/assets/level-1/modular_pipes",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md",
+      "reportedDimensionsMm": [
+        4187.440872192383,
+        457.7658101916313,
+        2434.948639709063
+      ],
+      "inspectedMeshCount": 106,
+      "inspectedMaterialCount": 2,
+      "inspectedImageCount": 6,
+      "committedFiles": [
+        {
+          "path": "modular_pipes_2k.gltf",
+          "sizeBytes": 107409,
+          "sha256": "8209e7c2e8f07f77d5b417769af536c94a4562c972cfc8c7baaf788a5a54bf82",
+          "providerMd5": "bc242afc071f1d4274293a5435f11245"
+        },
+        {
+          "path": "textures/modular_pipes_metal_nor_gl_2k.jpg",
+          "sizeBytes": 2863810,
+          "sha256": "ba68b12fb886d99580adaee364db93db91a2de5a35046d26d2c07a7710b3ca73",
+          "providerMd5": "90b6ee0cf4c28980752ec4bff9997fd7"
+        },
+        {
+          "path": "textures/modular_pipes_metal_diff_2k.jpg",
+          "sizeBytes": 2943820,
+          "sha256": "0ce1f55e57b2b3fe4788803e6e0a85bab2edf5c5d99bdbfba8ddda162af21dc6",
+          "providerMd5": "8dc992fc82e5854630ee4a276d412816"
+        },
+        {
+          "path": "textures/modular_pipes_metal_arm_2k.jpg",
+          "sizeBytes": 2842131,
+          "sha256": "86f932c63810afc4d1e38ceecfb1cf08d2b8ec327a7fe8361a42151ef4710b13",
+          "providerMd5": "246f484ea525dd86f83c6ae705c65c37"
+        },
+        {
+          "path": "textures/modular_pipes_pvc_nor_gl_2k.jpg",
+          "sizeBytes": 2313228,
+          "sha256": "9242f374bbd72b237c1705414b7da2ec2f54494771e9ba3d1df1153df14820be",
+          "providerMd5": "50c0c9440c9ddde6b47eee451ad24efa"
+        },
+        {
+          "path": "textures/modular_pipes_pvc_diff_2k.jpg",
+          "sizeBytes": 2818594,
+          "sha256": "9c271b97d7f840b2789423147e74df27c362c4e7c7da7b81c4d21bff2450a9d3",
+          "providerMd5": "ddb5cb200d4f1d336fddbda6e4515a48"
+        },
+        {
+          "path": "textures/modular_pipes_pvc_arm_2k.jpg",
+          "sizeBytes": 3132685,
+          "sha256": "7c1091dd1d1fc88e4f499635f27dd8dcdf58684bb7d7b98efc8369d916520e9a",
+          "providerMd5": "dc293d8db4415adfae1a02fff1f40398"
+        },
+        {
+          "path": "modular_pipes.bin",
+          "sizeBytes": 1465048,
+          "sha256": "7ebd9cd06e30f55ec78cc5cf2b89a45907ef919c36817e26f1d0544c6c7d54eb",
+          "providerMd5": "4e7c0df1fa2fa412cd145ae4907eea52"
+        }
+      ]
+    },
+    {
+      "id": "polyhaven-concrete-floor-worn-001",
+      "name": "Concrete Floor Worn 001",
+      "provider": "polyhaven",
+      "providerAssetId": "concrete_floor_worn_001",
+      "sourcePage": "https://polyhaven.com/a/concrete_floor_worn_001",
+      "apiInfoEndpoint": "https://api.polyhaven.com/info/concrete_floor_worn_001",
+      "apiFilesEndpoint": "https://api.polyhaven.com/files/concrete_floor_worn_001",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "material",
+      "resolution": "2K JPG PBR maps",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Halls"
+      ],
+      "intendedUse": "Main Level 1 halls floor candidate: grey worn slab with subtle scratches, chips and stains. Evaluate tiling scale, roughness response and puddle integration in-engine; do not use as a substitute for actual wet-floor simulation.",
+      "realismGrade": "B-candidate",
+      "decision": "priority-download",
+      "downloadStatus": "acquired-and-sha256-verified",
+      "assetDirectory": "public/assets/level-1/concrete_floor_worn_001",
+      "requiredMaps": [
+        "ao",
+        "arm",
+        "diff",
+        "disp",
+        "nor_gl",
+        "rough"
+      ],
+      "productionApproval": "pending-in-engine-scale-tiling-lighting-material-response-and-performance-review",
+      "notes": "Acquire only the reviewed 2K JPG map set. This is a surface candidate, not a complete Level 1 environment.",
+      "downloadedAtUtc": "2026-12-30T07:36:26.333923+00:00",
+      "downloadedBytes": 4094383,
+      "binaryAssetCommit": "5f67238acc9aff2ddadaa013a600f28cc802cfd5cf4e480cb57fb530f4580f2c",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md",
+      "committedFiles": [
+        {
+          "path": "concrete_floor_worn_001_ao_2k.jpg",
+          "sizeBytes": 689586,
+          "sha256": "94ac734a35df1d1ca15bbb4970f4bf56f9f827930b5532d8a5b971de63ec58b5",
+          "providerMd5": "2515023779ca2c7a1e55721001859ecf"
+        },
+        {
+          "path": "concrete_floor_worn_001_arm_2k.jpg",
+          "sizeBytes": 649883,
+          "sha256": "f239a75b8b816ceb85058933b6115e0fcd92e4709e9210e2b4f834f47d9fa7c6",
+          "providerMd5": "ed519bf68bcf8581447a9d3fbc1e8c45"
+        },
+        {
+          "path": "concrete_floor_worn_001_diff_2k.jpg",
+          "sizeBytes": 482906,
+          "sha256": "e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4",
+          "providerMd5": "6a3645f19f2ac4b7f60f43419c5d09ec"
+        },
+        {
+          "path": "concrete_floor_worn_001_disp_2k.jpg",
+          "sizeBytes": 666150,
+          "sha256": "793a833047c28b17344ca7543c32de39fb5d86d17e33ab380cf8639040d3a637",
+          "providerMd5": "6e46161e741bf9a18e8f96d1def46f03"
+        },
+        {
+          "path": "concrete_floor_worn_001_nor_gl_2k.jpg",
+          "sizeBytes": 870609,
+          "sha256": "3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef",
+          "providerMd5": "210fbc9fe40492177e79fdb4afda268e"
+        },
+        {
+          "path": "concrete_floor_worn_001_rough_2k.jpg",
+          "sizeBytes": 735249,
+          "sha256": "b904992f0d75da2c41edf832bbb838622cca076f48f7913065a152c3b640690e",
+          "providerMd5": "169cac76d6499d7d70d1dbb237fcc976"
+        }
+      ]
+    },
+    {
+      "id": "polyhaven-concrete-wall-008",
+      "name": "Concrete Wall 008",
+      "provider": "polyhaven",
+      "providerAssetId": "concrete_wall_008",
+      "sourcePage": "https://polyhaven.com/a/concrete_wall_008",
+      "apiInfoEndpoint": "https://api.polyhaven.com/info/concrete_wall_008",
+      "apiFilesEndpoint": "https://api.polyhaven.com/files/concrete_wall_008",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "material",
+      "resolution": "2K JPG PBR maps",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Halls"
+      ],
+      "intendedUse": "Level 1 concrete wall and pillar surface candidate: worn concrete/plaster with cracks, bolt holes and stains. Use for selected sectors after assessing repetition and sector-specific variation.",
+      "realismGrade": "B-candidate",
+      "decision": "priority-download",
+      "downloadStatus": "acquired-and-sha256-verified",
+      "assetDirectory": "public/assets/level-1/concrete_wall_008",
+      "requiredMaps": [
+        "ao",
+        "arm",
+        "diff",
+        "disp",
+        "nor_gl",
+        "rough"
+      ],
+      "productionApproval": "pending-in-engine-scale-tiling-lighting-material-response-and-performance-review",
+      "notes": "Acquire only the reviewed 2K JPG map set. This is a surface candidate, not a complete Level 1 environment.",
+      "downloadedAtUtc": "2026-12-30T07:36:27.014385+00:00",
+      "downloadedBytes": 12563216,
+      "binaryAssetCommit": "5f67238acc9aff2ddadaa013a600f28cc802cfd5cf4e480cb57fb530f4580f2c",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md",
+      "committedFiles": [
+        {
+          "path": "concrete_wall_008_ao_2k.jpg",
+          "sizeBytes": 2733036,
+          "sha256": "19cc50a0c3d375ae3d85c57fce63f22886daed4cbb6fedc46d034af0132c3ee4",
+          "providerMd5": "0cf11a4b11d40bf0f9c76ad1130cec51"
+        },
+        {
+          "path": "concrete_wall_008_arm_2k.jpg",
+          "sizeBytes": 2585631,
+          "sha256": "98e5e8f447e2ce92bb0349cb0c8265ca0b67c6fe6f6a1be31c4be8e986aa47c7",
+          "providerMd5": "b2f992f83c82627c5e4a05ac0caff50d"
+        },
+        {
+          "path": "concrete_wall_008_diff_2k.jpg",
+          "sizeBytes": 2666189,
+          "sha256": "a3eb7b24c5cf6f113ec9b3be8ab1715360ef3cbf4b1699979414e44341f54846",
+          "providerMd5": "9e834dad5c07a3ba452a2ad0f1454c9f"
+        },
+        {
+          "path": "concrete_wall_008_disp_2k.jpg",
+          "sizeBytes": 777437,
+          "sha256": "95d38f253bdd8767a2b4b2ce9dcf832355c71fd03627a42a24f8373df801465a",
+          "providerMd5": "5bb8b340c56eb483f8fdb69b6ff29d6f"
+        },
+        {
+          "path": "concrete_wall_008_nor_gl_2k.jpg",
+          "sizeBytes": 2342650,
+          "sha256": "58ce9b818772d37fe16e1154ea0278f3ab423ed34073357e786ef44f9ceef052",
+          "providerMd5": "deca87f9fa074c7f041d23178f74ec95"
+        },
+        {
+          "path": "concrete_wall_008_rough_2k.jpg",
+          "sizeBytes": 1458273,
+          "sha256": "f88aab6f11e0cbe3d366a2beb4ea1e50468e8e31da32bf1ea4a098b3be2f984e",
+          "providerMd5": "8b4997c293727d89322a7dbe30ae34ae"
+        }
+      ]
+    },
+    {
+      "id": "polyhaven-level1-crate-wood",
+      "name": "Wooden Planks",
+      "provider": "polyhaven",
+      "providerAssetId": "wooden_planks",
+      "sourcePage": "https://polyhaven.com/a/wooden_planks",
+      "apiInfoEndpoint": "https://api.polyhaven.com/info/wooden_planks",
+      "apiFilesEndpoint": "https://api.polyhaven.com/files/wooden_planks",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "material",
+      "resolution": "2K JPG PBR maps",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Halls - Crates"
+      ],
+      "intendedUse": "Subtle weathered wood surface candidate for the simple, featureless wooden box/crate geometry described in Level 1. Use as a modest board grain, not as a ready-made decorated crate or a detailed wood-plank floor. Keep the crate geometry plain: no rope handles, brass corners, labels, stencils, logos, locks or ornate fittings. Crate appearance/disappearance, contents, inventory interaction and anomalous behavior are separate gameplay systems.",
+      "realismGrade": "B-candidate",
+      "decision": "priority-download",
+      "downloadStatus": "acquired-and-sha256-verified",
+      "assetDirectory": "public/assets/level-1/wooden_planks",
+      "requiredMaps": [
+        "ao",
+        "arm",
+        "diff",
+        "disp",
+        "nor_gl",
+        "rough"
+      ],
+      "productionApproval": "pending-in-engine-crate-geometry-scale-grain-tiling-lighting-and-performance-review",
+      "notes": "This is only a wood PBR material for future plain crate geometry. Reject ornate crate models; geometry, lid/hinge physics, contents, appearance/disappearance behind the player or after flicker, and loss when out of sight are separate lore/gameplay systems.",
+      "downloadedAtUtc": "2026-12-30T07:40:30.079729+00:00",
+      "downloadedBytes": 10946096,
+      "binaryAssetCommit": "df2fa36eaab7ed38499d187bc56d4270350b32944d56bdfe7f053aa5f740a7dc",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md",
+      "committedFiles": [
+        {
+          "path": "wooden_planks_ao_2k.jpg",
+          "sizeBytes": 2225631,
+          "sha256": "e1b2e7cb192bb91142f7c252b141a290551c46ffe30fbf9d4e1cd1fba9ef0da2",
+          "providerMd5": "b3f36036e7f3db36cac48b761fe5231c"
+        },
+        {
+          "path": "wooden_planks_arm_2k.jpg",
+          "sizeBytes": 1979267,
+          "sha256": "1a7f957ef671fbf891deabc61dd454f1d8b2ae49d5b4fe0476dd0f2698d98e13",
+          "providerMd5": "eefed394c850e1cd888418ad0827e3f3"
+        },
+        {
+          "path": "wooden_planks_diff_2k.jpg",
+          "sizeBytes": 1940468,
+          "sha256": "02a124390e368fe7ae4bb98235fd02113cd4159fd5a7ea580ccba3e319b3577b",
+          "providerMd5": "501f2a9c15c15522d936c71d96375a1f"
+        },
+        {
+          "path": "wooden_planks_disp_2k.jpg",
+          "sizeBytes": 655118,
+          "sha256": "8a909e0ba94e758cc655a27c1d0598482ada29f21c855343ba1e0b857622e61a",
+          "providerMd5": "99f774b3b9530b0dcd81791929158849"
+        },
+        {
+          "path": "wooden_planks_nor_gl_2k.jpg",
+          "sizeBytes": 3135183,
+          "sha256": "a7ff9954729e7d4dd678b1e35a2edacef9246e45d25a714c000ce95e3cc4e436",
+          "providerMd5": "23900d992c5cf6fcaec60b126822fa38"
+        },
+        {
+          "path": "wooden_planks_rough_2k.jpg",
+          "sizeBytes": 1010429,
+          "sha256": "6b9761d9955a6405e73d0040348cf856bfa3d94127baab3b177cdd8d27390f95",
+          "providerMd5": "352a474f0ddb002fe1b02d61c48d68ea"
+        }
+      ]
+    }
+  ]
+}

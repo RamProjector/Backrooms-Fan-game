@@ -1,0 +1,98 @@
+{
+  "assetId": "wooden_planks",
+  "manifestId": "polyhaven-level1-crate-wood",
+  "name": "Wooden Planks",
+  "description": "Free 8K texture of dry, worn wooden planks, even flat boards with subtle cracks, knots and narrow gaps, showing a soft, matte wood grain.",
+  "provider": "Poly Haven",
+  "providerAssetId": "wooden_planks",
+  "sourcePage": "https://polyhaven.com/a/wooden_planks",
+  "apiInfoEndpoint": "https://api.polyhaven.com/info/wooden_planks",
+  "apiFilesEndpoint": "https://api.polyhaven.com/files/wooden_planks",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "authorCredits": {
+    "Dario Barresi": "Processing",
+    "Charlotte Baglioni": "Photography"
+  },
+  "category": "Wood/Boards & Planks/Weathered Planks",
+  "tags": [
+    "cracked",
+    "flat",
+    "even",
+    "wooden",
+    "wood",
+    "old",
+    "worn",
+    "dry"
+  ],
+  "dimensions": [
+    2000,
+    2000
+  ],
+  "retrievedAtUtc": "2026-12-30T07:40:30.079729+00:00",
+  "format": "2K JPG PBR maps",
+  "totalBytes": 10946096,
+  "fileCount": 6,
+  "files": [
+    {
+      "path": "wooden_planks_ao_2k.jpg",
+      "map": "ao",
+      "sizeBytes": 2225631,
+      "providerSizeBytes": 2225631,
+      "providerMd5": "b3f36036e7f3db36cac48b761fe5231c",
+      "md5": "b3f36036e7f3db36cac48b761fe5231c",
+      "sha256": "e1b2e7cb192bb91142f7c252b141a290551c46ffe30fbf9d4e1cd1fba9ef0da2",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wooden_planks/wooden_planks_ao_2k.jpg"
+    },
+    {
+      "path": "wooden_planks_arm_2k.jpg",
+      "map": "arm",
+      "sizeBytes": 1979267,
+      "providerSizeBytes": 1979267,
+      "providerMd5": "eefed394c850e1cd888418ad0827e3f3",
+      "md5": "eefed394c850e1cd888418ad0827e3f3",
+      "sha256": "1a7f957ef671fbf891deabc61dd454f1d8b2ae49d5b4fe0476dd0f2698d98e13",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wooden_planks/wooden_planks_arm_2k.jpg"
+    },
+    {
+      "path": "wooden_planks_diff_2k.jpg",
+      "map": "diff",
+      "sizeBytes": 1940468,
+      "providerSizeBytes": 1940468,
+      "providerMd5": "501f2a9c15c15522d936c71d96375a1f",
+      "md5": "501f2a9c15c15522d936c71d96375a1f",
+      "sha256": "02a124390e368fe7ae4bb98235fd02113cd4159fd5a7ea580ccba3e319b3577b",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wooden_planks/wooden_planks_diff_2k.jpg"
+    },
+    {
+      "path": "wooden_planks_disp_2k.jpg",
+      "map": "disp",
+      "sizeBytes": 655118,
+      "providerSizeBytes": 655118,
+      "providerMd5": "99f774b3b9530b0dcd81791929158849",
+      "md5": "99f774b3b9530b0dcd81791929158849",
+      "sha256": "8a909e0ba94e758cc655a27c1d0598482ada29f21c855343ba1e0b857622e61a",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wooden_planks/wooden_planks_disp_2k.jpg"
+    },
+    {
+      "path": "wooden_planks_nor_gl_2k.jpg",
+      "map": "nor_gl",
+      "sizeBytes": 3135183,
+      "providerSizeBytes": 3135183,
+      "providerMd5": "23900d992c5cf6fcaec60b126822fa38",
+      "md5": "23900d992c5cf6fcaec60b126822fa38",
+      "sha256": "a7ff9954729e7d4dd678b1e35a2edacef9246e45d25a714c000ce95e3cc4e436",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wooden_planks/wooden_planks_nor_gl_2k.jpg"
+    },
+    {
+      "path": "wooden_planks_rough_2k.jpg",
+      "map": "rough",
+      "sizeBytes": 1010429,
+      "providerSizeBytes": 1010429,
+      "providerMd5": "352a474f0ddb002fe1b02d61c48d68ea",
+      "md5": "352a474f0ddb002fe1b02d61c48d68ea",
+      "sha256": "6b9761d9955a6405e73d0040348cf856bfa3d94127baab3b177cdd8d27390f95",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wooden_planks/wooden_planks_rough_2k.jpg"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+name: Asset acquisition manifest
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/asset-acquisition.yml'
+      - 'tools/assets/**'
+      - 'docs/ASSET_ACQUISITION.md'
+      - 'public/assets/**'
+      - 'README.md'
+      - '.gitignore'
+  push:
+    branches: [main, assets/acquisition-pipeline]
+    paths:
+      - '.github/workflows/asset-acquisition.yml'
+      - 'tools/assets/**'
+      - 'docs/ASSET_ACQUISITION.md'
+      - '.gitignore'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: asset-acquisition-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate asset manifest and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+      - name: Check out pull-request branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate asset manifest
+        run: python tools/assets/validate_manifest.py
+      - name: Verify acquired binaries, hashes, and provenance
+        run: python tools/assets/verify_acquired_assets.py
+      - name: Run manifest tests
+        run: python -m unittest discover -s tools/assets -p 'test_*.py' -v

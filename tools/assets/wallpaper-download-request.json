@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "assetId": "ambientcg-wallpaper-001a",
+  "resolution": "2K-JPG",
+  "destination": "public/assets/level-0/wallpaper001a",
+  "provider": "ambientCG",
+  "license": "CC0 1.0 Universal",
+  "colorTreatment": "Apply mono-yellow color grading to the albedo at runtime while preserving source normal, height and roughness data.",
+  "requestRevision": 1
+}

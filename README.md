@@ -1,27 +1,33 @@
 # Backrooms Fan Game
 
-A lore-conscious browser survival-horror game project centered on Three.js, TypeScript, and Rapier 3D.
+A lore-conscious, highly realistic browser survival-horror project inspired by the Backrooms Wikidot canon. The intended game stack is TypeScript, Three.js, Rapier 3D, glTF/GLB assets, and deterministic procedural generation where the source level lore permits it.
 
-## Repository bootstrap status
+## Repository state
 
-This repository is being initialized from the verified project archive. The previously inspected game-source ZIP is not available in the current session, so the existing game source has not yet been imported here. This repository bootstrap is not a playable game release and does not claim that earlier game tasks are present.
+This GitHub repository is being populated from the prior project workspace in verified stages. The previously inspected game-source archive is not available in the current session, so the historical game implementation has **not yet been imported into this repository**. This repository is not yet a playable game release.
 
-## Asset acquisition
+## Current verified work
 
-The first curated, license-aware asset acquisition pipeline is under tools/assets/, with selection rationale in docs/ASSET_ACQUISITION.md. It supports:
-- ambientCG material archive downloads.
-- Poly Haven PBR map downloads and glTF model downloads with API-listed dependencies.
-- SHA-256 and provider MD5 verification where supplied.
-- Safe ZIP extraction and a JSON download report.
+- A twelve-entry curated asset manifest and offline validator are tracked under `tools/assets/`.
+- GitHub Actions validates the manifest and runs acquisition tests.
+- **Carpet 016** is downloaded from ambientCG and committed under `public/assets/level-0/carpet016/`.
+- **Wallpaper 001 A** is downloaded from ambientCG and committed under `public/assets/level-0/wallpaper001a/`.
+- **Mounted Fluorescent Lights** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-0/mounted_fluorescent_lights/`.
+- **Modular Pipes** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-1/modular_pipes/`, as a candidate source kit for the small overhead pipes described in Level 1's Aquila Sector.
+- **Concrete Floor Worn 001** and **Concrete Wall 008** are acquired as distinct Level 1 2K PBR floor/wall candidates; in-engine approval remains pending.
+- All seven acquired packages have source/license records and per-file SHA-256 checksums.
+- CI re-hashes every acquired file from the committed repository tree and cross-checks the manifest, metadata, and license records.
+- All assets remain pending in-engine approval for scale, tiling, material response, lighting, geometry, and performance.
 
-The manifest includes material candidates for Level 0 and industrial model candidates reserved for lore-appropriate later levels.
+See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksums, licenses, and remaining candidates. See [Level 1 Crate System Specification](docs/LEVEL1_CRATE_SYSTEM_SPEC.md) for the lore boundary and future acceptance tests.
 
-Binary assets have not yet been downloaded or committed. The source package contains the downloader and manifest only; binary assets must be acquired in a network-enabled environment, verified, inspected, and then deliberately committed.
+- **Wooden Planks — Level 1 crates** is acquired as a subdued CC0 wood material for future plain, featureless crate geometry. It is not a finished crate model; out-of-sight disappearance and flicker-linked appearance are separate gameplay behaviors.
 
 ## Development principles
 
-- Preserve the existing project architecture when the source archive is restored.
-- Keep level generation lore-specific; do not recycle one generic hallway layout across levels.
-- Use real collision geometry and Rapier physics for physical interactions.
-- Do not mark tasks complete without tests against the exact commit.
-- Keep source/license/scale/hash metadata for every external asset.
+1. Preserve the previous Three.js/Rapier/Next.js game architecture when importing the original source workspace; do not replace it with a mock project.
+2. Keep levels lore-specific. Do not reuse one generic hallway generator as the environment for every level.
+3. Use real collision geometry and Rapier physics for physical player/object interactions.
+4. Treat an asset as acquired only when its binary files, provenance, license, and checksums are present in Git.
+5. Treat an acquired asset as production-approved only after inspection in the actual game for scale, UV tiling, materials, lighting, memory, and visual fit.
+6. Use feature branches, reviewable commits, and checks against the exact branch head. Do not merge incomplete or failing work.

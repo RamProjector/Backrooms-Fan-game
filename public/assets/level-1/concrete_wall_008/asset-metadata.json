@@ -1,0 +1,101 @@
+{
+  "assetId": "concrete_wall_008",
+  "manifestId": "polyhaven-concrete-wall-008",
+  "name": "Concrete Wall 008",
+  "description": "Free 8K texture of a weathered concrete wall with chipped plaster, hairline cracks, bolt holes and subtle stains - rough, dry cement surface with light scratches.",
+  "provider": "Poly Haven",
+  "providerAssetId": "concrete_wall_008",
+  "sourcePage": "https://polyhaven.com/a/concrete_wall_008",
+  "apiInfoEndpoint": "https://api.polyhaven.com/info/concrete_wall_008",
+  "apiFilesEndpoint": "https://api.polyhaven.com/files/concrete_wall_008",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "authorCredits": {
+    "Dario Barresi": "Processing ",
+    "Charlotte Baglioni": "Photography"
+  },
+  "category": "Concrete/Plaster & Stucco/Bare Plaster",
+  "tags": [
+    "weathered",
+    "chipped",
+    "wall",
+    "damaged",
+    "cracked",
+    "stained",
+    "dry",
+    "plaster",
+    "concrete",
+    "scratched",
+    "cement"
+  ],
+  "dimensions": [
+    2710.0000381469727,
+    2710.0000381469727
+  ],
+  "retrievedAtUtc": "2026-12-30T07:36:27.014385+00:00",
+  "format": "2K JPG PBR maps",
+  "totalBytes": 12563216,
+  "fileCount": 6,
+  "files": [
+    {
+      "path": "concrete_wall_008_ao_2k.jpg",
+      "map": "ao",
+      "sizeBytes": 2733036,
+      "providerSizeBytes": 2733036,
+      "providerMd5": "0cf11a4b11d40bf0f9c76ad1130cec51",
+      "md5": "0cf11a4b11d40bf0f9c76ad1130cec51",
+      "sha256": "19cc50a0c3d375ae3d85c57fce63f22886daed4cbb6fedc46d034af0132c3ee4",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_ao_2k.jpg"
+    },
+    {
+      "path": "concrete_wall_008_arm_2k.jpg",
+      "map": "arm",
+      "sizeBytes": 2585631,
+      "providerSizeBytes": 2585631,
+      "providerMd5": "b2f992f83c82627c5e4a05ac0caff50d",
+      "md5": "b2f992f83c82627c5e4a05ac0caff50d",
+      "sha256": "98e5e8f447e2ce92bb0349cb0c8265ca0b67c6fe6f6a1be31c4be8e986aa47c7",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_arm_2k.jpg"
+    },
+    {
+      "path": "concrete_wall_008_diff_2k.jpg",
+      "map": "diff",
+      "sizeBytes": 2666189,
+      "providerSizeBytes": 2666189,
+      "providerMd5": "9e834dad5c07a3ba452a2ad0f1454c9f",
+      "md5": "9e834dad5c07a3ba452a2ad0f1454c9f",
+      "sha256": "a3eb7b24c5cf6f113ec9b3be8ab1715360ef3cbf4b1699979414e44341f54846",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_diff_2k.jpg"
+    },
+    {
+      "path": "concrete_wall_008_disp_2k.jpg",
+      "map": "disp",
+      "sizeBytes": 777437,
+      "providerSizeBytes": 777437,
+      "providerMd5": "5bb8b340c56eb483f8fdb69b6ff29d6f",
+      "md5": "5bb8b340c56eb483f8fdb69b6ff29d6f",
+      "sha256": "95d38f253bdd8767a2b4b2ce9dcf832355c71fd03627a42a24f8373df801465a",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_disp_2k.jpg"
+    },
+    {
+      "path": "concrete_wall_008_nor_gl_2k.jpg",
+      "map": "nor_gl",
+      "sizeBytes": 2342650,
+      "providerSizeBytes": 2342650,
+      "providerMd5": "deca87f9fa074c7f041d23178f74ec95",
+      "md5": "deca87f9fa074c7f041d23178f74ec95",
+      "sha256": "58ce9b818772d37fe16e1154ea0278f3ab423ed34073357e786ef44f9ceef052",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg"
+    },
+    {
+      "path": "concrete_wall_008_rough_2k.jpg",
+      "map": "rough",
+      "sizeBytes": 1458273,
+      "providerSizeBytes": 1458273,
+      "providerMd5": "8b4997c293727d89322a7dbe30ae34ae",
+      "md5": "8b4997c293727d89322a7dbe30ae34ae",
+      "sha256": "f88aab6f11e0cbe3d366a2beb4ea1e50468e8e31da32bf1ea4a098b3be2f984e",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_rough_2k.jpg"
+    }
+  ]
+}

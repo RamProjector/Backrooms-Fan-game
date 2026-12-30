@@ -1,0 +1,74 @@
+name: Acquire Level 0 Mounted Fluorescent Lights
+
+on:
+  push:
+    branches:
+      - assets/acquisition-pipeline
+    paths:
+      - 'tools/assets/polyhaven-model-request.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mounted-fluorescent-lights-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    name: Download and verify official Poly Haven 2K glTF package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+      - name: Check out requested branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run all offline asset tests
+        run: python -m unittest discover -s tools/assets -p 'test_*.py' -v
+      - name: Verify official 2K request
+        run: python tools/assets/acquire_mounted_fluorescent_lights.py --dry-run
+      - name: Download and validate glTF and dependencies
+        run: python tools/assets/acquire_mounted_fluorescent_lights.py
+      - name: Re-verify staged files, hashes, geometry, and CC0 license
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path('public/assets/level-0/mounted_fluorescent_lights')
+          data = json.loads((root / 'asset-metadata.json').read_text())
+          if data.get('license') != 'CC0 1.0':
+              raise SystemExit('Missing CC0 license confirmation')
+          if data.get('fileCount', 0) < 1 or not data.get('inspection', {}).get('meshCount'):
+              raise SystemExit('No usable model geometry was validated')
+          for record in data['files']:
+              path = root / record['path']
+              if not path.is_file():
+                  raise SystemExit(f'Missing file: {record["path"]}')
+              if hashlib.sha256(path.read_bytes()).hexdigest() != record['sha256']:
+                  raise SystemExit(f'SHA-256 mismatch: {record["path"]}')
+          if not (root / 'ASSET_LICENSES.md').is_file():
+              raise SystemExit('Missing asset license record')
+          print(f"Verified {data['fileCount']} files; {data['inspection']['meshCount']} meshes; {data['inspection']['triangleCountEstimate']} estimated triangles")
+          PY
+      - name: Commit verified model and dependencies
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/assets/level-0/mounted_fluorescent_lights/
+          if git diff --cached --quiet; then
+            echo 'No new model files to commit.'
+            exit 0
+          fi
+          git commit -m 'assets: add verified Level 0 fluorescent fixture glTF'
+          git push origin "HEAD:${BRANCH_NAME}"

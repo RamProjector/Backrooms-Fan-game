@@ -1,0 +1,39 @@
+{
+  "assetId": "ambientcg-carpet-016",
+  "name": "Carpet 016",
+  "provider": "ambientCG",
+  "sourcePage": "https://ambientcg.com/view?id=Carpet016",
+  "downloadUrl": "https://ambientcg.com/get?file=Carpet016_2K-JPG.zip",
+  "license": "CC0 1.0 Universal",
+  "licenseUrl": "https://docs.ambientcg.com/license/",
+  "retrievedAtUtc": "2026-12-30T06:56:00.092870+00:00",
+  "archiveSizeBytes": 31205527,
+  "archiveSha256": "a57bceafe6f2e37ed931b02f7310f6df1f7bbef5653cc5811e04f57048bc533f",
+  "maps": [
+    {
+      "file": "Carpet016_2K-JPG_AmbientOcclusion.jpg",
+      "sizeBytes": 2841478,
+      "sha256": "cefb82c369d7abca801b2836bf0d4be1965606b21d916d24dd1efd20e7bf36a0"
+    },
+    {
+      "file": "Carpet016_2K-JPG_Color.jpg",
+      "sizeBytes": 4452422,
+      "sha256": "3b22ad51cc1d4a081959e71f50b53f1a353a48252cbd6e3a7461b7a30fec001e"
+    },
+    {
+      "file": "Carpet016_2K-JPG_Displacement.jpg",
+      "sizeBytes": 2443288,
+      "sha256": "0977dece0f4e837749a980be378cdc2ff8878f1710acd35db399cf4aea99921c"
+    },
+    {
+      "file": "Carpet016_2K-JPG_NormalGL.jpg",
+      "sizeBytes": 8658884,
+      "sha256": "03d722fdddeec83dfd53c9d5df5a6ba83a11d406dec38c6bcbd856e840e86b8c"
+    },
+    {
+      "file": "Carpet016_2K-JPG_Roughness.jpg",
+      "sizeBytes": 2492596,
+      "sha256": "90e161ca5512cff21caea08e891f242feb926ec82a0e38f3f176aa49d63ed31a"
+    }
+  ]
+}

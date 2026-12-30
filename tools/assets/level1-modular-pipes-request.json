@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "assetId": "polyhaven-modular-pipes-level1",
+  "provider": "Poly Haven",
+  "providerAssetId": "modular_pipes",
+  "name": "Modular Pipes",
+  "sourcePage": "https://polyhaven.com/a/modular_pipes",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "resolution": "2K",
+  "format": "gltf",
+  "intendedLevels": [
+    "Level 1 - The Habitable Zone / Halls"
+  ],
+  "intendedUse": "Candidate source kit for small overhead pipe runs and pipe fittings that fit the Aquila Sector's described ceiling pipes. Use only selected components; verify routing, dimensions, material state and scale in the actual level.",
+  "productionApproval": "pending-in-engine-component-scale-routing-material-and-performance-review"
+}
