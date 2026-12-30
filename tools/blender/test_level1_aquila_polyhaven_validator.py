@@ -75,7 +75,7 @@ def sidecar():
             {"name": "MainRun", "shape": "cuboid",
              "center": [0, 0.035, 0.17], "halfExtents": [1.62, 0.032, 0.032]},
             {"name": "SecondaryRun", "shape": "cuboid",
-             "center": [-0.5, -0.105, -0.17], "halfExtents": [1.12, 0.032, 0.032]},
+             "center": [0.0, -0.105, -0.17], "halfExtents": [1.62, 0.032, 0.032]},
             {"name": "TeeBranch", "shape": "cuboid",
              "center": [0.4, 0.185, 0.17], "halfExtents": [0.03, 0.05, 0.03]},
             *[
@@ -126,6 +126,14 @@ class PolyHavenAquilaValidatorTests(unittest.TestCase):
         data["colliders"][0]["halfExtents"] = [1.0, 0.0, 0.04]
         self.colliders.write_text(json.dumps(data), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "half-extents"):
+            validate(self.glb, self.colliders)
+
+    def test_rejects_short_secondary_run_collider(self):
+        data = sidecar()
+        data["colliders"][1]["center"][0] = -0.5
+        data["colliders"][1]["halfExtents"][0] = 1.12
+        self.colliders.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "complete 3.2 m lower pipe"):
             validate(self.glb, self.colliders)
 
     def test_rejects_four_support_stations(self):
