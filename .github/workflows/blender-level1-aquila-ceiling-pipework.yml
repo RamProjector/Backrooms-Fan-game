@@ -44,7 +44,7 @@ jobs:
       - name: Check out pull-request branch
         uses: actions/checkout@v4
         with:
-          ref: __GITHUB_TARGET_EXPR__
+          ref: ${{ github.head_ref || github.ref_name }}
           fetch-depth: 0
 
       - name: Set up Python for offline validation
