@@ -106,7 +106,7 @@ def verify_and_stage(archive_bytes: bytes, asset: dict, target: Path) -> dict:
                     output.write_bytes(raw)
                     maps.append({"file": filename, "sizeBytes": len(raw), "sha256": sha256_bytes(raw)})
         if not maps:
-            raise ValueError("no Carpet016 2K JPEG PBR maps were found in provider archive")
+            raise ValueError("no Carpet016 2K JPEG PBR maps were found; archive entries: " + "; ".join(archive.namelist()))
         maps.sort(key=lambda x: x["file"])
         metadata = {
             "assetId": asset["id"],
