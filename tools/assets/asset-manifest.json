@@ -810,7 +810,7 @@
     },
     {
       "id": "polyhaven-level1-aquila-pipework-assembly",
-      "name": "Aquila Sector Ceiling Pipework — sourced component assembly",
+      "name": "Aquila Sector Ceiling Pipework \u2014 sourced component assembly",
       "provider": "polyhaven",
       "providerAssetId": "modular_pipes",
       "sourcePage": "https://polyhaven.com/a/modular_pipes",
@@ -865,12 +865,12 @@
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven.blend",
           "sizeBytes": 18489420,
-          "sha256": "df067e8dbcded996252b497af161edbad69a14db3280d7473acc3654e0637fd8"
+          "sha256": "54873a3e4768b863553b409e6753954a77fc8e743cac6654a9517dd664caa109"
         },
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven.glb",
           "sizeBytes": 9649712,
-          "sha256": "eb97135eff2fd659be5070519d8f8426eead0df6afd6221b701e0a164e832efc"
+          "sha256": "0efc7245bd3c40ebbe34174ee01684998bf9e63e17f1bf264fd45defee9c49c6"
         },
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven_colliders.json",
@@ -879,8 +879,8 @@
         },
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven_detail.png",
-          "sizeBytes": 1629323,
-          "sha256": "8f7e01cecf4167450868584ae05ac2438a6dbdc3ce52e8bbe28a014e7bdac529"
+          "sizeBytes": 1629331,
+          "sha256": "f686d7a90cc70be96e5a99d059a2ec1b126fbb401e068e7d14830f6920307bb9"
         },
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven_metadata.json",
@@ -889,8 +889,8 @@
         },
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven_preview.png",
-          "sizeBytes": 1527115,
-          "sha256": "bf1e3add1f1a86bed0b99b46e7b5eb2ee719242137eadf1f082f7b6803946566"
+          "sizeBytes": 1527158,
+          "sha256": "98da6966f91d41ab62ce092bb0ff9450cbb83d8a5cef012bd4a14a2acb22853f"
         },
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven_validation.json",
