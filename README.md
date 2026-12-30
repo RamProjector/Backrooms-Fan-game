@@ -21,6 +21,8 @@ This GitHub repository is being populated from the prior project workspace in ve
 
 See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksums, licenses, and remaining candidates.
 
+- **Wooden Planks — Level 1 crates** is queued as a subdued CC0 wood material for future plain, featureless crate geometry. It is not a finished crate model; out-of-sight disappearance and flicker-linked appearance are separate gameplay behaviors.
+
 ## Development principles
 
 1. Preserve the previous Three.js/Rapier/Next.js game architecture when importing the original source workspace; do not replace it with a mock project.

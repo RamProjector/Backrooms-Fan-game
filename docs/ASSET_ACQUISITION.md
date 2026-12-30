@@ -158,3 +158,22 @@ The kit contains metal and PVC parts, fittings and valves. Select only individua
 - Intended use: selected grey concrete wall and pillar surfaces with worn/chipped variation.
 
 The material workflow in `.github/workflows/download-level1-concrete-materials.yml` acquires only the reviewed 2K JPG map set, refuses missing maps or other formats, writes per-file hashes and license metadata, commits the binary files, then records that exact binary commit in the asset manifest. It subsequently runs manifest validation, post-commit SHA-256/provenance verification and the complete offline test suite. These two materials remain **queued for acquisition** and must not be called acquired until the workflow completes successfully.
+
+## Level 1 anomalous crates — wooden material candidate
+
+The official Level 1 article describes the crates as **featureless wooden boxes**, normally found on shelves or directly on the floor. They may appear behind the wanderer or following a Flickering event, and can disappear when no longer observed. The model asset must not bake those phenomena into its static mesh: appearance/disappearance, contents, opening interaction, resource generation and out-of-sight behavior belong to the later Level 1 gameplay systems.
+
+### Wooden Planks — Poly Haven (queued)
+
+- Source: https://polyhaven.com/a/wooden_planks
+- Creator credits: Charlotte Baglioni (Photography), Dario Barresi (Processing).
+- License: CC0 1.0.
+- Material size: 2 m wide at source scale.
+- Requested format: official 2K JPG PBR maps (AO, ARM, diffuse, displacement, OpenGL normal and roughness).
+- Intended use: restrained weathered timber surface for future plain crate geometry.
+- Deliberately not acquired as a finished crate model. Avoid rope handles, brass corners, padlocks, labels, stencils, logos, decorative trim and other authored details not required by the article.
+- Binary files remain queued until the separate GitHub Actions workflow commits and verifies the actual files.
+
+Workflow: `.github/workflows/download-level1-crate-wood.yml`. It uses the existing Poly Haven 2K material downloader and provenance recorder, but has its own request file so it cannot overwrite or re-download the floor/wall materials.
+
+Source-lore reference: https://backrooms-wiki.wikidot.com/level-1. See the Crates section for their featureless wooden appearance and their anomalous appearance/disappearance behavior.
