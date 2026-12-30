@@ -175,8 +175,34 @@
       "realismGrade": "B-candidate",
       "decision": "priority-download",
       "notes": "The current Level 0 article specifies sickly yellow wallpaper but does not prescribe an exact print. Evaluate fiber scale, tiling and warm-yellow albedo treatment under Level 0 lighting before production approval.",
-      "downloadStatus": "queued-for-acquisition",
-      "productionApproval": "pending-in-engine-visual-scale-and-performance-review"
+      "downloadStatus": "acquired-and-sha256-verified",
+      "productionApproval": "pending-in-engine-visual-scale-tint-and-performance-review",
+      "downloadedAtUtc": "2026-12-30T07:02:53.372059+00:00",
+      "reportedArchiveSizeBytes": 20346947,
+      "downloadArchiveSha256": "23d7add92ef4d3498ec1fb08ad1a0af71f93d9118f8e23e35c9ea88f1dfb8cb4",
+      "binaryAssetCommit": "f97e735e3573f827351f499573fc8e873b312779d590537e365ebaad47f8e07f",
+      "committedFiles": [
+        {
+          "file": "Wallpaper001A_2K-JPG_Color.jpg",
+          "sizeBytes": 2026092,
+          "sha256": "6eca101abcf312d9e4579c20ad07d9ce6c4e5e76cdc4f0abd5456d15fb996d6b"
+        },
+        {
+          "file": "Wallpaper001A_2K-JPG_Displacement.jpg",
+          "sizeBytes": 2148006,
+          "sha256": "638e8107bdc800ba17f870e07b5c9461372a53f0b7c1337f42056eb401178550"
+        },
+        {
+          "file": "Wallpaper001A_2K-JPG_NormalGL.jpg",
+          "sizeBytes": 6558819,
+          "sha256": "bb709a58fc41dbc31814358e098a66f0ad3a9e755879576eca62b0ae7b92070b"
+        },
+        {
+          "file": "Wallpaper001A_2K-JPG_Roughness.jpg",
+          "sizeBytes": 1604794,
+          "sha256": "0ca21e724a0a29c20505e6827fb667ab652db434bb9147399aaf1a1063461318"
+        }
+      ]
     }
   ]
 }

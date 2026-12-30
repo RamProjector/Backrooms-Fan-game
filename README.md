@@ -1,27 +1,27 @@
 # Backrooms Fan Game
 
-A lore-conscious browser survival-horror game project centered on Three.js, TypeScript, and Rapier 3D.
+A lore-conscious, highly realistic browser survival-horror project inspired by the Backrooms Wikidot canon. The intended game stack is TypeScript, Three.js, Rapier 3D, glTF/GLB assets, and deterministic procedural generation where the source level lore permits it.
 
-## Repository bootstrap status
+## Repository state
 
-This repository is being initialized from the verified project archive. The previously inspected game-source ZIP is not available in the current session, so the existing game source has not yet been imported here. This repository bootstrap is not a playable game release and does not claim that earlier game tasks are present.
+This GitHub repository is being populated from the prior project workspace in verified stages. The previously inspected game-source archive is not available in the current session, so the historical game implementation has **not yet been imported into this repository**. This repository is not yet a playable game release.
 
-## Asset acquisition
+## Current verified work
 
-The first curated, license-aware asset acquisition pipeline is under tools/assets/, with selection rationale in docs/ASSET_ACQUISITION.md. It supports:
-- ambientCG material archive downloads.
-- Poly Haven PBR map downloads and glTF model downloads with API-listed dependencies.
-- SHA-256 and provider MD5 verification where supplied.
-- Safe ZIP extraction and a JSON download report.
+- A curated seven-entry asset manifest and offline validator are tracked under `tools/assets/`.
+- GitHub Actions validates the manifest and runs the asset unit tests.
+- **Carpet 016** has been downloaded from ambientCG, checksum-verified, and committed under `public/assets/level-0/carpet016/`.
+- **Wallpaper 001 A** has been downloaded from ambientCG, checksum-verified, and committed under `public/assets/level-0/wallpaper001a/`.
+- The two packs contain nine 2K PBR maps in total, with source, CC0 license, archive hashes, and per-file SHA-256 records.
+- Both materials remain pending in-engine approval for real scale, tiling, PBR response, and appearance under Level 0 lighting.
 
-The manifest includes material candidates for Level 0 and industrial model candidates reserved for lore-appropriate later levels.
-
-Binary assets have not yet been downloaded or committed. The source package contains the downloader and manifest only; binary assets must be acquired in a network-enabled environment, verified, inspected, and then deliberately committed.
+See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for complete provenance, checksums, licenses, and remaining candidates.
 
 ## Development principles
 
-- Preserve the existing project architecture when the source archive is restored.
-- Keep level generation lore-specific; do not recycle one generic hallway layout across levels.
-- Use real collision geometry and Rapier physics for physical interactions.
-- Do not mark tasks complete without tests against the exact commit.
-- Keep source/license/scale/hash metadata for every external asset.
+1. Preserve the previous Three.js/Rapier/Next.js game architecture when importing the original source workspace; do not replace it with a mock project.
+2. Keep levels lore-specific. Do not reuse one generic hallway generator as the environment for every level.
+3. Use real collision geometry and Rapier physics for physical player/object interactions.
+4. Treat an asset as acquired only when its binary files, provenance, license, and checksums are present in Git.
+5. Treat an acquired asset as production-approved only after inspection in the actual game for scale, UV tiling, materials, lighting, memory, and visual fit.
+6. Use feature branches, reviewable commits, and checks against the exact branch head. Do not merge incomplete or failing work.

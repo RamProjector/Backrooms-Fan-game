@@ -1,16 +1,19 @@
 # Asset acquisition
 
-## Acquired — Carpet 016
+## Acquired — Level 0 materials
 
-**Carpet 016 (ambientCG, CC0 1.0)** is committed under `public/assets/level-0/carpet016/`. It includes 2K color, ambient occlusion, displacement, OpenGL normal, and roughness maps. The per-map SHA-256 checksums, source archive hash, source URL, retrieval timestamp, and license are stored beside the maps.
+Two real ambientCG CC0 1.0 PBR packs have been downloaded, SHA-256 verified, and committed:
 
-## Next candidate — Wallpaper 001 A
+- **Carpet 016:** `public/assets/level-0/carpet016/` — color, ambient occlusion, displacement, OpenGL normal, and roughness.
+- **Wallpaper 001 A:** `public/assets/level-0/wallpaper001a/` — color, displacement, OpenGL normal, and roughness.
 
-**Wallpaper 001 A (ambientCG, CC0 1.0)** is the next Level 0 material acquisition. It is a procedural neutral woodchip wallpaper with subtle fibrous relief. The source is intended to receive mono-yellow albedo grading in the game material while retaining its PBR surface maps.
+Together they contain nine 2K PBR maps. Each folder includes `asset-metadata.json` and `ASSET_LICENSES.md` with the source, license, archive hash, retrieval timestamp, and per-map hashes.
 
-The acquisition request is `wallpaper-download-request.json`. A push to `assets/acquisition-pipeline` touching that file triggers `.github/workflows/download-level0-wallpaper.yml`. The workflow downloads the official 2K JPG package, validates it, records SHA-256 and CC0 provenance, and commits verified maps.
+Wallpaper 001 A is a neutral woodchip substrate candidate intended for runtime sickly-yellow albedo tinting. Neither material is production-approved until scale, tiling, maps, memory, and Level 0 lighting are tested in the actual game.
 
-**Not yet acquired or approved:** Wallpaper 001 A still requires in-engine review of scale, repetition, yellow tint, and PBR response.
+## Remaining candidates
+
+Yellow Plaster, Beige Wall 002, and Decrepit Wallpaper remain comparison-only. Modular Industrial Pipes 01 and Modular Electric Cables are reserved for lore-appropriate later levels and have not been downloaded.
 
 ## Validate
 
