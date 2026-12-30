@@ -486,8 +486,8 @@ def build_crate():
         raise RuntimeError(
             f"Blender 4.5+ required; found {bpy.app.version_string}"
         )
-    if min(WIDTH, DEPTH, HEIGHT) <= 4 * BOARD:
-        raise ValueError("Crate dimensions are too small for the selected board thickness.")
+    if min(WIDTH, DEPTH, HEIGHT) <= 4 * FRAME_WIDTH:
+        raise ValueError("Crate dimensions are too small for the selected frame width.")
 
     clear_scene()
     # Avoid Blender creating a .blend1 backup when the final staged scene is saved.
@@ -555,7 +555,7 @@ def build_crate():
     body_parts.append(create_board(
         "Plywood_Right_Panel",
         (BOARD, inner_d, wall_panel_height),
-        (right_x, 0, wall_panel_height),
+        (right_x, 0, wall_center_z),
         material,
         collection,
     ))
@@ -765,7 +765,7 @@ def build_crate():
         encoding="utf-8",
     )
 
-    validation = validate_geometry(body, lid, wall_height, lid_width, lid_depth)
+    validation = validate_geometry(body, lid, wall_panel_height, lid_width, lid_depth)
     body["geometry_validation"] = "passed"
     lid["geometry_validation"] = "passed"
 
