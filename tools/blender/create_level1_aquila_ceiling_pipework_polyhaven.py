@@ -264,14 +264,25 @@ def build_preview(metal):
     concrete.diffuse_color = (0.24, 0.245, 0.24, 1.0)
     concrete.use_nodes = True
     bsdf = find_bsdf(concrete)
-    bsdf.inputs["Base Color"].default_value = (0.24, 0.245, 0.24, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.92
+    bsdf.inputs["Base Color"].default_value = (0.16, 0.17, 0.16, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.96
+    # Restrained surface relief prevents the preview-only ceiling from reading
+    # as a featureless white slab. This material is never exported to the GLB.
+    noise = concrete.node_tree.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 58.0
+    noise.inputs["Detail"].default_value = 3.0
+    noise.inputs["Roughness"].default_value = 0.78
+    bump = concrete.node_tree.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.18
+    bump.inputs["Distance"].default_value = 0.008
+    concrete.node_tree.links.new(noise.outputs["Fac"], bump.inputs["Height"])
+    concrete.node_tree.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, 0.34))
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, 0.305))
     ceiling = bpy.context.object
     link_to(ceiling, preview)
     ceiling.name = "PreviewOnly_ConcreteCeiling_NotExported"
-    ceiling.dimensions = (3.8, 0.9, 0.16)
+    ceiling.dimensions = (3.8, 0.72, 0.09)
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     ceiling.data.materials.append(concrete)
 
@@ -313,11 +324,14 @@ def build_preview(metal):
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
     scene.view_settings.view_transform = "AgX"
-    scene.camera = camera("Preview camera | full assembly", (3.6, -4.2, -1.0), (0.0, 0.0, 0.02), 4.55)
+    scene.camera = camera("Preview camera | full assembly", (3.6, -4.2, -0.82), (0.0, 0.0, 0.02), 4.65)
     scene.render.filepath = str(PREVIEW_OUTPUT)
     bpy.ops.render.render(write_still=True)
 
-    scene.camera = camera("Preview camera | fittings and hanger detail", (0.85, -1.55, -0.54), (0.35, -0.06, -0.01), 1.55)
+    # The detail view isolates the metalwork rather than filling the frame with
+    # the contextual ceiling slab.
+    ceiling.hide_render = True
+    scene.camera = camera("Preview camera | fittings and hanger detail", (0.95, -1.8, -0.34), (0.35, -0.06, -0.01), 1.75)
     scene.render.filepath = str(DETAIL_OUTPUT)
     bpy.ops.render.render(write_still=True)
 
@@ -340,7 +354,7 @@ def write_sidecars(data, source_image_count):
         colliders.append({
             "name": f"SupportStation_{index}", "shape": "cuboid",
             "center": blender_to_gltf((x, 0.0, 0.13)),
-            "halfExtents": [0.035, 0.25, 0.13],
+            "halfExtents": [0.035, 0.13, 0.25],
             "purpose": "Conservative proxy for the paired hanger station.",
         })
     COLLIDER_OUTPUT.write_text(json.dumps({
@@ -399,13 +413,16 @@ def main():
     # a restrained procedural micro-wear layer over the authored normal map.
     add_subtle_surface_wear(metal)
     data = build_assembly(source_objects, metal, asset_collection)
+    # Remove the imported catalogue display objects BEFORE rendering. The
+    # copied source meshes in the asset collection remain intact; leaving the
+    # original 106-part source scene visible produces misleading floating
+    # parts in the inspection images.
+    retained = set(asset_collection.objects)
+    for obj in list(bpy.context.scene.objects):
+        if obj not in retained:
+            bpy.data.objects.remove(obj, do_unlink=True)
     build_preview(metal)
     write_sidecars(data, image_count)
-    # Remove the entire catalogue display scene; only our selected components
-    # and project-authored supports remain in the exported game asset.
-    for obj in list(bpy.context.scene.objects):
-        if obj not in set(asset_collection.objects) and obj not in set(preview_collection.objects):
-            bpy.data.objects.remove(obj, do_unlink=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_OUTPUT))
     export_glb(asset_collection)
     print(json.dumps({
