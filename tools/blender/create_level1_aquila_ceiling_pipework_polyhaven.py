@@ -194,9 +194,11 @@ def build_assembly(source_objects, metal, collection):
     # The source kit's T is authored upright: its horizontal crossbar sits
     # 13 cm above the stem origin. Flip it so that crossbar aligns with the
     # horizontal run while its stem rises toward the ceiling connector.
+    # The source mesh crossbar sits at its local origin while its stem rises
+    # 13 cm along local Y. Keep the upright orientation and align that origin
+    # with the horizontal run; the short riser begins at the stem's upper end.
     component(source_objects, "AquilaV2_MainRun_Tee", "pipe_thin_junction_t_metal",
-              (0.4, y_main, z_main + 0.13), z_rotation=180.0,
-              rotation_axis="X", collection=collection)
+              (0.4, y_main, z_main), collection=collection)
     component(source_objects, "AquilaV2_MainRun_060cm", "pipe_thin_60cm_metal",
               (0.5, y_main, z_main), collection=collection)
     component(source_objects, "AquilaV2_MainRun_040cm", "pipe_thin_40cm_metal",
