@@ -1,9 +1,9 @@
 name: Build and render Level 1 crate with Blender
 
 on:
-  push:
+  pull_request:
     branches:
-      - assets/level1-storage-shelves
+      - main
     paths:
       - '.github/workflows/blender-crate-validation.yml'
       - 'tools/blender/**'
@@ -30,7 +30,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.head_ref || github.ref_name }}
           fetch-depth: 1
 
       - name: Install Blender runtime libraries and virtual display
@@ -113,7 +113,7 @@ jobs:
 
           with context_preview.open("rb") as stream:
               context_header = stream.read(24)
-          if context_header[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+          if context_header[:8] != b"\x89PNG\r\n\x1a\n":
               raise SystemExit("Level 1 context preview is not a PNG image")
           context_width, context_height = struct.unpack(">II", context_header[16:24])
           if context_width < 1000 or context_height < 1000:
