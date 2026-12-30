@@ -141,6 +141,21 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
     colliders = sidecar.get("colliders")
     if not isinstance(colliders, list) or len(colliders) != 8:
         raise ValueError("sidecar must contain exactly eight proxies: two pipe runs, the T riser and five support stations")
+    collider_by_name = {collider.get("name"): collider for collider in colliders}
+    secondary_run = collider_by_name.get("SecondaryRun", {})
+    if (
+        len(secondary_run.get("center", [])) != 3
+        or len(secondary_run.get("halfExtents", [])) != 3
+        or any(
+            abs(float(actual) - expected) > 1e-4
+            for actual, expected in zip(secondary_run["center"], (0.0, -0.105, -0.17))
+        )
+        or any(
+            abs(float(actual) - expected) > 1e-4
+            for actual, expected in zip(secondary_run["halfExtents"], (1.62, 0.032, 0.032))
+        )
+    ):
+        raise ValueError("secondary run collider must span the complete 3.2 m lower pipe under every support station")
     for collider in colliders:
         center, extents = collider.get("center"), collider.get("halfExtents")
         if collider.get("shape") != "cuboid":

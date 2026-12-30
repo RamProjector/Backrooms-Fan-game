@@ -216,11 +216,14 @@ def build_assembly(source_objects, metal, collection):
               (0.4, y_main, tee_origin_z), z_rotation=-90.0,
               rotation_axis="Y", collection=collection)
 
-    # A shorter second run uses the same sourced weathered metal finish.
+    # The parallel lower run spans the same 3.2 m support grid so every
+    # suspended clamp lands on real pipe rather than dangling beyond an end.
     component(source_objects, "AquilaV2_SecondaryRun_200cm", "pipe_thin_200cm_metal",
               (-1.6, y_secondary, z_secondary), collection=collection)
-    component(source_objects, "AquilaV2_SecondaryRun_020cm", "pipe_thin_20cm_metal",
+    component(source_objects, "AquilaV2_SecondaryRun_100cm", "pipe_thin_100cm_metal",
               (0.4, y_secondary, z_secondary), collection=collection)
+    component(source_objects, "AquilaV2_SecondaryRun_020cm", "pipe_thin_20cm_metal",
+              (1.4, y_secondary, z_secondary), collection=collection)
 
     # Five repeated but restrained service hangers. Custom clamps/anchors are
     # kept separate from the acquired pipe geometry and use the kit's metal.
@@ -264,7 +267,7 @@ def build_assembly(source_objects, metal, collection):
     return {
         "pipeRuns": [
             {"name": "MainRun", "center": (0.0, y_main, z_main), "halfExtents": (1.62, 0.032, 0.032)},
-            {"name": "SecondaryRun", "center": (-0.5, y_secondary, z_secondary), "halfExtents": (1.12, 0.032, 0.032)},
+            {"name": "SecondaryRun", "center": (0.0, y_secondary, z_secondary), "halfExtents": (1.62, 0.032, 0.032)},
         ],
         "teeBranch": {
             "center": (0.4, y_main, z_main + 0.15),
