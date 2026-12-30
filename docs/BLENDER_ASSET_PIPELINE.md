@@ -18,7 +18,7 @@ The current Level 1 article describes featureless wooden boxes found on shelves 
 - No handles, rope, metal corners, labels, locks, stencils, logos, or decorative trim.
 - Small edge breaks only; no exaggerated bevels or artificial damage.
 
-These measurements and construction choices are art direction, not Wikidot canon. The asset is a first-pass modeling source and remains pending visual inspection.
+These measurements and construction choices are art direction, not Wikidot canon. The automated Blender build and visual inspection renders exist; the asset remains pending in-engine style, lighting, material-scale, collision and interaction review.
 
 ### Requirements
 
