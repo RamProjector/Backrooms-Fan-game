@@ -670,7 +670,7 @@
       "intendedUse": "Primary continuous plywood surface candidate for broad, plain crate faces and a fitted lid. Pair it with restrained wood perimeter rails/corner battens based on the Wikidot crate reference. The texture is a material candidate, not a finished crate model.",
       "realismGrade": "B-candidate",
       "decision": "priority-download",
-      "downloadStatus": "not-yet-acquired",
+      "downloadStatus": "acquired-and-sha256-verified",
       "assetDirectory": "public/assets/level-1/plywood",
       "requiredMaps": [
         "ao",
@@ -681,7 +681,50 @@
         "rough"
       ],
       "productionApproval": "pending-in-engine-crate-geometry-grain-scale-lighting-material-response-and-performance-review",
-      "notes": "Poly Haven describes this CC0 plywood material as smooth, even, continuous linear grain, a low-sheen raw wood surface, nominal 0.5 m width, 2K option 41 px/cm; author Rob Tuytel. Select it to avoid the repeated horizontal plank seams in the first crate prototype. Verify actual map response and UV scale in Blender and Three.js before production approval."
+      "notes": "Poly Haven describes this CC0 plywood material as smooth, even, continuous linear grain, a low-sheen raw wood surface, nominal 0.5 m width, 2K option 41 px/cm; author Rob Tuytel. Select it to avoid the repeated horizontal plank seams in the first crate prototype. Verify actual map response and UV scale in Blender and Three.js before production approval.",
+      "downloadedAtUtc": "2026-12-30T09:37:21.839055+00:00",
+      "downloadedBytes": 19466861,
+      "binaryAssetCommit": "a83cc5a6e694679c5d7f9a189c318eef6fcaef667bddb0965dd9061215f0dce1",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md",
+      "committedFiles": [
+        {
+          "path": "plywood_ao_2k.jpg",
+          "sizeBytes": 3215322,
+          "sha256": "27477f84543c9234a20364619bf389ea5d278ae225dca0ffcb05379fea4818b6",
+          "providerMd5": "bc42a0dc48b9c427d119629da4c3514b"
+        },
+        {
+          "path": "plywood_arm_2k.jpg",
+          "sizeBytes": 4039721,
+          "sha256": "d3f2901628fd8532ad9580b87ed5218072826786ecc118610f79c0e1a42341da",
+          "providerMd5": "c677803e975a837f4611b7237abbcd6f"
+        },
+        {
+          "path": "plywood_diff_2k.jpg",
+          "sizeBytes": 4009658,
+          "sha256": "050a15a796413b91c9cd5ca026dd3c4df83746bb1103ae14ae91503577dead8c",
+          "providerMd5": "ce20176e90b0984ca7dec366832e8198"
+        },
+        {
+          "path": "plywood_disp_2k.jpg",
+          "sizeBytes": 2050091,
+          "sha256": "430acfebe624e111516ed598ae53da0bc93c198e010c781fc166c158e2a75627",
+          "providerMd5": "2c4a128b4aefb0fa6b27f24a2331953c"
+        },
+        {
+          "path": "plywood_nor_gl_2k.jpg",
+          "sizeBytes": 2836023,
+          "sha256": "2391dbe49aaecd6584d12731d4470bf91ba33b5c7f05c78ec5900fcae28f0310",
+          "providerMd5": "ed5dbe559ec897ff2c744fca23f98152"
+        },
+        {
+          "path": "plywood_rough_2k.jpg",
+          "sizeBytes": 3316046,
+          "sha256": "bfd6947bca45a306f8c29add227c5eb9c7903d0cf1e72ce114483eb75305aa74",
+          "providerMd5": "e2a088861afd9580f3695ee0c25abf46"
+        }
+      ]
     }
   ]
 }
