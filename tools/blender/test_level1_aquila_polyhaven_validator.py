@@ -25,9 +25,10 @@ def write_glb(path: Path, include_textures=True, include_anchor=True, include_pr
         if name == "LeakAnchor_Aquila_01":
             continue
         node = {"name": name, "mesh": index % 6}
-        if name == "AquilaV2_MainRun_Tee":
-            node["translation"] = [0.4, 0.165, 0.17]
-            node["rotation"] = [1.0, 0.0, 0.0, 0.0]
+        if name == "AquilaV2_MainRun_200cm":
+            node["translation"] = [-1.6, 0.035, 0.17]
+        elif name == "AquilaV2_MainRun_Tee":
+            node["translation"] = [0.4, 0.035, 0.17]
         elif name == "AquilaV2_TeeBranch_010cm":
             node["translation"] = [0.4, 0.165, 0.17]
             node["rotation"] = [0.0, 0.0, 0.70710678, 0.70710678]
