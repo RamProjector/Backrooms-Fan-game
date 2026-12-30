@@ -226,3 +226,20 @@ A small overhead pipework module has been authored in Blender as a structural ca
 
 **Quality status: C-candidate / evaluation-only.** The first inspection renders look like a clean structural prototype, not a photoreal final asset. It has no dedicated high-resolution weathering/roughness/normal texture set, and it has not been integrated into a running Three.js scene. Do not mark it production-approved or use the presence of a Blender file as proof of in-game visual quality. Next art pass should refine metal response, accumulated grime, joint variation, scale and attachment detail against the separately acquired Poly Haven Modular Pipes source kit, then compare them in the actual Level 1 lighting. The procedural damp-water effect, puddles, dripping audio and wet-floor behavior remain separate runtime systems.
 
+## Level 1 — Aquila source-kit assembly pass (in validation)
+
+A second Aquila pipework pass is being built from selected components in the repository's already-acquired Poly Haven Modular Pipes kit, rather than relying only on project-authored primitive geometry.
+
+- Source kit: `public/assets/level-1/modular_pipes/`.
+- Original source page: https://polyhaven.com/a/modular_pipes.
+- Creator: Kuutti Siitonen. License: CC0 1.0.
+- Source package: 2K glTF with weathered metal/PVC variants and six PBR image maps (metal/PVC diffuse, OpenGL normal and packed AO/roughness/metallic).
+- New assembly script: `tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py`.
+- Dedicated validator and offline tests: `tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py` and `tools/blender/test_level1_aquila_polyhaven_validator.py`.
+- Selected source components are small-diameter metal straight sections, a T fitting and a small support component. The assembly adds restrained project-authored hangers/clamps and keeps the source kit textures.
+- The existing authored Blender model remains preserved separately.
+
+The Level 1 article describes small ceiling pipes in the Aquila Sector; it does not specify this assembly's exact route, dimensions, supports, fittings or material finish. Those remain art-direction decisions. The leak anchor is metadata only and remains disabled by default; there is no water, droplet, puddle, audio or wet-floor simulation in this asset.
+
+**Status:** source kit and authoring/validation code are committed; the reproducible Blender build and visual inspection are still pending. The new assembly must not be treated as generated, photoreal, runtime-integrated or production-approved until the current Blender workflow succeeds and its renders have been inspected in-engine.
+
