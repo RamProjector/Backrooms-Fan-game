@@ -25,7 +25,7 @@ class Carpet016AcquisitionTests(unittest.TestCase):
         self.assertFalse(acquirer.is_carpet016_2k_map("Carpet016_2K_Color.png"))
 
     def test_archive_extraction_writes_maps_and_hash_metadata(self):
-        jpeg = b"\\xff\\xd8\\xff" + b"mock-jpeg-bytes"
+        jpeg = b"\xff\xd8\xff" + b"mock-jpeg-bytes"
         output = io.BytesIO()
         with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
             archive.writestr("Carpet016_2K_Color.jpg", jpeg)

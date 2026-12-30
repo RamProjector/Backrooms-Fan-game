@@ -61,7 +61,7 @@ def download_archive(url: str, max_bytes: int) -> bytes:
         data = response.read(max_bytes + 1)
     if len(data) > max_bytes:
         raise ValueError("archive exceeded configured download limit")
-    if not data.startswith(b"PK\\x03\\x04"):
+    if not data.startswith(b"PK\x03\x04"):
         raise ValueError("provider response is not a ZIP archive")
     return data
 
@@ -97,7 +97,7 @@ def verify_and_stage(archive_bytes: bytes, asset: dict, target: Path) -> dict:
                     if not is_carpet016_2k_map(info.filename):
                         continue
                     raw = archive.read(info)
-                    if len(raw) < 4 or raw[:3] != b"\\xff\\xd8\\xff":
+                    if len(raw) < 4 or raw[:3] != b"\xff\xd8\xff":
                         raise ValueError(f"selected map is not a valid JPEG: {info.filename}")
                     filename = PurePosixPath(info.filename).name
                     output = stage / filename
@@ -121,7 +121,7 @@ def verify_and_stage(archive_bytes: bytes, asset: dict, target: Path) -> dict:
             "archiveSha256": archive_hash,
             "maps": maps,
         }
-        (stage / "asset-metadata.json").write_text(json.dumps(metadata, indent=2) + "\\n", encoding="utf-8")
+        (stage / "asset-metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
         lines = [
             "# Carpet 016 — asset license and integrity record",
             "",
@@ -140,7 +140,7 @@ def verify_and_stage(archive_bytes: bytes, asset: dict, target: Path) -> dict:
         for item in maps:
             lines.append(f"| `{item['file']}` | {item['sizeBytes']:,} bytes | `{item['sha256']}` |")
         lines.extend(["", "Maps were selected from the official Carpet016 2K JPG package. Review the in-engine scale, tiling, roughness response, and lighting before declaring the material production-approved.", ""])
-        (stage / "ASSET_LICENSES.md").write_text("\\n".join(lines), encoding="utf-8")
+        (stage / "ASSET_LICENSES.md").write_text("\n".join(lines), encoding="utf-8")
         target.parent.mkdir(parents=True, exist_ok=True)
         os.replace(stage, target)
         return metadata

@@ -4,5 +4,6 @@
   "resolution": "2K-JPG",
   "destination": "public/assets/level-0/carpet016",
   "provider": "ambientCG",
-  "license": "CC0 1.0 Universal"
+  "license": "CC0 1.0 Universal",
+  "requestRevision": 2
 }
