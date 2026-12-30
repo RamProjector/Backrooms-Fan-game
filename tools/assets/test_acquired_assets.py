@@ -50,7 +50,7 @@ class AcquiredAssetIntegrityTests(unittest.TestCase):
             "licenseFile": "ASSET_LICENSES.md",
             "downloadedAtUtc": "2026-12-30T00:00:00Z",
             "productionApproval": "pending-in-engine-review",
-            "binaryAssetCommit": "a" * 40,
+            "binaryAssetCommit": "a" * 64,
             "committedFiles": [{
                 "file": "Color.jpg",
                 "sizeBytes": len(self.data),
@@ -152,6 +152,15 @@ class AcquiredAssetIntegrityTests(unittest.TestCase):
         self.asset["committedFiles"] = records
         result = self.validate()
         self.assertEqual(result["verifiedFiles"], 2)
+
+    def test_sha1_length_commit_ids_are_rejected_for_this_repository(self):
+        self.asset["binaryAssetCommit"] = "a" * 40
+        with self.assertRaisesRegex(ValueError, "full 64-character commit SHA"):
+            self.validate()
+
+    def test_dot_path_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "unsafe relative path"):
+            MODULE.safe_relative_path(".", "test-path")
 
     def test_acquired_record_requires_provenance_fields(self):
         self.asset.pop("binaryAssetCommit")

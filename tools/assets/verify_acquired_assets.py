@@ -11,7 +11,7 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = ROOT / "tools" / "assets" / "asset-manifest.json"
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
-GIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+GIT_SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 ACQUIRED_STATUS = "acquired-and-sha256-verified"
 
 
@@ -19,7 +19,7 @@ def safe_relative_path(value: str, context: str) -> PurePosixPath:
     if not isinstance(value, str) or not value or "\x00" in value or "\\" in value:
         raise ValueError(f"{context}: invalid relative path {value!r}")
     path = PurePosixPath(value)
-    if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
+    if path.is_absolute() or not path.parts or any(part in {"", ".", ".."} for part in path.parts):
         raise ValueError(f"{context}: unsafe relative path {value!r}")
     if ":" in path.parts[0]:
         raise ValueError(f"{context}: drive-qualified path is not allowed: {value!r}")
