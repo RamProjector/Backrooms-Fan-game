@@ -502,8 +502,11 @@ def build_crate():
     half_w = WIDTH / 2
     half_d = DEPTH / 2
     body_height = HEIGHT - BOARD
-    wall_panel_height = body_height - 2 * FRAME_WIDTH
-    wall_center_z = body_height / 2
+    base_shell_height = FRAME_WIDTH + BOARD
+    wall_panel_height = body_height - base_shell_height - FRAME_WIDTH
+    wall_center_z = base_shell_height + wall_panel_height / 2
+    wall_collider_height = body_height - base_shell_height
+    wall_collider_center_z = base_shell_height + wall_collider_height / 2
     inner_w = WIDTH - 2 * FRAME_WIDTH
     inner_d = DEPTH - 2 * FRAME_WIDTH
     body_parts = []
@@ -687,40 +690,40 @@ def build_crate():
     lid["lore_reference"] = "https://backrooms-wiki.wikidot.com/level-1"
     lid["lid_clearance_per_side_m"] = LID_CLEARANCE
 
-    # Rapier receives five non-overlapping body colliders: one interior base
-    # panel and four wall shells. Each wall shell spans the 24 mm frame member
-    # plus the 12 mm recessed plywood panel. Side-wall colliders are trimmed
-    # between the front/back shells, so the corners meet without double-thick
-    # collision volumes. The crate interior remains empty.
+    # Rapier receives five face-to-face body colliders without volumetric
+    # overlap: one thin bottom assembly (the lower rails plus plywood floor)
+    # and four upper wall shells. Each wall shell spans the 24 mm frame plus
+    # 12 mm plywood panel. Front/back own full width; side shells are trimmed
+    # between them. The floor slab ends exactly where the wall shells begin.
     wall_shell_thickness = FRAME_WIDTH + BOARD
     side_wall_length = DEPTH - 2 * wall_shell_thickness
     if side_wall_length <= 0:
         raise ValueError("Crate depth is too small for the framed wall collider layout.")
     collider_boxes = [
         {
-            "name": "base_panel",
-            "center": [0.0, 0.0, FRAME_WIDTH + BOARD / 2],
-            "size": [inner_w, inner_d, BOARD],
+            "name": "base_floor",
+            "center": [0.0, 0.0, base_shell_height / 2],
+            "size": [WIDTH, DEPTH, base_shell_height],
         },
         {
             "name": "front_wall",
-            "center": [0.0, -half_d + wall_shell_thickness / 2, body_height / 2],
-            "size": [WIDTH, wall_shell_thickness, body_height],
+            "center": [0.0, -half_d + wall_shell_thickness / 2, wall_collider_center_z],
+            "size": [WIDTH, wall_shell_thickness, wall_collider_height],
         },
         {
             "name": "back_wall",
-            "center": [0.0, half_d - wall_shell_thickness / 2, body_height / 2],
-            "size": [WIDTH, wall_shell_thickness, body_height],
+            "center": [0.0, half_d - wall_shell_thickness / 2, wall_collider_center_z],
+            "size": [WIDTH, wall_shell_thickness, wall_collider_height],
         },
         {
             "name": "left_wall",
-            "center": [-half_w + wall_shell_thickness / 2, 0.0, body_height / 2],
-            "size": [wall_shell_thickness, side_wall_length, body_height],
+            "center": [-half_w + wall_shell_thickness / 2, 0.0, wall_collider_center_z],
+            "size": [wall_shell_thickness, side_wall_length, wall_collider_height],
         },
         {
             "name": "right_wall",
-            "center": [half_w - wall_shell_thickness / 2, 0.0, body_height / 2],
-            "size": [wall_shell_thickness, side_wall_length, body_height],
+            "center": [half_w - wall_shell_thickness / 2, 0.0, wall_collider_center_z],
+            "size": [wall_shell_thickness, side_wall_length, wall_collider_height],
         },
     ]
     # Collider transforms must use the same basis and units as the exported
@@ -758,8 +761,9 @@ def build_crate():
             "shape": "compound",
             "frame_member_width_m": FRAME_WIDTH,
             "plywood_panel_thickness_m": BOARD,
+            "base_shell_height_m": base_shell_height,
             "wall_shell_thickness_m": wall_shell_thickness,
-            "collider_corner_policy": "front/back shells own full width; side shells are trimmed between them",
+            "collider_corner_policy": "bottom slab owns the lower rails; front/back upper shells own full width; side shells are trimmed between them",
             "colliders": gltf_body_colliders,
         },
         "lid": {
