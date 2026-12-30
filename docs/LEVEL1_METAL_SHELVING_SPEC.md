@@ -24,7 +24,7 @@ The candidate is modeled from scratch in Blender rather than reusing the acquire
 - Front/rear support beams, side supports, underside stiffeners, small fasteners and a rear X-brace.
 - Muted dark powder-coated frame and slightly lighter galvanized deck sheets. No chrome/showroom finish.
 - No brand marks, labels, stencils, signage, decorative lights, colorful trim or ornate hardware.
-- Four shelf surfaces at proposed heights 0.12 m, 0.64 m, 1.16 m and 1.68 m.
+- Four shelf surfaces at proposed heights 0.12 m, 0.72 m, 1.32 m and 1.92 m, leaving roughly 0.18 m above the top deck.
 - The usable deck dimensions are designed to fit two of the repository's 0.60 × 0.45 × 0.40 m wooden crate candidates side by side, with clearance around the crates.
 
 The two-crate arrangement, all dimensions, C-channel construction, shelf count, retaining lips, slot details, X-brace and paint choice are proposed modeling decisions. They are not specific descriptions from the Wikidot.
