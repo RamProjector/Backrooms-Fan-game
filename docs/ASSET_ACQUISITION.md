@@ -210,3 +210,19 @@ Source-lore reference: https://backrooms-wiki.wikidot.com/level-1. Keep the crat
 Do not place this model in the final level merely because it downloads successfully. Inspect the metal finish, timber, bolts, shelf spacing, dimensions, material response, and fit against the Level 1 architecture. Reject or rework it if its contemporary styling conflicts with the abandoned setting. The acquired model should only be treated as an optional shelf reference until reviewed in-engine.
 
 Workflow: `.github/workflows/download-level1-steel-frame-shelves.yml`.
+
+## Level 1 — Aquila Sector ceiling pipework (project-authored candidate)
+
+A small overhead pipework module has been authored in Blender as a structural candidate for the Aquila Sector. The Level 1 Wikidot describes small ceiling pipes that can leak damp water; it does not specify their exact route, dimensions, fitting design, support spacing or material finish. Those details remain art-direction choices, not canon claims.
+
+- Editable source: `tools/blender/create_level1_aquila_ceiling_pipework.py`.
+- Native Blender project: `public/assets/level-1/generated/aquila-ceiling-pipework/level1_aquila_ceiling_pipework.blend`.
+- Runtime interchange candidate: `public/assets/level-1/generated/aquila-ceiling-pipework/level1_aquila_ceiling_pipework.glb`.
+- Geometry report: 32,888 triangles, 6 glTF nodes, 4 material-merged pipework meshes and 4 material slots.
+- Physics reference: 7 conservative collider proxies in `level1_aquila_ceiling_pipework_colliders.json`; the named leak anchor is disabled by default and is not a water simulation.
+- Blender verification: hosted Blender 4.5.17 build succeeded; export validation checks the GLB object nodes, PBR material slots, triangle geometry, collider bounds, leak-anchor default state, and 1600 × 1200 inspection renders.
+- Local/CI validator tests: 5 offline contract tests pass.
+- Provenance and per-file SHA-256 records are stored beside the generated outputs in `ASSET_PROVENANCE.md` and `sha256.json`.
+
+**Quality status: C-candidate / evaluation-only.** The first inspection renders look like a clean structural prototype, not a photoreal final asset. It has no dedicated high-resolution weathering/roughness/normal texture set, and it has not been integrated into a running Three.js scene. Do not mark it production-approved or use the presence of a Blender file as proof of in-game visual quality. Next art pass should refine metal response, accumulated grime, joint variation, scale and attachment detail against the separately acquired Poly Haven Modular Pipes source kit, then compare them in the actual Level 1 lighting. The procedural damp-water effect, puddles, dripping audio and wet-floor behavior remain separate runtime systems.
+
