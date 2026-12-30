@@ -316,12 +316,12 @@ def create_rack(collection):
                 parts.append(add_box(
                     f"Upright_{x_index}_{y_index}_Return_{side}",
                     (POST_SKIN, return_depth, RACK_HEIGHT),
-                    (x + side * (POST / 2 - POST_SKIN / 2), y, RACK_HEIGHT / 2),
+                    (x + side * (POST / 2 - POST_SKIN / 2), y - outward * POST_SKIN / 2, RACK_HEIGHT / 2),
                     frame_mat, collection, bevel=0.0006,
                 ))
 
             # Recessed modular slots at a regular pitch along the exposed web.
-            slot_y = y + outward * (POST / 2 - POST_SKIN - 0.0005)
+            slot_y = y + outward * (POST / 2 - 0.0005)
             for slot_index in range(27):
                 slot_z = 0.14 + slot_index * 0.070
                 if slot_z > RACK_HEIGHT - 0.08:
@@ -375,7 +375,7 @@ def create_rack(collection):
         # Front and rear upturned lips.
         parts.append(add_box(
             f"Tier_{tier}_Front_Retaining_Lip",
-            (inside_width, inside_depth * 0 + LIP_THICKNESS, LIP_HEIGHT),
+            (inside_width, LIP_THICKNESS, LIP_HEIGHT),
             (0, -inside_depth / 2 + LIP_THICKNESS / 2, level + LIP_HEIGHT / 2),
             pan_mat, collection, bevel=0.0005,
         ))
@@ -636,8 +636,8 @@ def build():
     preview_collection = bpy.data.collections.new("Preview_Only_Wall_Floor_Crates_Lights")
     bpy.context.scene.collection.children.link(preview_collection)
 
-    rack_root, details = create_rack(rack_collection)
-    rack_objects = [rack_root]
+    rack_objects, details = create_rack(rack_collection)
+    rack_root = rack_objects[0]
     rack_root["lore_reference"] = "https://backrooms-wiki.wikidot.com/level-1"
     rack_root["canon_observation"] = (
         "Gild-sector narrative: a large corridor lined with metal shelves "
