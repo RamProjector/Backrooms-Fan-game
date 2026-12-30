@@ -107,10 +107,16 @@ def validate_collider_sidecar(
     require(body.get("origin") == "bottom_center", "Body collider origin must be bottom_center")
     require(body.get("shape") == "compound", "Body collider must be compound")
     body_colliders = body.get("colliders", [])
-    expected_names = {"base", "front", "back", "left", "right"}
+    expected_names = {
+        "base_panel",
+        "front_wall",
+        "back_wall",
+        "left_wall",
+        "right_wall",
+    }
     require({item.get("name") for item in body_colliders} == expected_names,
-            "Body sidecar must contain base/front/back/left/right collider panels")
-    require(len(body_colliders) == 5, "Body must have exactly five collider panels")
+            "Body sidecar must contain the plywood base and four framed wall colliders")
+    require(len(body_colliders) == 5, "Body must have exactly five compound colliders")
 
     body_union_min = [float("inf")] * 3
     body_union_max = [float("-inf")] * 3
@@ -166,7 +172,7 @@ def validate_collider_sidecar(
 
     return {
         "sidecar_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-        "body_panel_count": len(body_colliders),
+        "body_collider_count": len(body_colliders),
         "lid_collider_count": len(lid_colliders),
         "body_collider_union_min_m": body_union_min,
         "body_collider_union_max_m": body_union_max,
