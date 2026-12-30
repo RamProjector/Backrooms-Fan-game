@@ -1,0 +1,114 @@
+{
+  "assetId": "mounted_fluorescent_lights",
+  "name": "Mounted Fluorescent Lights",
+  "description": "Free 4K model of mounted fluorescent multiple strip lights: grey metal housings, end caps and chain hooks, clean geometry with subtle wear and screws.",
+  "provider": "Poly Haven",
+  "providerAssetId": "mounted_fluorescent_lights",
+  "sourcePage": "https://polyhaven.com/a/mounted_fluorescent_lights",
+  "apiInfoEndpoint": "https://api.polyhaven.com/info/mounted_fluorescent_lights",
+  "apiFilesEndpoint": "https://api.polyhaven.com/files/mounted_fluorescent_lights",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "authorCredits": {
+    "Ulan Cabanilla": "All"
+  },
+  "category": "Lighting/Ceiling/Strip & Fluorescent",
+  "tags": [
+    "workshop",
+    "fluorescent_tube",
+    "utility_lighting",
+    "garage_light",
+    "workshop_light",
+    "shed",
+    "garage"
+  ],
+  "dimensions": [
+    912.1809005737305,
+    645.4365849494934,
+    35.35318718786584
+  ],
+  "retrievedAtUtc": "2026-12-30T07:14:03.648009+00:00",
+  "format": "2K glTF",
+  "totalBytes": 5168388,
+  "fileCount": 6,
+  "files": [
+    {
+      "path": "mounted_fluorescent_lights_2k.gltf",
+      "role": "gltf",
+      "sizeBytes": 21071,
+      "providerSizeBytes": 21071,
+      "providerMd5": "2097c576c255b6943b568a0dd9c8df6f",
+      "md5": "2097c576c255b6943b568a0dd9c8df6f",
+      "sha256": "4b103d87a23069802d033cdbafd16356715bdb42494c23f608f2f19d01dcb3ca",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/mounted_fluorescent_lights/mounted_fluorescent_lights_2k.gltf"
+    },
+    {
+      "path": "textures/mounted_fluorescent_lights_nor_gl_2k.jpg",
+      "role": "dependency",
+      "sizeBytes": 772169,
+      "providerSizeBytes": 772169,
+      "providerMd5": "425bc3892fe7994461f61e58989f9ea5",
+      "md5": "425bc3892fe7994461f61e58989f9ea5",
+      "sha256": "e64a97826f538b4136bcf37851b85e75d6864c3e3f1cc195bb2b93e200def731",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mounted_fluorescent_lights/mounted_fluorescent_lights_nor_gl_2k.jpg"
+    },
+    {
+      "path": "textures/mounted_fluorescent_lights_diff_2k.jpg",
+      "role": "dependency",
+      "sizeBytes": 1176268,
+      "providerSizeBytes": 1176268,
+      "providerMd5": "180cb2c1f3abbccfff3b0d2386ebf705",
+      "md5": "180cb2c1f3abbccfff3b0d2386ebf705",
+      "sha256": "b519a5b02cf7b220dff62b50862e98f5cfa15483158ca09845a75f73f828cfcd",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mounted_fluorescent_lights/mounted_fluorescent_lights_diff_2k.jpg"
+    },
+    {
+      "path": "textures/mounted_fluorescent_lights_arm_2k.jpg",
+      "role": "dependency",
+      "sizeBytes": 2442201,
+      "providerSizeBytes": 2442201,
+      "providerMd5": "d26b0c2e92b92d1df2871d9b719f7d84",
+      "md5": "d26b0c2e92b92d1df2871d9b719f7d84",
+      "sha256": "521e6afd5297234f4a23ea9c61506745c9b7c74f06510857636e863dd2ed7d32",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mounted_fluorescent_lights/mounted_fluorescent_lights_arm_2k.jpg"
+    },
+    {
+      "path": "textures/mounted_fluorescent_lights_emission_2k.jpg",
+      "role": "dependency",
+      "sizeBytes": 204959,
+      "providerSizeBytes": 204959,
+      "providerMd5": "880b3f1a77da14d7eee3e06f5cafcbad",
+      "md5": "880b3f1a77da14d7eee3e06f5cafcbad",
+      "sha256": "8f19530ed341bd219f87d4561b5575bb78cc879eac5390b7b95d86605862ebb4",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mounted_fluorescent_lights/mounted_fluorescent_lights_emission_2k.jpg"
+    },
+    {
+      "path": "mounted_fluorescent_lights.bin",
+      "role": "dependency",
+      "sizeBytes": 551720,
+      "providerSizeBytes": 551720,
+      "providerMd5": "8b7c24b1af686525c973f0c9d72440d6",
+      "md5": "8b7c24b1af686525c973f0c9d72440d6",
+      "sha256": "587851c1b4e09e4cf3438f3d8bb084d4591f6be3a7bb1b4324b84af97b3c5f03",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/mounted_fluorescent_lights/mounted_fluorescent_lights.bin"
+    }
+  ],
+  "inspection": {
+    "gltfVersion": "2.0",
+    "generator": "Khronos glTF Blender I/O v5.1.19",
+    "sceneCount": 1,
+    "nodeCount": 7,
+    "meshCount": 7,
+    "materialCount": 2,
+    "imageCount": 4,
+    "animationCount": 0,
+    "triangleCountEstimate": 17820,
+    "externalDependencies": [
+      "mounted_fluorescent_lights.bin",
+      "textures/mounted_fluorescent_lights_nor_gl_2k.jpg",
+      "textures/mounted_fluorescent_lights_diff_2k.jpg",
+      "textures/mounted_fluorescent_lights_arm_2k.jpg",
+      "textures/mounted_fluorescent_lights_emission_2k.jpg"
+    ]
+  }
+}
