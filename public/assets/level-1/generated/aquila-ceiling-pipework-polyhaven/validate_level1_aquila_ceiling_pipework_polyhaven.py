@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Validate the Poly Haven-derived Aquila pipework GLB and Rapier sidecar."""
+from __future__ import annotations
+
+import argparse
+import json
+import struct
+from pathlib import Path
+
+GLB_MAGIC = b"glTF"
+JSON_CHUNK = 0x4E4F534A
+
+
+def read_glb(path: Path) -> dict:
+    data = path.read_bytes()
+    if len(data) < 20:
+        raise ValueError("GLB is too short")
+    magic, version, length = struct.unpack_from("<4sII", data, 0)
+    if magic != GLB_MAGIC or version != 2 or length != len(data):
+        raise ValueError("invalid GLB header, version or declared length")
+    json_length, chunk_type = struct.unpack_from("<II", data, 12)
+    if chunk_type != JSON_CHUNK or json_length < 2 or 20 + json_length > len(data):
+        raise ValueError("invalid GLB JSON chunk")
+    raw = data[20:20 + json_length].rstrip(b" \t\r\n\0")
+    return json.loads(raw.decode("utf-8"))
+
+
+def validate(glb_path: Path, collider_path: Path) -> dict:
+    document = read_glb(glb_path)
+    sidecar = json.loads(collider_path.read_text(encoding="utf-8"))
+    nodes = document.get("nodes", [])
+    meshes = document.get("meshes", [])
+    materials = document.get("materials", [])
+    images = document.get("images", [])
+    textures = document.get("textures", [])
+    node_names = {node.get("name") for node in nodes}
+
+    required_nodes = {
+        "AquilaV2_MainRun_200cm",
+        "AquilaV2_MainRun_Tee",
+        "AquilaV2_SecondaryRun_200cm",
+        "LeakAnchor_Aquila_01",
+    }
+    missing = sorted(required_nodes - node_names)
+    if missing:
+        raise ValueError("missing required sourced assembly nodes: " + ", ".join(missing))
+
+    assembly_nodes = sorted(
+        name for name in node_names
+        if isinstance(name, str) and name.startswith("AquilaV2_")
+    )
+    if len(assembly_nodes) < 10:
+        raise ValueError(f"expected at least 10 AquilaV2 assembly nodes, found {len(assembly_nodes)}")
+    if len(meshes) < 6:
+        raise ValueError(f"expected at least 6 sourced/authoring meshes, found {len(meshes)}")
+    if not materials:
+        raise ValueError("GLB has no PBR materials")
+    if len(images) < 3 or len(textures) < 3:
+        raise ValueError(
+            f"source PBR textures were not preserved: {len(images)} images, {len(textures)} textures"
+        )
+
+    accessors = document.get("accessors", [])
+    triangles = 0
+    for mesh in meshes:
+        for primitive in mesh.get("primitives", []):
+            if primitive.get("mode", 4) != 4:
+                raise ValueError(f"non-triangle primitive in mesh {mesh.get('name')}")
+            index = primitive.get("indices")
+            position = primitive.get("attributes", {}).get("POSITION")
+            accessor_index = index if index is not None else position
+            if not isinstance(accessor_index, int) or accessor_index >= len(accessors):
+                raise ValueError(f"missing or invalid triangle accessor in {mesh.get('name')}")
+            count = accessors[accessor_index].get("count", 0)
+            if count <= 0 or count % 3:
+                raise ValueError(f"invalid triangle count in {mesh.get('name')}")
+            triangles += count // 3
+    if triangles < 1000:
+        raise ValueError(f"unexpectedly low model detail: {triangles} triangles")
+
+    for material in materials:
+        pbr = material.get("pbrMetallicRoughness")
+        if not isinstance(pbr, dict):
+            raise ValueError(f"material lacks glTF PBR: {material.get('name')}")
+        roughness = pbr.get("roughnessFactor", 1.0)
+        metallic = pbr.get("metallicFactor", 1.0)
+        if not (0 <= roughness <= 1 and 0 <= metallic <= 1):
+            raise ValueError(f"invalid PBR factors: {material.get('name')}")
+
+    if (
+        sidecar.get("schemaVersion") != 1
+        or sidecar.get("coordinateSystem") != "glTF Y-up"
+        or sidecar.get("units") != "meters"
+        or sidecar.get("bodyType") != "fixed"
+    ):
+        raise ValueError("sidecar must use schema 1, fixed body, glTF Y-up and meters")
+    colliders = sidecar.get("colliders")
+    if not isinstance(colliders, list) or len(colliders) < 6:
+        raise ValueError("sidecar must contain at least six static collider proxies")
+    for collider in colliders:
+        center, extents = collider.get("center"), collider.get("halfExtents")
+        if collider.get("shape") != "cuboid":
+            raise ValueError(f"unsupported collider shape: {collider.get('name')}")
+        if not isinstance(center, list) or len(center) != 3:
+            raise ValueError(f"invalid collider center: {collider.get('name')}")
+        if not isinstance(extents, list) or len(extents) != 3:
+            raise ValueError(f"invalid collider extents: {collider.get('name')}")
+        if any(not isinstance(v, (int, float)) for v in center):
+            raise ValueError(f"non-numeric collider center: {collider.get('name')}")
+        if any(not isinstance(v, (int, float)) or v <= 0 for v in extents):
+            raise ValueError(f"non-positive collider half-extents: {collider.get('name')}")
+
+    anchors = sidecar.get("anchors", [])
+    if not any(
+        anchor.get("node") == "LeakAnchor_Aquila_01"
+        and anchor.get("enabledByDefault") is False
+        for anchor in anchors
+    ):
+        raise ValueError("sidecar must contain a disabled-by-default LeakAnchor_Aquila_01")
+
+    return {
+        "glbBytes": glb_path.stat().st_size,
+        "nodes": len(nodes),
+        "assemblyNodes": assembly_nodes,
+        "meshes": len(meshes),
+        "materials": len(materials),
+        "images": len(images),
+        "textures": len(textures),
+        "triangles": triangles,
+        "colliders": len(colliders),
+        "leakAnchors": len(anchors),
+        "validation": "passed",
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", required=True, type=Path)
+    parser.add_argument("--colliders", required=True, type=Path)
+    parser.add_argument("--report", required=True, type=Path)
+    args = parser.parse_args()
+    report = validate(args.input, args.colliders)
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "glTF Y-up",
+  "units": "meters",
+  "bodyType": "fixed",
+  "colliders": [
+    {
+      "name": "MainRun",
+      "shape": "cuboid",
+      "center": [
+        0.0,
+        0.035,
+        0.17
+      ],
+      "halfExtents": [
+        1.62,
+        0.032,
+        0.032
+      ],
+      "purpose": "Conservative static proxy for the small-diameter pipe run."
+    },
+    {
+      "name": "SecondaryRun",
+      "shape": "cuboid",
+      "center": [
+        -0.5,
+        -0.105,
+        -0.17
+      ],
+      "halfExtents": [
+        1.12,
+        0.032,
+        0.032
+      ],
+      "purpose": "Conservative static proxy for the small-diameter pipe run."
+    },
+    {
+      "name": "SupportStation_1",
+      "shape": "cuboid",
+      "center": [
+        -1.25,
+        0.13,
+        -0.0
+      ],
+      "halfExtents": [
+        0.035,
+        0.25,
+        0.13
+      ],
+      "purpose": "Conservative proxy for the paired hanger station."
+    },
+    {
+      "name": "SupportStation_2",
+      "shape": "cuboid",
+      "center": [
+        -0.45,
+        0.13,
+        -0.0
+      ],
+      "halfExtents": [
+        0.035,
+        0.25,
+        0.13
+      ],
+      "purpose": "Conservative proxy for the paired hanger station."
+    },
+    {
+      "name": "SupportStation_3",
+      "shape": "cuboid",
+      "center": [
+        0.45,
+        0.13,
+        -0.0
+      ],
+      "halfExtents": [
+        0.035,
+        0.25,
+        0.13
+      ],
+      "purpose": "Conservative proxy for the paired hanger station."
+    },
+    {
+      "name": "SupportStation_4",
+      "shape": "cuboid",
+      "center": [
+        1.25,
+        0.13,
+        -0.0
+      ],
+      "halfExtents": [
+        0.035,
+        0.25,
+        0.13
+      ],
+      "purpose": "Conservative proxy for the paired hanger station."
+    }
+  ],
+  "anchors": [
+    {
+      "node": "LeakAnchor_Aquila_01",
+      "role": "water_leak_emitter_anchor",
+      "position": [
+        0.58,
+        -0.01,
+        0.17
+      ],
+      "enabledByDefault": false
+    }
+  ],
+  "notes": [
+    "Static broad-phase proxies only; verify in Rapier against the real ceiling.",
+    "The leak anchor is inert metadata and does not implement water, droplets or puddles."
+  ]
+}
