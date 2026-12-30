@@ -1,0 +1,46 @@
+{
+  "asset": "Level 1 scratch-authored retail-backroom metal shelf",
+  "blender_export_format": "glTF 2.0 binary",
+  "mesh_count": 5,
+  "node_count": 5,
+  "material_count": 5,
+  "embedded_image_count": 0,
+  "glb_bytes": 1492760,
+  "glb_sha256": "06a95b9f4acccaee0ccf4137136d2b537734e8419877a85b11e534d076ee84c8",
+  "bounds_min": [
+    -0.699999988079071,
+    0.0,
+    -0.3002399802207947
+  ],
+  "bounds_max": [
+    0.699999988079071,
+    2.4000000953674316,
+    0.3003000020980835
+  ],
+  "dimensions_m": [
+    1.399999976158142,
+    2.4000000953674316,
+    0.6005399823188782
+  ],
+  "vertex_count": 42480,
+  "triangle_count": 21272,
+  "primitive_count": 5,
+  "colliders": {
+    "collider_count": 8,
+    "upright_collider_count": 4,
+    "deck_collider_count": 4,
+    "union_min_m": [
+      -0.7,
+      0.0,
+      -0.3
+    ],
+    "union_max_m": [
+      0.7,
+      2.4,
+      0.3
+    ],
+    "overlap_pair_count": 0,
+    "sidecar_sha256": "3aa06aea5565a6d5bbc07573aff17fee546d5113c9f9593be1970adf7da04ada"
+  },
+  "approval": "pending-in-engine-review"
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "asset": "level1_metal_backroom_shelf",
+  "coordinate_system": "glTF Y-up",
+  "units": "meters",
+  "body_type": "static",
+  "rapier_dimensions": "half-extents; pass directly to ColliderDesc.cuboid(hx, hy, hz)",
+  "collision_policy": "Four upright cuboids and four deck cuboids. Rails, retaining lips, fasteners and rear brace are visual/static structure details; the deck cuboids provide the load-bearing shelf collision surfaces.",
+  "colliders": [
+    {
+      "name": "upright_front_left",
+      "shape": "cuboid",
+      "center_m": [
+        -0.6799999999999999,
+        1.2,
+        0.27999999999999997
+      ],
+      "half_extents_m": [
+        0.02,
+        1.2,
+        0.02
+      ]
+    },
+    {
+      "name": "upright_rear_left",
+      "shape": "cuboid",
+      "center_m": [
+        -0.6799999999999999,
+        1.2,
+        -0.27999999999999997
+      ],
+      "half_extents_m": [
+        0.02,
+        1.2,
+        0.02
+      ]
+    },
+    {
+      "name": "upright_front_right",
+      "shape": "cuboid",
+      "center_m": [
+        0.6799999999999999,
+        1.2,
+        0.27999999999999997
+      ],
+      "half_extents_m": [
+        0.02,
+        1.2,
+        0.02
+      ]
+    },
+    {
+      "name": "upright_rear_right",
+      "shape": "cuboid",
+      "center_m": [
+        0.6799999999999999,
+        1.2,
+        -0.27999999999999997
+      ],
+      "half_extents_m": [
+        0.02,
+        1.2,
+        0.02
+      ]
+    },
+    {
+      "name": "shelf_deck_1",
+      "shape": "cuboid",
+      "center_m": [
+        0.0,
+        0.11399999999999999,
+        0.0
+      ],
+      "half_extents_m": [
+        0.6579999999999999,
+        0.006,
+        0.258
+      ]
+    },
+    {
+      "name": "shelf_deck_2",
+      "shape": "cuboid",
+      "center_m": [
+        0.0,
+        0.694,
+        0.0
+      ],
+      "half_extents_m": [
+        0.6579999999999999,
+        0.006,
+        0.258
+      ]
+    },
+    {
+      "name": "shelf_deck_3",
+      "shape": "cuboid",
+      "center_m": [
+        0.0,
+        1.274,
+        0.0
+      ],
+      "half_extents_m": [
+        0.6579999999999999,
+        0.006,
+        0.258
+      ]
+    },
+    {
+      "name": "shelf_deck_4",
+      "shape": "cuboid",
+      "center_m": [
+        0.0,
+        1.854,
+        0.0
+      ],
+      "half_extents_m": [
+        0.6579999999999999,
+        0.006,
+        0.258
+      ]
+    }
+  ]
+}
