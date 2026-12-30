@@ -1,28 +1,22 @@
-# Asset acquisition toolkit
+# Asset acquisition
 
-This repository tracks the curated manifest, offline validation script, and a ZIP containing the standalone acquisition tool and its seven tests.
+The curated six-asset candidate list is tracked in `asset-manifest.json`. It covers the Level 0 carpet candidate, comparison wall materials, and two industrial models reserved for lore-appropriate later levels.
 
-## Validate the committed package
+## Validate the manifest
 
 Run from the repository root:
 
 ```bash
-python tools/assets/validate_asset_kit.py
+python tools/assets/validate_manifest.py
+python -m unittest discover -s tools/assets -p 'test_*.py' -v
 ```
 
-The validator checks the ZIP CRC, safe archive paths, required members, embedded-versus-standalone manifest equality, license/source metadata, unique IDs, then runs the package's unit tests, Python compilation, manifest listing, and an offline dry run. It does not attempt network downloads.
+The validator is offline. It checks unique IDs, provider and asset categories, decision states, HTTPS source and license URLs, and guards against assigning the industrial model candidates to Level 0.
 
-## Run a real download
+## Download toolkit
 
-After validation, extract the kit to a temporary directory and use its downloader:
+The standalone downloader and its seven provider/verification tests are available separately here: [Backrooms asset acquisition kit](sandbox:/mnt/data/backrooms-asset-acquisition-kit.zip). Extract it and follow its README to acquire real files in a network-enabled environment.
 
-```bash
-mkdir -p /tmp/backrooms-asset-kit
-python -m zipfile -e tools/assets/backrooms-asset-acquisition-kit.zip /tmp/backrooms-asset-kit
-cd /tmp/backrooms-asset-kit/backrooms-asset-acquisition-kit
-python tools/assets/download_assets.py --asset ambientcg-carpet-016 --output /path/to/asset-library
-```
+## Binary asset policy
 
-Downloads require external network access. The tool records source/license metadata and checksums. Failed or blocked downloads remain failures; no asset is reported as acquired until the actual files are present and verified.
-
-**No texture or model binaries are currently committed.**
+No texture or model binaries are currently committed. A candidate is not an acquired asset. Commit only files actually downloaded from official provider endpoints and verified for archive integrity, checksums, licensing, geometry, scale, material maps, and intended level suitability.
