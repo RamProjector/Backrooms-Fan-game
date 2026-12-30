@@ -88,6 +88,33 @@ Run the verifier from the repository root:
 python tools/assets/verify_acquired_assets.py
 ```
 
+
+## Level 1 — The Habitable Zone: Modular Pipes acquisition verified
+
+The current Backrooms Wikidot article distinguishes the broad halls from the tighter, more navigable concrete corridors. The Aquila Sector is described with grey walls and flooring, large concrete pillars, and small ceiling pipes that leak damp water. The asset pack below is a source kit only; use a subset of components for plausible overhead pipe runs rather than placing the whole kit as one prop.
+
+### Modular Pipes — Poly Haven (acquired, pending in-engine approval)
+
+- Source: https://polyhaven.com/a/modular_pipes
+- Creator: Kuutti Siitonen (API credit: All).
+- License: CC0 1.0; https://polyhaven.com/license.
+- Format: official 2K glTF plus all 7 API-listed dependencies.
+- Location: `public/assets/level-1/modular_pipes/`.
+- Total: 8 files, 18,486,725 bytes.
+- Dimensions reported by the API: approximately 4,187 × 458 × 2,435 mm.
+- glTF inspection: 106 nodes/meshes, 2 materials, 6 images, no animations, approximately 94,856 triangles.
+- Asset commit: `ec35cece92a6e570f4bc7fa32225b71d105ab55fd8ea738e73bb0ad1d8ee1b4d`.
+- Per-file MD5/SHA-256 values and download URLs are in `asset-metadata.json`; the human-readable license record is `ASSET_LICENSES.md`.
+
+**Do not treat the asset as production-approved.** The source kit contains many pieces and both metal and PVC variants. Inspect individual mesh bounds, diameters, bends, fittings, valves, bracket/support parts, normal-map orientation, UV scale, draw calls and material response. Choose only small pipe components that fit the halls. Separate water-leak particles, puddle decals, pipe audio and wet-floor gameplay into their own systems; they are not included in this model.
+
+## Level 1 surface candidates (not downloaded yet)
+
+- **Concrete Floor Worn 001** — Poly Haven, CC0; a grey worn slab with scratches, chips and stains, tagged for indoor use. Candidate for Level 1 floors; verify tile repetition, scale and appearance under the halls' lighting: https://polyhaven.com/a/concrete_floor_worn_001.
+- **Concrete Wall 008** — Poly Haven, CC0; weathered concrete/plaster with chipped plaster, cracks, bolt holes and stains. Candidate for wall/pillar variation, not the only wall material: https://polyhaven.com/a/concrete_wall_008.
+
+These remain comparison candidates until their 2K maps are acquired, hash-verified and evaluated in-engine. Avoid carrying the Level 0 mono-yellow palette into the Level 1 concrete environment.
+
 ## License policy
 
 CC0 permits broad reuse, but it does not establish lore accuracy, scale, realism, visual fit, or performance. Preserve source/license records and verify the actual files before accepting any future download.

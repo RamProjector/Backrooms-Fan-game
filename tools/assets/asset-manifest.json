@@ -294,7 +294,7 @@
       "licenseUrl": "https://polyhaven.com/license",
       "assetKind": "model",
       "resolution": "2K glTF",
-      "reportedTriangles": 47000,
+      "reportedTriangles": 94856,
       "reportedWidth": "approximately 4.2 m kit span; check API dimensions and scene bounds after download",
       "intendedLevels": [
         "Level 1 - The Habitable Zone / Halls"
@@ -302,9 +302,73 @@
       "intendedUse": "Candidate component kit for the small ceiling pipes described in the Aquila Sector. Use only appropriately scaled and routed elements; avoid treating the entire kit as one monolithic prop.",
       "realismGrade": "B-candidate",
       "decision": "priority-download",
-      "downloadStatus": "queued-for-acquisition",
+      "downloadStatus": "acquired-and-sha256-verified",
       "productionApproval": "pending-in-engine-component-scale-routing-material-and-performance-review",
-      "notes": "Acquire official 2K glTF and all API-listed dependencies only. Inspect individual mesh components, material variants, dimensions, pipe diameters, support points, geometry, draw calls and suitability for overhead routing. The Level 1 article describes small ceiling pipes, some leaking damp water; this kit is not the leak/puddle effect."
+      "notes": "Acquired official 2K glTF package with API-listed dependencies and per-file SHA-256. Source metadata reports 106 meshes, 2 materials, 6 images and ~94,856 triangles, with dimensions ~4.187 x 0.458 x 2.435 m. The Level 1 article specifies small ceiling pipes; use a deliberately chosen subset of mesh components and resize/reroute only after inspecting actual bounds and supports. The source includes metal and PVC variants; not every part belongs in the halls. This asset does not provide water leaks, puddles or acoustic simulation. In-engine approval remains pending.",
+      "downloadedAtUtc": "2026-12-30T07:24:22.942436+00:00",
+      "downloadedBytes": 18486725,
+      "binaryAssetCommit": "ec35cece92a6e570f4bc7fa32225b71d105ab55fd8ea738e73bb0ad1d8ee1b4d",
+      "assetDirectory": "public/assets/level-1/modular_pipes",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md",
+      "reportedDimensionsMm": [
+        4187.440872192383,
+        457.7658101916313,
+        2434.948639709063
+      ],
+      "inspectedMeshCount": 106,
+      "inspectedMaterialCount": 2,
+      "inspectedImageCount": 6,
+      "committedFiles": [
+        {
+          "path": "modular_pipes_2k.gltf",
+          "sizeBytes": 107409,
+          "sha256": "8209e7c2e8f07f77d5b417769af536c94a4562c972cfc8c7baaf788a5a54bf82",
+          "providerMd5": "bc242afc071f1d4274293a5435f11245"
+        },
+        {
+          "path": "textures/modular_pipes_metal_nor_gl_2k.jpg",
+          "sizeBytes": 2863810,
+          "sha256": "ba68b12fb886d99580adaee364db93db91a2de5a35046d26d2c07a7710b3ca73",
+          "providerMd5": "90b6ee0cf4c28980752ec4bff9997fd7"
+        },
+        {
+          "path": "textures/modular_pipes_metal_diff_2k.jpg",
+          "sizeBytes": 2943820,
+          "sha256": "0ce1f55e57b2b3fe4788803e6e0a85bab2edf5c5d99bdbfba8ddda162af21dc6",
+          "providerMd5": "8dc992fc82e5854630ee4a276d412816"
+        },
+        {
+          "path": "textures/modular_pipes_metal_arm_2k.jpg",
+          "sizeBytes": 2842131,
+          "sha256": "86f932c63810afc4d1e38ceecfb1cf08d2b8ec327a7fe8361a42151ef4710b13",
+          "providerMd5": "246f484ea525dd86f83c6ae705c65c37"
+        },
+        {
+          "path": "textures/modular_pipes_pvc_nor_gl_2k.jpg",
+          "sizeBytes": 2313228,
+          "sha256": "9242f374bbd72b237c1705414b7da2ec2f54494771e9ba3d1df1153df14820be",
+          "providerMd5": "50c0c9440c9ddde6b47eee451ad24efa"
+        },
+        {
+          "path": "textures/modular_pipes_pvc_diff_2k.jpg",
+          "sizeBytes": 2818594,
+          "sha256": "9c271b97d7f840b2789423147e74df27c362c4e7c7da7b81c4d21bff2450a9d3",
+          "providerMd5": "ddb5cb200d4f1d336fddbda6e4515a48"
+        },
+        {
+          "path": "textures/modular_pipes_pvc_arm_2k.jpg",
+          "sizeBytes": 3132685,
+          "sha256": "7c1091dd1d1fc88e4f499635f27dd8dcdf58684bb7d7b98efc8369d916520e9a",
+          "providerMd5": "dc293d8db4415adfae1a02fff1f40398"
+        },
+        {
+          "path": "modular_pipes.bin",
+          "sizeBytes": 1465048,
+          "sha256": "7ebd9cd06e30f55ec78cc5cf2b89a45907ef919c36817e26f1d0544c6c7d54eb",
+          "providerMd5": "4e7c0df1fa2fa412cd145ae4907eea52"
+        }
+      ]
     }
   ]
 }
