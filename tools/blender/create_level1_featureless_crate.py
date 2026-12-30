@@ -45,6 +45,14 @@ OPEN_PREVIEW_OUTPUT = Path(os.environ.get(
     "CRATE_OPEN_PREVIEW_OUTPUT",
     ROOT / "public/assets/level-1/generated/level1_featureless_crate_open_preview.png",
 ))
+CONTEXT_PREVIEW_OUTPUT = Path(os.environ.get(
+    "CRATE_CONTEXT_PREVIEW_OUTPUT",
+    ROOT / "public/assets/level-1/generated/level1_featureless_crate_floor_context.png",
+))
+CONCRETE_TEXTURE_DIR = Path(os.environ.get(
+    "CRATE_CONCRETE_TEXTURE_DIR",
+    ROOT / "public/assets/level-1/concrete_floor_worn_001",
+))
 TEXTURE_DIR = Path(os.environ.get(
     "CRATE_TEXTURE_DIR",
     ROOT / "public/assets/level-1/wooden_planks",
@@ -260,6 +268,75 @@ def validate_geometry(body, lid, wall_height, lid_width, lid_depth):
     return actual
 
 
+def make_concrete_floor_material():
+    material = bpy.data.materials.new("Level1_Worn_Concrete_Floor_PBR")
+    material.use_nodes = True
+    nodes = material.node_tree.nodes
+    links = material.node_tree.links
+    shader = nodes.get("Principled BSDF")
+    shader.inputs["Roughness"].default_value = 0.88
+    shader.inputs["Metallic"].default_value = 0.0
+
+    def surface_map(suffix, color_space, name):
+        matches = sorted(CONCRETE_TEXTURE_DIR.glob(f"*_{suffix}_2k.jpg"))
+        if not matches:
+            return None
+        image = bpy.data.images.load(str(matches[0]), check_existing=True)
+        image.colorspace_settings.name = color_space
+        image.pack()
+        return image_node(nodes, image, name)
+
+    color = surface_map("diff", "sRGB", "Concrete_Color_2K")
+    rough = surface_map("rough", "Non-Color", "Concrete_Roughness_2K")
+    arm = surface_map("arm", "Non-Color", "Concrete_ARM_2K")
+    normal = surface_map("nor_gl", "Non-Color", "Concrete_Normal_OpenGL_2K")
+
+    if color:
+        links.new(color.outputs["Color"], shader.inputs["Base Color"])
+    else:
+        shader.inputs["Base Color"].default_value = (0.22, 0.22, 0.20, 1.0)
+    if rough:
+        links.new(rough.outputs["Color"], shader.inputs["Roughness"])
+    elif arm:
+        separate = nodes.new("ShaderNodeSeparateColor")
+        separate.mode = "RGB"
+        links.new(arm.outputs["Color"], separate.inputs["Color"])
+        links.new(separate.outputs["Green"], shader.inputs["Roughness"])
+    if normal:
+        normal_node = nodes.new("ShaderNodeNormalMap")
+        normal_node.space = "TANGENT"
+        normal_node.inputs["Strength"].default_value = 0.45
+        links.new(normal.outputs["Color"], normal_node.inputs["Color"])
+        links.new(normal_node.outputs["Normal"], shader.inputs["Normal"])
+    if arm:
+        separate = nodes.new("ShaderNodeSeparateColor")
+        separate.mode = "RGB"
+        links.new(arm.outputs["Color"], separate.inputs["Color"])
+        links.new(separate.outputs["Blue"], shader.inputs["Metallic"])
+
+    material["source_material"] = "Poly Haven Concrete Floor Worn 001 (CC0)"
+    material["source_texture_directory"] = str(CONCRETE_TEXTURE_DIR)
+    material["source_physical_dimensions_m"] = [3.0, 3.0]
+    return material
+
+
+def add_level1_floor_context(collection):
+    # This is preview-only staging. It is in the editable .blend but excluded
+    # from the exported crate GLB because only body/lid are selected at export.
+    bpy.ops.mesh.primitive_plane_add(size=2.0, location=(0.0, 0.0, -0.002))
+    floor = bpy.context.object
+    floor.name = "Preview_Only_Level1_Worn_Concrete_Floor"
+    floor.dimensions = (3.0, 3.0, 0.0)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    floor.data.materials.append(make_concrete_floor_material())
+    for old_collection in list(floor.users_collection):
+        old_collection.objects.unlink(floor)
+    collection.objects.link(floor)
+    floor["preview_only"] = True
+    floor["source_lore_context"] = "Level 1 Halls: concrete floors"
+    return floor
+
+
 def make_studio_setup(collection):
     target = Vector((0.0, 0.0, HEIGHT * 0.48))
 
@@ -448,6 +525,7 @@ def build_crate():
     BLEND_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     PREVIEW_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OPEN_PREVIEW_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    CONTEXT_PREVIEW_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 
     bpy.ops.object.select_all(action="DESELECT")
     body.select_set(True)
@@ -486,11 +564,25 @@ def build_crate():
     scene.render.filepath = str(OPEN_PREVIEW_OUTPUT)
     bpy.ops.render.render(write_still=True)
 
+    # A third preview places the closed crate on the repository's actual
+    # CC0 worn-concrete floor candidate. The staging floor is preview-only
+    # and is never included in the crate GLB export.
+    lid.location = (0.0, 0.0, 0.0)
+    lid.rotation_euler = (0.0, 0.0, 0.0)
+    add_level1_floor_context(studio)
+    scene.camera.location = (1.45, -2.15, 1.05)
+    target = Vector((0.0, 0.0, HEIGHT * 0.36))
+    scene.camera.rotation_euler = (target - scene.camera.location).to_track_quat("-Z", "Y").to_euler()
+    scene.camera.data.lens = 52
+    scene.render.filepath = str(CONTEXT_PREVIEW_OUTPUT)
+    bpy.ops.render.render(write_still=True)
+
     print(f"Blender: {bpy.app.version_string}")
     print(f"Saved editable source: {BLEND_OUTPUT}")
     print(f"Exported GLB: {OUTPUT}")
     print(f"Rendered closed preview: {PREVIEW_OUTPUT}")
     print(f"Rendered open preview: {OPEN_PREVIEW_OUTPUT}")
+    print(f"Rendered Level 1 floor context preview: {CONTEXT_PREVIEW_OUTPUT}")
     print(f"Closed dimensions (m): {WIDTH:.4f} x {DEPTH:.4f} x {HEIGHT:.4f}")
     print(f"Validated bounds: {json.dumps(validation, sort_keys=True)}")
     print(f"Body triangle count: {sum(len(poly.vertices) - 2 for poly in body.data.polygons)}")
