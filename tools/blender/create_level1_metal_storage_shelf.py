@@ -350,7 +350,7 @@ def create_rack(collection):
     side_rail_length = RACK_DEPTH - POST + 0.002
 
     for tier, level in enumerate(SHELF_LEVELS):
-        rail_z = level - 0.032
+        rail_z = level - SHELF_THICKNESS - 0.032 / 2
         front_y = -(RACK_DEPTH / 2 - POST / 2)
         rear_y = +(RACK_DEPTH / 2 - POST / 2)
 
