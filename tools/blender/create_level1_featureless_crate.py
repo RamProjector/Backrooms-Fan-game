@@ -388,6 +388,8 @@ def build_crate():
         raise ValueError("Crate dimensions are too small for the selected board thickness.")
 
     clear_scene()
+    # Avoid Blender creating a .blend1 backup when the final staged scene is saved.
+    bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 1.0
@@ -567,7 +569,7 @@ def build_crate():
     # A third preview places the closed crate on the repository's actual
     # CC0 worn-concrete floor candidate. The staging floor is preview-only
     # and is never included in the crate GLB export.
-    lid.location = (0.0, 0.0, 0.0)
+    lid.location = (0.0, 0.0, lid_center_z)
     lid.rotation_euler = (0.0, 0.0, 0.0)
     add_level1_floor_context(studio)
     scene.camera.location = (1.45, -2.15, 1.05)
