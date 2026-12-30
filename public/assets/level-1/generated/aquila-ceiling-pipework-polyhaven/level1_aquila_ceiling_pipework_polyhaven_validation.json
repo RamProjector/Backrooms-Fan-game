@@ -1,5 +1,5 @@
 {
-  "glbBytes": 9456808,
+  "glbBytes": 9456812,
   "nodes": 38,
   "assemblyNodes": [
     "AquilaV2_AnchorFastener_1_-1",
@@ -38,14 +38,14 @@
     "AquilaV2_SecondaryRun_020cm",
     "AquilaV2_SecondaryRun_200cm",
     "AquilaV2_SourceKitSupport",
-    "AquilaV2_TeeBranch_020cm"
+    "AquilaV2_TeeBranch_010cm"
   ],
   "meshes": 35,
   "materials": 1,
   "images": 3,
   "textures": 3,
   "triangles": 13970,
-  "colliders": 6,
+  "colliders": 7,
   "leakAnchors": 1,
   "validation": "passed"
 }

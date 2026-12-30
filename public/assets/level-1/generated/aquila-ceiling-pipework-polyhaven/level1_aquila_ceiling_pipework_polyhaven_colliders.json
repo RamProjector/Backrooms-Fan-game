@@ -35,6 +35,21 @@
       "purpose": "Conservative static proxy for the small-diameter pipe run."
     },
     {
+      "name": "TeeBranch",
+      "shape": "cuboid",
+      "center": [
+        0.4,
+        0.215,
+        0.17
+      ],
+      "halfExtents": [
+        0.03,
+        0.05,
+        0.03
+      ],
+      "purpose": "Static proxy for the short vertical riser from the T fitting."
+    },
+    {
       "name": "SupportStation_1",
       "shape": "cuboid",
       "center": [

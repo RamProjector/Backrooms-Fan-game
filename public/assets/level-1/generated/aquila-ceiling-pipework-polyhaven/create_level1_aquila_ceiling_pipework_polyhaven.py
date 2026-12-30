@@ -109,7 +109,7 @@ def import_source_components():
     return source_objects, metal, len(images)
 
 
-def component(source_objects, name: str, source_name: str, location, z_rotation=0.0, collection=None):
+def component(source_objects, name: str, source_name: str, location, z_rotation=0.0, rotation_axis="Z", collection=None):
     source = source_objects[source_name]
     obj = source.copy()
     obj.data = source.data
@@ -121,7 +121,7 @@ def component(source_objects, name: str, source_name: str, location, z_rotation=
     # Preserve the source node's axis conversion, but discard its catalogue
     # display-grid translation. Apply our assembly placement explicitly.
     source_basis = source.matrix_world.to_3x3().to_4x4()
-    local_rotation = Matrix.Rotation(math.radians(z_rotation), 4, "Z")
+    local_rotation = Matrix.Rotation(math.radians(z_rotation), 4, rotation_axis)
     obj.matrix_world = Matrix.Translation(Vector(location)) @ local_rotation @ source_basis
     obj["sourceProvider"] = "Poly Haven"
     obj["sourceComponent"] = source_name
@@ -199,9 +199,11 @@ def build_assembly(source_objects, metal, collection):
               (1.1, y_main, z_main), collection=collection)
     component(source_objects, "AquilaV2_MainRun_010cm", "pipe_thin_10cm_metal",
               (1.5, y_main, z_main), collection=collection)
-    # Branch from the T fitting turns away from the main run.
-    component(source_objects, "AquilaV2_TeeBranch_020cm", "pipe_thin_20cm_metal",
-              (0.4, y_main, z_main), z_rotation=90.0, collection=collection)
+    # The source T fitting's third opening points vertically upward.
+    # A 10 cm sourced segment continues that riser to the ceiling plane.
+    component(source_objects, "AquilaV2_TeeBranch_010cm", "pipe_thin_10cm_metal",
+              (0.4, y_main, z_main + 0.13), z_rotation=-90.0,
+              rotation_axis="Y", collection=collection)
 
     # A shorter second run uses the same sourced weathered metal finish.
     component(source_objects, "AquilaV2_SecondaryRun_200cm", "pipe_thin_200cm_metal",
@@ -253,6 +255,10 @@ def build_assembly(source_objects, metal, collection):
             {"name": "MainRun", "center": (0.0, y_main, z_main), "halfExtents": (1.62, 0.032, 0.032)},
             {"name": "SecondaryRun", "center": (-0.5, y_secondary, z_secondary), "halfExtents": (1.12, 0.032, 0.032)},
         ],
+        "teeBranch": {
+            "center": (0.4, y_main, z_main + 0.18),
+            "halfExtents": (0.03, 0.03, 0.05),
+        },
         "supportStations": stations,
         "anchor": (0.58, y_main, z_main - 0.045),
     }
@@ -350,6 +356,17 @@ def write_sidecars(data, source_image_count):
             "halfExtents": list(run["halfExtents"]),
             "purpose": "Conservative static proxy for the small-diameter pipe run.",
         })
+    branch = data["teeBranch"]
+    colliders.append({
+        "name": "TeeBranch", "shape": "cuboid",
+        "center": blender_to_gltf(branch["center"]),
+        "halfExtents": [
+            branch["halfExtents"][0],
+            branch["halfExtents"][2],
+            branch["halfExtents"][1],
+        ],
+        "purpose": "Static proxy for the short vertical riser from the T fitting.",
+    })
     for index, x in enumerate(data["supportStations"], start=1):
         colliders.append({
             "name": f"SupportStation_{index}", "shape": "cuboid",

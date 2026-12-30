@@ -859,28 +859,28 @@
         },
         {
           "path": "create_level1_aquila_ceiling_pipework_polyhaven.py",
-          "sizeBytes": 19566,
-          "sha256": "7ab159f9cbf47f7d470cc7005e6f93f774b471268d22f70d3d1c6b0036d585ff"
+          "sizeBytes": 20245,
+          "sha256": "4c3f4cb8b87ef7a203b8e80775cd146a8bdf9d9bfde0c9f01b610d591d7e6c30"
         },
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven.blend",
           "sizeBytes": 18306122,
-          "sha256": "01ab0137da4e6e028eb175e939d59deba143077e898978cf54c40b41a3c37b4b"
+          "sha256": "2b5476f5933eebcb05d33996c0f4ceb8c4cf8705cb8d1c517ede60bc35b5867e"
         },
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven.glb",
-          "sizeBytes": 9456808,
-          "sha256": "60a70ea7db4de910248120ec338ef73c509ae214e4356a72b95c5b58111346ee"
+          "sizeBytes": 9456812,
+          "sha256": "753d01d6810f1cbd7d78f2130ca7d7c75572cbb395c713f18fd94963bd9bbb87"
         },
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven_colliders.json",
-          "sizeBytes": 2243,
-          "sha256": "87d5a933c2068dc0fc59eeb5e9da60385a55385839ac8a08bb0920e5293a1296"
+          "sizeBytes": 2530,
+          "sha256": "d57b3ba3c2feb71dc556d3b5a5f4cdb346b4bb15cb967f7671fd4a9d4acd710e"
         },
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven_detail.png",
-          "sizeBytes": 1626960,
-          "sha256": "80d800ab66f1aa8bf8e26ef9996012ddaeca68387681a95b42661dc290c3b16f"
+          "sizeBytes": 1628155,
+          "sha256": "32ba16405e293968bfcd7d42dae6bb84bb5b068dc243ea3d34e8f629747d84e0"
         },
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven_metadata.json",
@@ -889,18 +889,18 @@
         },
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven_preview.png",
-          "sizeBytes": 1519636,
-          "sha256": "98f7c0d7c5d29a64559371cb911b0f286bceb4ddf955b342de4eff8cb5751874"
+          "sizeBytes": 1519647,
+          "sha256": "220961186d2748f7d7ee45d0bfc1a32279e17aa1a432fb8ce94eb3396611a28a"
         },
         {
           "path": "level1_aquila_ceiling_pipework_polyhaven_validation.json",
           "sizeBytes": 1361,
-          "sha256": "46bc1e802c446d96f627e0f6555b6bf5a8b2ba687324673a6ae6fc11679d3f3c"
+          "sha256": "a22c5cefb212e854340b28d64dbd76efbe24b596e09465b74541ddb3875589fd"
         },
         {
           "path": "validate_level1_aquila_ceiling_pipework_polyhaven.py",
-          "sizeBytes": 7158,
-          "sha256": "7270e72777ab796e2111750eae06a626b0cc8b5900fb652361b2c1cc297e6d02"
+          "sizeBytes": 7694,
+          "sha256": "7dd0ce3feb97e0328908e15a5dbfc7cc4aaa561c02ef99f8c6b45c912edac0c2"
         }
       ],
       "measuredGeometry": {
@@ -910,7 +910,7 @@
         "images": 3,
         "textures": 3,
         "triangles": 13970,
-        "colliders": 6
+        "colliders": 7
       }
     }
   ]
