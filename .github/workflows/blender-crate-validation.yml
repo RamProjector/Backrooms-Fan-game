@@ -8,6 +8,7 @@ on:
       - '.github/workflows/blender-crate-validation.yml'
       - 'tools/blender/**'
       - 'public/assets/level-1/wooden_planks/**'
+      - 'public/assets/level-1/concrete_floor_worn_001/**'
   workflow_dispatch:
 
 permissions:
@@ -61,6 +62,8 @@ jobs:
           CRATE_BLEND_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate.blend
           CRATE_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate_preview.png
           CRATE_OPEN_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate_open_preview.png
+          CRATE_CONTEXT_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate_floor_context.png
+          CRATE_CONCRETE_TEXTURE_DIR: ${{ github.workspace }}/public/assets/level-1/concrete_floor_worn_001
         run: |
           set -euo pipefail
           mkdir -p artifacts
@@ -80,8 +83,9 @@ jobs:
           blend = root / "level1_featureless_crate.blend"
           preview = root / "level1_featureless_crate_preview.png"
           open_preview = root / "level1_featureless_crate_open_preview.png"
+          context_preview = root / "level1_featureless_crate_floor_context.png"
 
-          for path in (glb, blend, preview, open_preview):
+          for path in (glb, blend, preview, open_preview, context_preview):
               if not path.is_file() or path.stat().st_size == 0:
                   raise SystemExit(f"Missing or empty artifact: {path}")
 
@@ -106,13 +110,24 @@ jobs:
           if open_width < 1000 or open_height < 1000:
               raise SystemExit(f"Open-lid preview resolution is too small: {open_width}x{open_height}")
 
+
+          with context_preview.open("rb") as stream:
+              context_header = stream.read(24)
+          if context_header[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+              raise SystemExit("Level 1 context preview is not a PNG image")
+          context_width, context_height = struct.unpack(">II", context_header[16:24])
+          if context_width < 1000 or context_height < 1000:
+              raise SystemExit(f"Context preview resolution is too small: {context_width}x{context_height}")
+
           print(json.dumps({
               "glb_bytes": glb.stat().st_size,
               "blend_bytes": blend.stat().st_size,
               "closed_preview_bytes": preview.stat().st_size,
               "open_preview_bytes": open_preview.stat().st_size,
+              "context_preview_bytes": context_preview.stat().st_size,
               "preview_dimensions": [width, height],
               "open_preview_dimensions": [open_width, open_height],
+              "context_preview_dimensions": [context_width, context_height],
           }, indent=2))
           PY
 
