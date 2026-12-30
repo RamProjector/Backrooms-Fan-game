@@ -295,6 +295,30 @@ jobs:
               print(f"Verified {metadata['assetId']}: {len(metadata['files'])} files")
           PY
 
+      - name: Refuse stale model outputs if Blender inputs changed during build
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch origin "${BRANCH_NAME}"
+          for path in \
+            tools/blender/create_level1_featureless_crate.py \
+            tools/blender/validate_crate_glb.py \
+            tools/blender/create_level1_electrical_panel.py \
+            tools/blender/validate_level1_electrical_panel.py \
+            public/assets/level-1/plywood \
+            public/assets/level-1/concrete_floor_worn_001 \
+            public/assets/level-1/concrete_wall_008; do
+            built_blob="$(git rev-parse "HEAD:${path}")"
+            latest_blob="$(git rev-parse "FETCH_HEAD:${path}")"
+            if [ "${built_blob}" != "${latest_blob}" ]; then
+              echo "Blender source/input changed while building: ${path}"
+              echo "Current run must not publish outputs generated from a stale revision."
+              exit 1
+            fi
+          done
+          echo "All Blender generators, validators and source material directories match the latest branch."
+
       - name: Commit Blender-authored Level 1 model assets
         env:
           BRANCH_NAME: ${{ github.ref_name }}
