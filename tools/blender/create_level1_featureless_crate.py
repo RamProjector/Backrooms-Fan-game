@@ -7,7 +7,7 @@ Optional environment variables:
   CRATE_OUTPUT=public/assets/level-1/generated/level1_featureless_crate.glb
   CRATE_BLEND_OUTPUT=public/assets/level-1/generated/level1_featureless_crate.blend
   CRATE_PREVIEW_OUTPUT=public/assets/level-1/generated/level1_featureless_crate_preview.png
-  CRATE_TEXTURE_DIR=public/assets/level-1/wooden_planks
+  CRATE_TEXTURE_DIR=public/assets/level-1/plywood
   CRATE_WIDTH=0.60 CRATE_DEPTH=0.45 CRATE_HEIGHT=0.40
 
 The Level 1 article describes featureless wooden boxes. It does not define
