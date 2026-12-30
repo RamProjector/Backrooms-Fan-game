@@ -224,7 +224,7 @@ def build_assembly(source_objects, metal, collection):
 
     # Five repeated but restrained service hangers. Custom clamps/anchors are
     # kept separate from the acquired pipe geometry and use the kit's metal.
-    stations = (-1.25, -0.45, 0.45, 1.25)
+    stations = (-1.35, -0.68, 0.0, 0.68, 1.35)
     for station_index, x in enumerate(stations, start=1):
         for pipe_index, (y, z) in enumerate(((y_main, z_main), (y_secondary, z_secondary)), start=1):
             add_torus(
