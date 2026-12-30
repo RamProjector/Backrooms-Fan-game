@@ -273,33 +273,33 @@ def make_preview_concrete_material(name, directory: Path, fallback_color):
 def create_rack(collection):
     frame_mat = make_metal_material(
         "Shelf_Powder_Coated_Steel",
-        (0.045, 0.055, 0.060),
-        metallic=0.32,
-        roughness=0.82,
+        (0.035, 0.045, 0.050),
+        metallic=0.035,
+        roughness=0.90,
     )
     pan_mat = make_metal_material(
         "Shelf_Galvanized_Deck_Sheet",
-        (0.13, 0.145, 0.150),
-        metallic=0.34,
-        roughness=0.84,
+        (0.085, 0.095, 0.100),
+        metallic=0.16,
+        roughness=0.88,
     )
     hardware_mat = make_metal_material(
         "Shelf_Dark_Fasteners",
-        (0.025, 0.030, 0.034),
-        metallic=0.58,
-        roughness=0.78,
+        (0.018, 0.022, 0.025),
+        metallic=0.34,
+        roughness=0.86,
     )
     slot_mat = make_metal_material(
         "Shelf_Upright_Slot_Recesses",
-        (0.008, 0.012, 0.014),
-        metallic=0.18,
-        roughness=0.92,
+        (0.006, 0.009, 0.011),
+        metallic=0.02,
+        roughness=0.96,
     )
     wear_mat = make_metal_material(
         "Shelf_Localized_Bare_Steel_Scuffs",
-        (0.18, 0.19, 0.18),
-        metallic=0.42,
-        roughness=0.74,
+        (0.15, 0.16, 0.15),
+        metallic=0.28,
+        roughness=0.80,
     )
 
     parts = []
@@ -558,9 +558,9 @@ def add_camera_and_lights(scene, collection):
     move_to_collection(camera, collection)
 
     lights = [
-        ("Shelf_Key_Area", (1.1, -2.2, 3.45), 720, 2.6),
-        ("Shelf_Fill_Area", (-2.4, -1.2, 2.35), 360, 2.2),
-        ("Shelf_Rim_Area", (0.4, 2.0, 3.1), 520, 2.0),
+        ("Shelf_Key_Area", (1.1, -2.2, 3.45), 540, 2.6),
+        ("Shelf_Fill_Area", (-2.4, -1.2, 2.35), 270, 2.2),
+        ("Shelf_Rim_Area", (0.4, 2.0, 3.1), 400, 2.0),
     ]
     for name, location, power, size in lights:
         bpy.ops.object.light_add(type="AREA", location=location)
