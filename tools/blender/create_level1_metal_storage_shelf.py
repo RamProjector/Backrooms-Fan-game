@@ -236,23 +236,31 @@ def make_preview_concrete_material(name, directory: Path, fallback_color):
     diffuse = find_map(directory, "diff")
     rough = find_map(directory, "rough")
     normal = find_map(directory, "nor_gl")
+    tex_coord = nodes.new("ShaderNodeTexCoord")
+    mapping = nodes.new("ShaderNodeMapping")
+    mapping.inputs["Scale"].default_value = (5.0, 5.0, 1.0)
+    links.new(tex_coord.outputs["UV"], mapping.inputs["Vector"])
+
     if diffuse:
         image = bpy.data.images.load(str(diffuse), check_existing=True)
         image.colorspace_settings.name = "sRGB"
         image.pack()
         node = image_node(nodes, links, image, f"{name}_Color")
+        links.new(mapping.outputs["Vector"], node.inputs["Vector"])
         links.new(node.outputs["Color"], shader.inputs["Base Color"])
     if rough:
         image = bpy.data.images.load(str(rough), check_existing=True)
         image.colorspace_settings.name = "Non-Color"
         image.pack()
         node = image_node(nodes, links, image, f"{name}_Roughness")
+        links.new(mapping.outputs["Vector"], node.inputs["Vector"])
         links.new(node.outputs["Color"], shader.inputs["Roughness"])
     if normal:
         image = bpy.data.images.load(str(normal), check_existing=True)
         image.colorspace_settings.name = "Non-Color"
         image.pack()
         node = image_node(nodes, links, image, f"{name}_Normal")
+        links.new(mapping.outputs["Vector"], node.inputs["Vector"])
         normal_node = nodes.new("ShaderNodeNormalMap")
         normal_node.inputs["Strength"].default_value = 0.55
         links.new(node.outputs["Color"], normal_node.inputs["Color"])
@@ -560,10 +568,34 @@ def import_crate_preview(preview_collection):
     # Import one real crate, then make linked-mesh instances for the shelf
     # composition. These are preview-only and excluded from the shelf GLB.
     before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=str(CRATE_GLB))
-    source_parts = [obj for obj in bpy.data.objects if obj not in before]
+    try:
+        bpy.ops.import_scene.gltf(filepath=str(CRATE_GLB))
+        source_parts = [obj for obj in bpy.data.objects if obj not in before]
+    except Exception as error:
+        print(f"WARNING: could not import crate GLB for preview ({error}); using a dimension-matched preview proxy.")
+        source_parts = []
+
     if not source_parts:
-        raise RuntimeError("Blender did not import any crate objects for the shelf preview.")
+        proxy_material = make_metal_material(
+            "Preview_Only_Crate_Wood",
+            (0.30, 0.20, 0.12),
+            metallic=0.0,
+            roughness=0.78,
+        )
+        source_parts = []
+        for tier_index in (0, 1):
+            for crate_index, center_x in enumerate((-0.31, 0.31)):
+                level = SHELF_LEVELS[tier_index]
+                proxy = add_box(
+                    f"Preview_Crate_Proxy_{tier_index}_{crate_index}",
+                    (0.60, 0.45, 0.40),
+                    (center_x, 0.0, level + 0.20),
+                    proxy_material,
+                    preview_collection,
+                    bevel=0.001,
+                )
+                source_parts.append(proxy)
+        return source_parts
 
     for obj in source_parts:
         move_to_collection(obj, preview_collection)
@@ -617,7 +649,8 @@ def render_previews(scene, rack_objects, preview_collection):
 
     # Empty rack inspection view, with the same lights and camera.
     for obj in preview_collection.objects:
-        if obj.name.startswith("Crate_") or obj.name.startswith("Level1_"):
+        if (obj.name.startswith("Crate_") or obj.name.startswith("Level1_")
+                or obj.name.startswith("Preview_Crate_")):
             obj.hide_render = True
     scene.render.filepath = str(EMPTY_PREVIEW_OUTPUT)
     EMPTY_PREVIEW_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
