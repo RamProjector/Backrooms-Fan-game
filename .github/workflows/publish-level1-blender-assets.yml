@@ -303,8 +303,36 @@ jobs:
           git add \
             public/assets/level-1/generated/featureless-crate/ \
             public/assets/level-1/generated/electrical-panel/
-          git commit -m "assets: add Blender-authored Level 1 crate and electrical panel"
-          git push origin "HEAD:${BRANCH_NAME}"
+
+          if git diff --cached --quiet; then
+            echo "Generated Blender assets are already identical to the checked-out branch."
+          else
+            git commit -m "assets: add Blender-authored Level 1 crate and electrical panel"
+
+            # Other validation/acquisition jobs may update this same branch
+            # while Blender is rendering. Rebase this generated-artifact
+            # commit onto the latest branch instead of force-pushing or
+            # discarding their commits.
+            pushed=false
+            for attempt in 1 2 3; do
+              git fetch origin "${BRANCH_NAME}"
+              if ! git rebase FETCH_HEAD; then
+                git rebase --abort
+                echo "Could not safely rebase generated assets onto the latest branch."
+                exit 1
+              fi
+              if git push origin "HEAD:${BRANCH_NAME}"; then
+                pushed=true
+                break
+              fi
+              echo "Branch moved during push attempt ${attempt}; refreshing before retry."
+              sleep 2
+            done
+            if [ "${pushed}" != "true" ]; then
+              echo "Generated assets could not be pushed after three safe attempts."
+              exit 1
+            fi
+          fi
 
       - name: Upload visual previews and complete build reports
         uses: actions/upload-artifact@v4
