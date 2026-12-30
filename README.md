@@ -8,14 +8,15 @@ This GitHub repository is being populated from the prior project workspace in ve
 
 ## Current verified work
 
-- A curated seven-entry asset manifest and offline validator are tracked under `tools/assets/`.
-- GitHub Actions validates the manifest and runs the asset unit tests.
-- **Carpet 016** has been downloaded from ambientCG, checksum-verified, and committed under `public/assets/level-0/carpet016/`.
-- **Wallpaper 001 A** has been downloaded from ambientCG, checksum-verified, and committed under `public/assets/level-0/wallpaper001a/`.
-- The two packs contain nine 2K PBR maps in total, with source, CC0 license, archive hashes, and per-file SHA-256 records.
-- Both materials remain pending in-engine approval for real scale, tiling, PBR response, and appearance under Level 0 lighting.
+- An eight-entry curated asset manifest and offline validator are tracked under `tools/assets/`.
+- GitHub Actions validates the manifest and runs acquisition tests.
+- **Carpet 016** is downloaded from ambientCG and committed under `public/assets/level-0/carpet016/`.
+- **Wallpaper 001 A** is downloaded from ambientCG and committed under `public/assets/level-0/wallpaper001a/`.
+- **Mounted Fluorescent Lights** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-0/mounted_fluorescent_lights/`.
+- All three packages have source/license records and per-file SHA-256 checksums.
+- All assets remain pending in-engine approval for scale, tiling, material response, lighting, geometry, and performance.
 
-See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for complete provenance, checksums, licenses, and remaining candidates.
+See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksums, licenses, and remaining candidates.
 
 ## Development principles
 

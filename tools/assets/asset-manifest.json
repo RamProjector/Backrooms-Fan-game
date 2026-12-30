@@ -216,7 +216,7 @@
       "licenseUrl": "https://polyhaven.com/license",
       "assetKind": "model",
       "resolution": "2K glTF",
-      "reportedTriangles": 18000,
+      "reportedTriangles": 17820,
       "reportedDimensions": "approximately 0.91 m wide by 0.65 m deep; confirm from downloaded scene bounds",
       "intendedLevels": [
         "Level 0 (fluorescent fixture candidate)"
@@ -224,9 +224,54 @@
       "intendedUse": "Overhead fluorescent fixture candidate. The lore specifies fluorescent lighting but not a specific housing; inspect all source variants and choose only a plausible ceiling-mounted option.",
       "realismGrade": "B-candidate",
       "decision": "priority-download",
-      "downloadStatus": "queued-for-acquisition",
-      "productionApproval": "pending-in-engine-geometry-material-scale-and-lighting-review",
-      "notes": "Use official Poly Haven API only. Acquire the 2K glTF plus listed dependencies; inspect scene variants, bounds, nodes, meshes, materials, maps, mounting and draw calls before production approval."
+      "downloadStatus": "acquired-and-sha256-verified",
+      "productionApproval": "pending-in-engine-variant-mounting-material-scale-and-lighting-review",
+      "notes": "Use official Poly Haven API only. Acquire the 2K glTF plus listed dependencies; inspect scene variants, bounds, nodes, meshes, materials, maps, mounting and draw calls before production approval.",
+      "downloadedAtUtc": "2026-12-30T07:14:03.648009+00:00",
+      "downloadedBytes": 5168388,
+      "binaryAssetCommit": "b44ae39d7246111c5a4900ebec274f88e54a2aec4c569b32d3884ffafd4e1cdd",
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "reportedDimensionsMm": [
+        912.1809005737305,
+        645.4365849494934,
+        35.35318718786584
+      ],
+      "inspectedMeshCount": 7,
+      "inspectedMaterialCount": 2,
+      "committedFiles": [
+        {
+          "path": "mounted_fluorescent_lights_2k.gltf",
+          "sizeBytes": 21071,
+          "sha256": "4b103d87a23069802d033cdbafd16356715bdb42494c23f608f2f19d01dcb3ca"
+        },
+        {
+          "path": "mounted_fluorescent_lights.bin",
+          "sizeBytes": 551720,
+          "sha256": "587851c1b4e09e4cf3438f3d8bb084d4591f6be3a7bb1b4324b84af97b3c5f03"
+        },
+        {
+          "path": "textures/mounted_fluorescent_lights_arm_2k.jpg",
+          "sizeBytes": 2442201,
+          "sha256": "521e6afd5297234f4a23ea9c61506745c9b7c74f06510857636e863dd2ed7d32"
+        },
+        {
+          "path": "textures/mounted_fluorescent_lights_diff_2k.jpg",
+          "sizeBytes": 1176268,
+          "sha256": "b519a5b02cf7b220dff62b50862e98f5cfa15483158ca09845a75f73f828cfcd"
+        },
+        {
+          "path": "textures/mounted_fluorescent_lights_emission_2k.jpg",
+          "sizeBytes": 204959,
+          "sha256": "8f19530ed341bd219f87d4561b5575bb78cc879eac5390b7b95d86605862ebb4"
+        },
+        {
+          "path": "textures/mounted_fluorescent_lights_nor_gl_2k.jpg",
+          "sizeBytes": 772169,
+          "sha256": "e64a97826f538b4136bcf37851b85e75d6864c3e3f1cc195bb2b93e200def731"
+        }
+      ]
     }
   ]
 }

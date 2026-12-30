@@ -1,23 +1,24 @@
 # Asset acquisition
 
-## Acquired — Level 0 materials
+## Acquired Level 0 asset packages
 
-Two real ambientCG CC0 1.0 PBR packs have been downloaded, SHA-256 verified, and committed:
+Three real CC0 1.0 asset packages have been downloaded and committed:
 
-- **Carpet 016:** `public/assets/level-0/carpet016/` — color, ambient occlusion, displacement, OpenGL normal, and roughness.
-- **Wallpaper 001 A:** `public/assets/level-0/wallpaper001a/` — color, displacement, OpenGL normal, and roughness.
+1. **Carpet 016** — ambientCG, 5 PBR maps under `public/assets/level-0/carpet016/`.
+2. **Wallpaper 001 A** — ambientCG, 4 PBR maps under `public/assets/level-0/wallpaper001a/`.
+3. **Mounted Fluorescent Lights** — Poly Haven, 2K glTF plus 5 API-listed dependency files under `public/assets/level-0/mounted_fluorescent_lights/`.
 
-Together they contain nine 2K PBR maps. Each folder includes `asset-metadata.json` and `ASSET_LICENSES.md` with the source, license, archive hash, retrieval timestamp, and per-map hashes.
+Each asset directory contains source/license metadata and per-file SHA-256 hashes. The fixture also preserves the original glTF scene and API-provided creator attribution.
 
-Wallpaper 001 A is a neutral woodchip substrate candidate intended for runtime sickly-yellow albedo tinting. Neither material is production-approved until scale, tiling, maps, memory, and Level 0 lighting are tested in the actual game.
+## Approval status
 
-## Remaining candidates
+All three packages are acquired and integrity-verified. They are not production-approved until in-engine scale, tiling, material response, lighting fit, memory, and draw calls are checked. The fixture collection must be inspected variant-by-variant before selecting a ceiling-mounted model.
 
-Yellow Plaster, Beige Wall 002, and Decrepit Wallpaper remain comparison-only. Modular Industrial Pipes 01 and Modular Electric Cables are reserved for lore-appropriate later levels and have not been downloaded.
-
-## Validate
+## Validate the asset registry
 
 ```bash
 python tools/assets/validate_manifest.py
 python -m unittest discover -s tools/assets -p 'test_*.py' -v
 ```
+
+Industrial pipes and cables remain later-level candidates and have not been downloaded.
