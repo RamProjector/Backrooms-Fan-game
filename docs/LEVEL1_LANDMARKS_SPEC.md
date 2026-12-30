@@ -17,9 +17,9 @@ This model is an art-direction interpretation of the electric-panel landmark, au
 ### Proposed design decisions (not canon facts)
 
 - Approximate outer dimensions: 0.48 m wide × 0.62 m high × 0.18 m deep.
-- Muted grey-green painted sheet-metal cabinet with restrained bevels and separate fasteners.
+- Muted grey-green painted sheet-metal cabinet with restrained bevels, separate fasteners, sparse localized edge chips and a subdued dark gasket seam.
 - Independent front door with a true hinge-axis origin and a simple mechanical quarter-turn latch.
-- Interior mounting plate, DIN rails, generic unmarked breakers, terminals and short insulated wire runs, visible only when the door is opened.
+- Interior mounting plate, DIN rails, generic unmarked breakers, terminal blocks, short insulated wire runs and two low-profile door stiffening ribs, visible only when the door is opened.
 - No manufacturer name, logos, written labels, warning triangle, numeric markings, glowing indicators, animated sparks or decorative lights.
 - Cabinet and door are separate GLB nodes so future runtime interaction can rotate the door about its hinge pivot.
 
@@ -44,7 +44,7 @@ The generated files are uploaded as the GitHub Actions artifact `level1-electric
 
 ### Collision metadata
 
-The collider sidecar is expressed in glTF Y-up meters and uses Rapier cuboid half-extents:
+The collider sidecar is expressed in glTF Y-up meters and uses Rapier cuboid half-extents. The moving door collider must disable contact against its owning cabinet body to avoid self-collision at the hinge while retaining contact with the environment:
 
 - Cabinet: one conservative enclosure cuboid.
 - Door: a separate local cuboid centered relative to the left hinge-axis origin.
