@@ -41,14 +41,14 @@ Optional environment variables:
     CRATE_DEPTH=0.45
     CRATE_HEIGHT=0.40
 
-The script saves an editable .blend source file, a GLB export and a 1200 × 1200 neutral studio PNG preview. The `Blender crate build and render validation` workflow executes the generator in headless Blender, checks the GLB header and preview dimensions, and uploads all three outputs as a downloadable GitHub Actions artifact. Generated binary outputs are deliberately not committed to the source branch until visual review approves them.
+The script saves an editable .blend source file, a GLB export, a 1200 × 1200 closed-crate studio preview and a second open-lid inspection view. The `Blender crate build and render validation` workflow executes the generator in headless Blender, checks the GLB header and both preview dimensions, and uploads all four outputs as a downloadable GitHub Actions artifact. Generated binary outputs are deliberately not committed to the source branch until visual review approves them.
 
 ### Required review before game integration
 
-1. Inspect the automated studio PNG, then open the .blend source or import the GLB into Blender and inspect the body/lid separation.
+1. Inspect both automated studio PNGs (closed and lid-removed views), then open the .blend source or import the GLB into Blender and inspect the body/lid separation.
 2. Verify dimensions and floor placement using the metric scene units. The generator checks body bounds, lid bounds and the wall/lid contact plane before export.
 3. Inspect UV islands and wood grain direction; avoid obvious repeated or stretched grain.
-4. Confirm the PBR maps are assigned correctly and the crate does not look varnished, ornate, or freshly manufactured.
+4. Confirm the PBR maps are assigned correctly. The studio preview should show restrained, low-saturation worn timber; reject a pale, glossy, varnished, ornate or freshly manufactured appearance.
 5. Inspect the crate in Level 1 lighting, not only in a neutral studio render.
 6. Measure triangle count, draw calls, texture memory and collider cost in the target runtime.
 7. The Blender source writes compound collider panel dimensions and local positions into body metadata; translate those into separate Rapier colliders and a lid collider. Do not use one solid box collider that fills the crate interior or use render-mesh collision by default.
