@@ -532,8 +532,8 @@ def build_panel():
             "colliders": [
                 {
                     "shape": "cuboid",
-                    "center_m": [0.0, HEIGHT / 2, DEPTH / 2],
-                    "half_extents_m": [WIDTH / 2, HEIGHT / 2, DEPTH / 2],
+                    "center_m": [0.0, HEIGHT / 2, (DEPTH + 0.012) / 2],
+                    "half_extents_m": [WIDTH / 2, HEIGHT / 2, (DEPTH + 0.012) / 2],
                 }
             ],
         },
@@ -543,8 +543,8 @@ def build_panel():
             "colliders": [
                 {
                     "shape": "cuboid",
-                    "center_m": [DOOR_WIDTH / 2, 0.0, 0.006],
-                    "half_extents_m": [DOOR_WIDTH / 2 + 0.003, DOOR_HEIGHT / 2, 0.0125],
+                    "center_m": [DOOR_WIDTH / 2, 0.0, 0.0045],
+                    "half_extents_m": [DOOR_WIDTH / 2 + 0.003, DOOR_HEIGHT / 2, 0.0135],
                 }
             ],
             "note": "Door collider is local to the door pivot and must rotate with its rigid body.",
