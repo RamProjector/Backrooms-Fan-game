@@ -9,6 +9,7 @@ on:
       - 'tools/blender/**'
       - 'public/assets/level-1/wooden_planks/**'
       - 'public/assets/level-1/concrete_floor_worn_001/**'
+      - 'public/assets/level-1/concrete_wall_008/**'
   workflow_dispatch:
 
 permissions:
@@ -65,6 +66,7 @@ jobs:
           CRATE_CONTEXT_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate_floor_context.png
           CRATE_COLLIDER_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate_colliders.json
           CRATE_CONCRETE_TEXTURE_DIR: ${{ github.workspace }}/public/assets/level-1/concrete_floor_worn_001
+          CRATE_CONCRETE_WALL_TEXTURE_DIR: ${{ github.workspace }}/public/assets/level-1/concrete_wall_008
         run: |
           set -euo pipefail
           mkdir -p artifacts
