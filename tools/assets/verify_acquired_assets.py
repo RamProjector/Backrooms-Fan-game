@@ -106,7 +106,7 @@ def validate_acquired_assets(manifest: dict, root: Path = ROOT) -> dict:
         if missing:
             raise ValueError(f"{asset_id}: missing acquisition fields: {', '.join(missing)}")
         if not isinstance(asset["binaryAssetCommit"], str) or not GIT_SHA_RE.fullmatch(asset["binaryAssetCommit"]):
-            raise ValueError(f"{asset_id}: binaryAssetCommit must be a full 40-character commit SHA")
+            raise ValueError(f"{asset_id}: binaryAssetCommit must be a full 64-character commit SHA")
         if str(asset["productionApproval"]).lower().startswith("approved"):
             raise ValueError(f"{asset_id}: production approval must remain pending until in-engine review")
         if not isinstance(committed, list) or not committed:
