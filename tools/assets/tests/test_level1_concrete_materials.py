@@ -89,16 +89,16 @@ class Level1ConcreteMaterialTests(unittest.TestCase):
     def test_provider_map_size_and_md5_are_verified(self):
         data = fake_jpeg(b"one")
         record = map_record(data, "https://dl.polyhaven.org/map.jpg")
-        self.assertEqual(acquirer.download_map_record(record), data)
+        self.assertEqual(acquirer.download_map_record(record, fetch_fn=lambda url, limit, accept: data), data)
         record["md5"] = "0" * 32
         with self.assertRaisesRegex(ValueError, "MD5 mismatch"):
-            acquirer.download_map_record(record)
+            acquirer.download_map_record(record, fetch_fn=lambda url, limit, accept: data)
 
     def test_non_jpeg_content_is_rejected(self):
         data = b"not-a-jpeg"
         record = {"url": "https://dl.polyhaven.org/map.jpg", "size": len(data)}
         with self.assertRaisesRegex(ValueError, "not a valid JPEG"):
-            acquirer.download_map_record(record)
+            acquirer.download_map_record(record, fetch_fn=lambda url, limit, accept: data)
 
     def test_stages_maps_metadata_and_license(self):
         with tempfile.TemporaryDirectory() as tmp:
