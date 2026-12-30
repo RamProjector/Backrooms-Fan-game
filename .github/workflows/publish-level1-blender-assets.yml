@@ -30,6 +30,9 @@ jobs:
           ref: ${{ github.ref_name }}
           fetch-depth: 1
 
+      - name: Record exact source revision used for this build
+        run: echo "SOURCE_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
       - name: Install Blender runtime libraries and virtual display
         run: |
           sudo apt-get update
@@ -110,7 +113,6 @@ jobs:
 
       - name: Package model binaries, metadata, checksums and license records
         env:
-          SOURCE_COMMIT: ${{ github.sha }}
           BLENDER_VERSION: '4.5.17'
         run: |
           python - <<'PY'
