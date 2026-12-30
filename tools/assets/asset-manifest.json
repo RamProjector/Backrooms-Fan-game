@@ -591,6 +591,31 @@
           "providerMd5": "352a474f0ddb002fe1b02d61c48d68ea"
         }
       ]
+    },
+    {
+      "id": "polyhaven-level1-steel-frame-shelves-01",
+      "name": "Steel Frame Shelves 01",
+      "provider": "polyhaven",
+      "providerAssetId": "steel_frame_shelves_01",
+      "sourcePage": "https://polyhaven.com/a/steel_frame_shelves_01",
+      "apiInfoEndpoint": "https://api.polyhaven.com/info/steel_frame_shelves_01",
+      "apiFilesEndpoint": "https://api.polyhaven.com/files/steel_frame_shelves_01",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "model",
+      "resolution": "2K glTF",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Halls - optional crate storage"
+      ],
+      "intendedUse": "Optional shelving candidate for crates in Level 1 Halls. The source model is tagged clean/modern and may not fit the worn, abandoned Halls atmosphere. Inspect frame finish, plank finish, fasteners, dimensions, shelf spacing, material roughness and scale in the actual game. Reject it if it looks new, commercial or too contemporary. This asset is evaluation-only, not canon-required.",
+      "realismGrade": "B-candidate",
+      "decision": "evaluation-only",
+      "downloadStatus": "queued-for-acquisition",
+      "assetDirectory": "public/assets/level-1/steel_frame_shelves_01",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md",
+      "productionApproval": "pending-in-engine-style-scale-material-lighting-and-performance-review",
+      "notes": "CC0 model by James Ray Cock. Poly Haven lists 2.1m height and ~4K triangles; tagged clean/modern. Optional shelf candidate only; may be rejected after visual review."
     }
   ]
 }

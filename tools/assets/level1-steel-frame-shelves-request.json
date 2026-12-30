@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "assetId": "polyhaven-level1-steel-frame-shelves-01",
+  "provider": "Poly Haven",
+  "providerAssetId": "steel_frame_shelves_01",
+  "name": "Steel Frame Shelves 01",
+  "sourcePage": "https://polyhaven.com/a/steel_frame_shelves_01",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "resolution": "2K",
+  "format": "gltf",
+  "targetDirectory": "public/assets/level-1/steel_frame_shelves_01",
+  "intendedUse": "Optional shelving candidate for crates in Level 1 Halls. The source model is tagged clean/modern and may not fit the worn, abandoned Halls atmosphere. Inspect frame finish, plank finish, fasteners, dimensions, shelf spacing, material roughness and scale in the actual game. Reject it if it looks new, commercial or too contemporary. This asset is evaluation-only, not canon-required."
+}

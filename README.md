@@ -8,7 +8,7 @@ This GitHub repository is being populated from the prior project workspace in ve
 
 ## Current verified work
 
-- A twelve-entry curated asset manifest and offline validator are tracked under `tools/assets/`.
+- A thirteen-entry curated asset manifest and offline validator are tracked under `tools/assets/`.
 - GitHub Actions validates the manifest and runs acquisition tests.
 - **Carpet 016** is downloaded from ambientCG and committed under `public/assets/level-0/carpet016/`.
 - **Wallpaper 001 A** is downloaded from ambientCG and committed under `public/assets/level-0/wallpaper001a/`.
@@ -22,6 +22,7 @@ This GitHub repository is being populated from the prior project workspace in ve
 See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksums, licenses, and remaining candidates. See [Level 1 Crate System Specification](docs/LEVEL1_CRATE_SYSTEM_SPEC.md) for the lore boundary and future acceptance tests.
 
 - **Wooden Planks — Level 1 crates** is acquired as a subdued CC0 wood material for future plain, featureless crate geometry. It is not a finished crate model; out-of-sight disappearance and flicker-linked appearance are separate gameplay behaviors.
+- **Steel Frame Shelves 01** is queued as an optional CC0 Level 1 shelving candidate; the source is tagged clean/modern, so it remains evaluation-only and may be rejected.
 
 ## Development principles
 

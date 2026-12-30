@@ -181,3 +181,21 @@ The official Level 1 article describes the crates as **featureless wooden boxes*
 Workflow: `.github/workflows/download-level1-crate-wood.yml`. It uses the existing Poly Haven 2K material downloader and provenance recorder, but has its own request file so it cannot overwrite or re-download the floor/wall materials.
 
 Source-lore reference: https://backrooms-wiki.wikidot.com/level-1. See the Crates section for their featureless wooden appearance and their anomalous appearance/disappearance behavior.
+
+## Level 1 storage shelf candidate — queued for evaluation
+
+### Steel Frame Shelves 01 — Poly Haven
+
+- Source: https://polyhaven.com/a/steel_frame_shelves_01
+- Author: James Ray Cock.
+- License: CC0 1.0.
+- Source page lists 2.1 m height, approximately 4K triangles, and 2K glTF/texture options.
+- Intended use: optional Halls storage anchor for crates. The model includes a steel frame and five wooden planks.
+- Visual risk: the source is explicitly tagged clean/modern and described for commercial or home interiors. It may look too new for Level 1's worn warehouse atmosphere. This entry is evaluation-only, not canon-required.
+- Planned location: `public/assets/level-1/steel_frame_shelves_01/`.
+- Required format: official 2K glTF with every API-listed dependency. The workflow will fail rather than fall back to 4K, 8K or another format.
+- Binary files remain queued until the separate GitHub Actions workflow commits and verifies them.
+
+Do not place this model in the final level merely because it downloads successfully. Inspect the metal finish, timber, bolts, shelf spacing, dimensions, material response, and fit against the Level 1 architecture. Reject or rework it if its contemporary styling conflicts with the abandoned setting. The acquired model should only be treated as an optional shelf reference until reviewed in-engine.
+
+Workflow: `.github/workflows/download-level1-steel-frame-shelves.yml`.

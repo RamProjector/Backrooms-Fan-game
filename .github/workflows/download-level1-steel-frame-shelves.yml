@@ -1,0 +1,86 @@
+name: Acquire Level 1 Storage Shelf Candidate
+
+on:
+  push:
+    branches:
+      - assets/level1-storage-shelves
+    paths:
+      - 'tools/assets/level1-steel-frame-shelves-request.json'
+      - 'tools/assets/acquire_level1_steel_frame_shelves.py'
+      - 'tools/assets/record_acquired_assets.py'
+      - 'tools/assets/tests/test_acquire_level1_steel_frame_shelves.py'
+      - 'tools/assets/tests/test_record_acquired_assets.py'
+      - '.github/workflows/download-level1-steel-frame-shelves.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: level1-steel-frame-shelves-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    name: Download and verify optional Level 1 shelf model candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Configure Git SHA-256 object format and commit identity
+        run: |
+          git config --global init.defaultObjectFormat sha256
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Check out requested branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run offline asset tests
+        run: python -m unittest discover -s tools/assets -p 'test_*.py' -v
+      - name: Verify exact 2K glTF request
+        run: python tools/assets/acquire_level1_steel_frame_shelves.py --request tools/assets/level1-steel-frame-shelves-request.json --target public/assets/level-1/steel_frame_shelves_01 --dry-run
+      - name: Download and inspect official 2K glTF package
+        run: python tools/assets/acquire_level1_steel_frame_shelves.py --request tools/assets/level1-steel-frame-shelves-request.json --target public/assets/level-1/steel_frame_shelves_01
+      - name: Check geometry and creator/license metadata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('public/assets/level-1/steel_frame_shelves_01')
+          m = json.loads((root / 'asset-metadata.json').read_text())
+          if m.get('license') != 'CC0 1.0' or m.get('format') != '2K glTF':
+              raise SystemExit('Unexpected license or model format')
+          i = m.get('inspection', {})
+          if i.get('meshCount', 0) <= 0 or i.get('triangleCountEstimate', 0) <= 0:
+              raise SystemExit('No usable shelf geometry was validated')
+          if not (root / 'ASSET_LICENSES.md').is_file():
+              raise SystemExit('Missing license record')
+          print(f"Candidate verified: {m['fileCount']} files, {i['meshCount']} meshes, {i['triangleCountEstimate']} triangles")
+          PY
+      - name: Commit acquired model and dependencies
+        run: |
+          git add public/assets/level-1/steel_frame_shelves_01/
+          git commit -m 'assets: add optional Level 1 steel frame shelf candidate'
+          echo "ASSET_COMMIT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Record model provenance in asset manifest
+        run: |
+          python tools/assets/record_acquired_assets.py --commit-sha "$ASSET_COMMIT_SHA" \
+            --asset-id polyhaven-level1-steel-frame-shelves-01
+      - name: Verify manifest, model binaries, hashes and licenses
+        run: |
+          python tools/assets/validate_manifest.py
+          python tools/assets/verify_acquired_assets.py
+          python -m unittest discover -s tools/assets -p 'test_*.py' -v
+      - name: Commit manifest provenance
+        run: |
+          git add tools/assets/asset-manifest.json
+          git commit -m 'docs: record optional Level 1 shelf asset provenance'
+      - name: Push model and provenance commits
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: git push origin "HEAD:${BRANCH_NAME}"

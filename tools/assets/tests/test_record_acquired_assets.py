@@ -93,6 +93,49 @@ class RecordAcquiredAssetsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "already acquired"):
             self.record()
 
+
+    def test_records_model_acquisition_with_gltf_inspection(self):
+        gltf_bytes = b'{"asset":{"version":"2.0"},"meshes":[{"primitives":[{"attributes":{"POSITION":0}}]}]}'
+        model_path = self.asset_dir / "shelves.gltf"
+        model_path.write_bytes(gltf_bytes)
+        digest = hashlib.sha256(gltf_bytes).hexdigest()
+        model_metadata = {
+            "manifestId": self.asset_id,
+            "sourcePage": self.source,
+            "license": self.license,
+            "format": "2K glTF",
+            "retrievedAtUtc": "2026-12-30T00:00:00Z",
+            "totalBytes": len(gltf_bytes),
+            "files": [{"path": "shelves.gltf", "sizeBytes": len(gltf_bytes), "sha256": digest}],
+            "inspection": {"meshCount": 1, "triangleCountEstimate": 12},
+        }
+        (self.asset_dir / "asset-metadata.json").write_text(json.dumps(model_metadata), encoding="utf-8")
+        self.manifest["assets"][0]["assetKind"] = "model"
+        self.manifest["assets"][0].pop("requiredMaps", None)
+        asset = self.record()["assets"][0]
+        self.assertEqual(asset["downloadStatus"], "acquired-and-sha256-verified")
+        self.assertEqual(asset["committedFiles"][0]["path"], "shelves.gltf")
+        self.assertEqual(asset["productionApproval"], "pending-in-engine-review")
+
+    def test_model_requires_gltf_mesh_and_triangle_inspection(self):
+        gltf_bytes = b'{"asset":{"version":"2.0"}}'
+        (self.asset_dir / "shelves.gltf").write_bytes(gltf_bytes)
+        model_metadata = {
+            "manifestId": self.asset_id,
+            "sourcePage": self.source,
+            "license": self.license,
+            "format": "2K glTF",
+            "retrievedAtUtc": "2026-12-30T00:00:00Z",
+            "totalBytes": len(gltf_bytes),
+            "files": [{"path": "shelves.gltf", "sizeBytes": len(gltf_bytes), "sha256": hashlib.sha256(gltf_bytes).hexdigest()}],
+            "inspection": {"meshCount": 0, "triangleCountEstimate": 0},
+        }
+        (self.asset_dir / "asset-metadata.json").write_text(json.dumps(model_metadata), encoding="utf-8")
+        self.manifest["assets"][0]["assetKind"] = "model"
+        self.manifest["assets"][0].pop("requiredMaps", None)
+        with self.assertRaisesRegex(ValueError, "did not report meshes and triangles"):
+            self.record()
+
     def test_rejects_map_set_mismatch(self):
         self.manifest["assets"][0]["requiredMaps"] = ["ao"]
         with self.assertRaisesRegex(ValueError, "map set"):

@@ -41,8 +41,9 @@ def record_acquisitions(manifest: dict, root: Path, asset_ids: list[str], binary
         asset = matches[asset_id]
         if asset.get("downloadStatus") == "acquired-and-sha256-verified":
             raise ValueError(f"{asset_id}: refusing to overwrite an already acquired manifest entry")
-        if asset.get("assetKind") != "material" or asset.get("license") != "CC0 1.0":
-            raise ValueError(f"{asset_id}: only reviewed CC0 material entries may be recorded by this tool")
+        asset_kind = asset.get("assetKind")
+        if asset_kind not in {"material", "model"} or asset.get("license") != "CC0 1.0":
+            raise ValueError(f"{asset_id}: only reviewed CC0 material/model entries may be recorded by this tool")
 
         asset_dir = safe_rel(asset.get("assetDirectory"))
         asset_root = root.joinpath(*asset_dir.parts)
@@ -57,8 +58,9 @@ def record_acquisitions(manifest: dict, root: Path, asset_ids: list[str], binary
             raise ValueError(f"{asset_id}: sourcePage mismatch")
         if metadata.get("license") != asset.get("license"):
             raise ValueError(f"{asset_id}: license mismatch")
-        if metadata.get("format") != "2K JPG PBR maps":
-            raise ValueError(f"{asset_id}: unexpected or unapproved material format")
+        expected_format = "2K JPG PBR maps" if asset_kind == "material" else "2K glTF"
+        if metadata.get("format") != expected_format:
+            raise ValueError(f"{asset_id}: unexpected or unapproved {asset_kind} format; expected {expected_format!r}")
         license_text = license_path.read_text(encoding="utf-8")
         if asset["sourcePage"] not in license_text or asset["license"] not in license_text:
             raise ValueError(f"{asset_id}: license record does not include its source and license")
@@ -93,10 +95,17 @@ def record_acquisitions(manifest: dict, root: Path, asset_ids: list[str], binary
         total_bytes = sum(item["sizeBytes"] for item in committed)
         if metadata.get("totalBytes") != total_bytes:
             raise ValueError(f"{asset_id}: totalBytes does not equal the sum of file sizes")
-        expected_maps = set(asset.get("requiredMaps") or [])
-        actual_maps = {item.get("map") for item in records}
-        if expected_maps and actual_maps != expected_maps:
-            raise ValueError(f"{asset_id}: downloaded map set does not match the reviewed request")
+        if asset_kind == "material":
+            expected_maps = set(asset.get("requiredMaps") or [])
+            actual_maps = {item.get("map") for item in records}
+            if expected_maps and actual_maps != expected_maps:
+                raise ValueError(f"{asset_id}: downloaded map set does not match the reviewed request")
+        else:
+            inspection = metadata.get("inspection") or {}
+            if not isinstance(inspection, dict) or inspection.get("meshCount", 0) <= 0 or inspection.get("triangleCountEstimate", 0) <= 0:
+                raise ValueError(f"{asset_id}: model glTF inspection did not report meshes and triangles")
+            if not any(str(item.get("path", "")).lower().endswith(".gltf") for item in records):
+                raise ValueError(f"{asset_id}: model package is missing its glTF root")
 
         asset.update({
             "downloadStatus": "acquired-and-sha256-verified",
