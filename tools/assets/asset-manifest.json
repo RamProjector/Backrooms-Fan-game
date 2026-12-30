@@ -154,6 +154,29 @@
       "decision": "later-pack",
       "notes": "Inspect glTF contents, UVs, texture channels, scale and draw-call impact after download.",
       "format": "glTF with API-listed dependencies"
+    },
+    {
+      "id": "ambientcg-wallpaper-001a",
+      "name": "Wallpaper 001 A",
+      "provider": "ambientcg",
+      "providerAssetId": "Wallpaper001A",
+      "downloadUrl": "https://ambientcg.com/get?file=Wallpaper001A_2K-JPG.zip",
+      "sourcePage": "https://ambientcg.com/view?id=Wallpaper001A",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "assetKind": "material",
+      "resolution": "2K JPG",
+      "reportedArchiveSize": "19 MB",
+      "photographyTechnique": "Procedural",
+      "intendedLevels": [
+        "Level 0"
+      ],
+      "intendedUse": "Neutral woodchip wallpaper substrate candidate; tint the albedo to Level 0's sickly mono-yellow rather than treating the neutral source color as canon.",
+      "realismGrade": "B-candidate",
+      "decision": "priority-download",
+      "notes": "The current Level 0 article specifies sickly yellow wallpaper but does not prescribe an exact print. Evaluate fiber scale, tiling and warm-yellow albedo treatment under Level 0 lighting before production approval.",
+      "downloadStatus": "queued-for-acquisition",
+      "productionApproval": "pending-in-engine-visual-scale-and-performance-review"
     }
   ]
 }

@@ -1,0 +1,83 @@
+name: Acquire Level 0 Wallpaper001A
+
+on:
+  push:
+    branches:
+      - assets/acquisition-pipeline
+    paths:
+      - 'tools/assets/wallpaper-download-request.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wallpaper001a-acquisition-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    name: Download, verify, and commit Wallpaper001A 2K maps
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+      - name: Check out requested branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate the requested asset
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          request = json.loads(Path("tools/assets/wallpaper-download-request.json").read_text())
+          if request.get("schemaVersion") != 1:
+              raise SystemExit("Unsupported asset request schema")
+          if request.get("assetId") != "ambientcg-wallpaper-001a":
+              raise SystemExit("Only the reviewed Wallpaper001A request is enabled")
+          if request.get("resolution") != "2K-JPG":
+              raise SystemExit("Unexpected Wallpaper001A resolution")
+          print("Validated Wallpaper001A 2K-JPG request")
+          PY
+      - name: Run all offline acquisition tests
+        run: python -m unittest discover -s tools/assets -p 'test_*.py' -v
+      - name: Acquire and verify Wallpaper001A
+        run: python tools/assets/acquire_wallpaper001a.py
+      - name: Check staged PBR maps and provenance
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("public/assets/level-0/wallpaper001a")
+          metadata = json.loads((root / "asset-metadata.json").read_text())
+          maps = metadata.get("maps", [])
+          if not maps:
+              raise SystemExit("No verified Wallpaper001A PBR maps were staged")
+          if not (root / "ASSET_LICENSES.md").is_file():
+              raise SystemExit("Missing asset license record")
+          for item in maps:
+              path = root / item["file"]
+              if not path.is_file() or path.stat().st_size != item["sizeBytes"]:
+                  raise SystemExit(f"Map missing or size mismatch: {item['file']}")
+          print(f"Verified {len(maps)} Wallpaper001A PBR maps")
+          PY
+      - name: Commit verified Level 0 maps
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/level-0/wallpaper001a/
+          if git diff --cached --quiet; then
+            echo "No new asset files to commit."
+            exit 0
+          fi
+          git commit -m "assets: add verified Level 0 Wallpaper001A PBR maps"
+          git push origin "HEAD:${BRANCH_NAME}"

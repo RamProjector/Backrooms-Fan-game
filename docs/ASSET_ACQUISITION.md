@@ -1,54 +1,57 @@
 # Asset Acquisition Pipeline
 
-## Current asset status
+## Acquired assets
 
-The first external binary asset has been successfully downloaded, verified, and committed to this repository.
+### Carpet 016 — ambientCG (CC0 1.0)
 
-**Carpet 016 — ambientCG, CC0 1.0**
-- Intended use: candidate Level 0 beige carpet surface.
-- Source technique: surface photogrammetry.
-- Reported source dimensions: approximately 1.7 m × 1.7 m.
-- Download package: official 2K JPG archive; 31,205,527 bytes.
-- Archive SHA-256: `a57bceafe6f2e37ed931b02f7310f6df1f7bbef5653cc5811e04f57048bc533f`.
-- Acquisition commit: [`6023caf00827`](https://github.com/RamProjector/Backrooms-Fan-game/commit/6023caf008278f35840c7c46c378a51d6f2e2b8127eff01c5b38490be00cc2ef).
+The first external binary asset is downloaded, SHA-256 verified, and committed under `public/assets/level-0/carpet016/`.
 
-Committed maps under `public/assets/level-0/carpet016/`:
+Included 2K PBR maps:
+- Color
+- Ambient occlusion
+- Displacement
+- OpenGL normal
+- Roughness
 
-| Map | Size |
-|---|---:|
-| `Carpet016_2K-JPG_AmbientOcclusion.jpg` | 2,841,478 bytes |
-| `Carpet016_2K-JPG_Color.jpg` | 4,452,422 bytes |
-| `Carpet016_2K-JPG_Displacement.jpg` | 2,443,288 bytes |
-| `Carpet016_2K-JPG_NormalGL.jpg` | 8,658,884 bytes |
-| `Carpet016_2K-JPG_Roughness.jpg` | 2,492,596 bytes |
+The original archive hash, per-map hashes, download timestamp, source page, and CC0 license are recorded in `asset-metadata.json` and `ASSET_LICENSES.md`.
 
-The set contains base color, ambient occlusion, displacement, OpenGL normal, and roughness maps. The DirectX normal variant was intentionally excluded because the game renderer uses the OpenGL convention.
+**Production approval remains pending** until in-engine scale, tiling, normal orientation, roughness response, displacement strength, memory, and lighting are reviewed.
 
-Per-file SHA-256 checksums, exact source URL, retrieval timestamp, and CC0 license are recorded in `asset-metadata.json` and `ASSET_LICENSES.md` beside the maps.
+## Next Level 0 material candidate
 
-**Approval status:** acquired and integrity-verified, but not yet production-approved. The maps still require in-engine inspection for physical scale, UV tiling, normal-map orientation, roughness response, displacement strength, memory cost, and appearance under Level 0 lighting.
+### Wallpaper 001 A — ambientCG (CC0 1.0)
 
-## Remaining candidates
+The current Level 0 article describes a sickly-yellow wallpaper but does not prescribe an exact printed pattern. Wallpaper 001 A is an ambientCG procedural woodchip wall-covering material with subtle fibrous relief. Its neutral base color is intended to receive a mono-yellow albedo treatment at runtime while retaining normal, roughness, and height information.
+
+- Official page: https://ambientcg.com/view?id=Wallpaper001A
+- Official 2K JPG package: https://ambientcg.com/get?file=Wallpaper001A_2K-JPG.zip
+- License: CC0 1.0 Universal
+- Reported 2K JPG archive: 19 MB
+- Candidate status: queued for download; not yet acquired or production-approved.
+
+The dedicated hosted-runner workflow selects only 2K JPG PBR maps, rejects the DirectX normal variant, calculates SHA-256 per file, records source/licensing, and commits only after verification.
+
+## Remaining comparison candidates
 
 | Candidate | Provider | Intended use | Status |
 |---|---|---|---|
-| Yellow Plaster | Poly Haven | Surface comparison | Evaluation only; not accepted as wallpaper |
-| Beige Wall 002 | Poly Haven | Surface comparison | Evaluation only |
+| Yellow Plaster | Poly Haven | Surface comparison only | Evaluation; not accepted as wallpaper |
+| Beige Wall 002 | Poly Haven | Secondary surface comparison | Evaluation only |
 | Decrepit Wallpaper | Poly Haven | Localized damage comparison | Evaluation only |
 | Modular Industrial Pipes 01 | Poly Haven | Lore-appropriate industrial levels | Not downloaded |
-| Modular Electric Cables | Poly Haven | Lore-appropriate utility/industrial levels | Not downloaded |
+| Modular Electric Cables | Poly Haven | Lore-appropriate industrial levels | Not downloaded |
 
-## Reproducible acquisition
+## Validation
 
-The Carpet016 download request is recorded in `tools/assets/download-request.json`. The dedicated GitHub Actions workflow runs on the repository's SHA-256 Git format, downloads the official ambientCG package, checks ZIP integrity and paths, selects only the intended 2K JPEG maps, calculates SHA-256, writes license provenance, and commits files only after all checks pass.
-
-Offline checks:
+Run from the repository root:
 
 ```bash
 python tools/assets/validate_manifest.py
 python -m unittest discover -s tools/assets -p 'test_*.py' -v
 ```
 
-## Licensing and Git policy
+GitHub Actions runs manifest and acquisition tests. The workflows are configured for this repository's SHA-256 Git object format.
 
-Carpet 016 is distributed under CC0 1.0 Universal. The exact source and license link are preserved beside the binaries. Future assets must be individually reviewed for license, source authenticity, scale, materials, geometry, performance, and lore suitability before commitment.
+## Licensing and approval
+
+All tracked ambientCG assets use CC0 1.0 Universal. A valid license does not by itself establish lore accuracy, physical scale, visual realism, or runtime suitability. Every downloaded material must be inspected in the actual game under the corresponding level lighting before production approval.
