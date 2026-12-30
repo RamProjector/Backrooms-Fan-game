@@ -91,3 +91,27 @@ python tools/assets/verify_acquired_assets.py
 ## License policy
 
 CC0 permits broad reuse, but it does not establish lore accuracy, scale, realism, visual fit, or performance. Preserve source/license records and verify the actual files before accepting any future download.
+
+
+## Level 1 — The Habitable Zone: next asset package
+
+The current Backrooms Wikidot article describes the halls as broad, discolored concrete spaces with occasional structural pillars and a parking-structure/warehouse character. In the Aquila Sector it specifically describes grey walls and flooring, huge concrete pillars, and small ceiling pipes that leak damp water onto the floor. It also separates these halls from tighter, labyrinthine concrete corridors whose geometry is comparatively navigable. Preserve this distinction in level generation: halls use large structural spans and non-Euclidean spatial distortion; corridors use narrow, more stable concrete pathways. Crates are featureless wooden boxes that can appear in halls, may disappear when not watched, and hold resources; make this behavior in the simulation, not by assuming a static crate asset is canon.
+
+Source: https://backrooms-wiki.wikidot.com/level-1
+
+### Modular Pipes — Poly Haven (queued)
+
+- Source: https://polyhaven.com/a/modular_pipes
+- Provider API: `https://api.polyhaven.com/info/modular_pipes` and `https://api.polyhaven.com/files/modular_pipes`.
+- License: CC0 1.0.
+- Official 2K glTF plus API-listed dependencies; acquisition runs in `.github/workflows/download-level1-modular-pipes.yml`.
+- Published source page describes a modular kit with metal and plastic pipe segments, fittings and valves; listed model is approximately 47K triangles and 4.2 m wide at source scale.
+- Intended use is limited to small ceiling-run components appropriate to the article. The kit is not the entire Level 1 architecture, and the model itself does not implement leaking water, puddles, or audio.
+- Status at this commit: acquisition requested, binary files not yet committed. If the official API does not provide a 2K glTF package, the workflow must fail rather than silently fall back to another resolution or format.
+
+### Level 1 surface candidates (not downloaded yet)
+
+- **Concrete Floor Worn 001** — Poly Haven, CC0; a grey worn slab with scratches, chips and stains, tagged for indoor use. Candidate for a Level 1 floor material, but verify tiling and dimensions before approval: https://polyhaven.com/a/concrete_floor_worn_001.
+- **Concrete Wall 008** — Poly Haven, CC0; weathered concrete/plaster with small cracks, chipped plaster, bolt holes and stains. Candidate for wall/pillar surface variation, not the only wall material: https://polyhaven.com/a/concrete_wall_008.
+
+These surfaces remain comparison candidates until their 2K maps are downloaded, hash-verified and tested against sector-specific lighting. Do not use the visibly yellowed Level 0 palette throughout Level 1.

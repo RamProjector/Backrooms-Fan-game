@@ -281,6 +281,30 @@
       "assetDirectory": "public/assets/level-0/mounted_fluorescent_lights",
       "metadataFile": "asset-metadata.json",
       "licenseFile": "ASSET_LICENSES.md"
+    },
+    {
+      "id": "polyhaven-modular-pipes-level1",
+      "name": "Modular Pipes",
+      "provider": "polyhaven",
+      "providerAssetId": "modular_pipes",
+      "sourcePage": "https://polyhaven.com/a/modular_pipes",
+      "apiInfoEndpoint": "https://api.polyhaven.com/info/modular_pipes",
+      "apiFilesEndpoint": "https://api.polyhaven.com/files/modular_pipes",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "model",
+      "resolution": "2K glTF",
+      "reportedTriangles": 47000,
+      "reportedWidth": "approximately 4.2 m kit span; check API dimensions and scene bounds after download",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Halls"
+      ],
+      "intendedUse": "Candidate component kit for the small ceiling pipes described in the Aquila Sector. Use only appropriately scaled and routed elements; avoid treating the entire kit as one monolithic prop.",
+      "realismGrade": "B-candidate",
+      "decision": "priority-download",
+      "downloadStatus": "queued-for-acquisition",
+      "productionApproval": "pending-in-engine-component-scale-routing-material-and-performance-review",
+      "notes": "Acquire official 2K glTF and all API-listed dependencies only. Inspect individual mesh components, material variants, dimensions, pipe diameters, support points, geometry, draw calls and suitability for overhead routing. The Level 1 article describes small ceiling pipes, some leaking damp water; this kit is not the leak/puddle effect."
     }
   ]
 }
