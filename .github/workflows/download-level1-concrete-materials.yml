@@ -26,8 +26,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Configure Git SHA-256 object format
-        run: git config --global init.defaultObjectFormat sha256
+      - name: Configure Git SHA-256 object format and commit identity
+        run: |
+          git config --global init.defaultObjectFormat sha256
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
       - name: Check out requested branch
         uses: actions/checkout@v4
         with:
