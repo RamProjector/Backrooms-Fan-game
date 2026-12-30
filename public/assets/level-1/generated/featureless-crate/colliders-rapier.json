@@ -8,19 +8,24 @@
     "node": "Level1_Featureless_Crate_Body",
     "origin": "bottom_center",
     "shape": "compound",
+    "frame_member_width_m": 0.024,
+    "plywood_panel_thickness_m": 0.012,
+    "base_shell_height_m": 0.036000000000000004,
+    "wall_shell_thickness_m": 0.036000000000000004,
+    "collider_corner_policy": "bottom slab owns the lower rails; front/back upper shells own full width; side shells are trimmed between them",
     "colliders": [
       {
-        "name": "base_panel",
+        "name": "base_floor",
         "shape": "cuboid",
         "center_m": [
           0.0,
-          0.03,
+          0.018000000000000002,
           -0.0
         ],
         "half_extents_m": [
-          0.27599999999999997,
-          0.006,
-          0.201
+          0.3,
+          0.018000000000000002,
+          0.225
         ]
       },
       {
@@ -28,13 +33,13 @@
         "shape": "cuboid",
         "center_m": [
           0.0,
-          0.194,
-          0.213
+          0.212,
+          0.20700000000000002
         ],
         "half_extents_m": [
           0.3,
-          0.194,
-          0.012
+          0.176,
+          0.018000000000000002
         ]
       },
       {
@@ -42,41 +47,41 @@
         "shape": "cuboid",
         "center_m": [
           0.0,
-          0.194,
-          -0.213
+          0.212,
+          -0.20700000000000002
         ],
         "half_extents_m": [
           0.3,
-          0.194,
-          0.012
+          0.176,
+          0.018000000000000002
         ]
       },
       {
         "name": "left_wall",
         "shape": "cuboid",
         "center_m": [
-          -0.288,
-          0.194,
+          -0.282,
+          0.212,
           -0.0
         ],
         "half_extents_m": [
-          0.012,
-          0.194,
-          0.225
+          0.018000000000000002,
+          0.176,
+          0.189
         ]
       },
       {
         "name": "right_wall",
         "shape": "cuboid",
         "center_m": [
-          0.288,
-          0.194,
+          0.282,
+          0.212,
           -0.0
         ],
         "half_extents_m": [
-          0.012,
-          0.194,
-          0.225
+          0.018000000000000002,
+          0.176,
+          0.189
         ]
       }
     ]

@@ -5,9 +5,9 @@
   "assetKind": "original-project-authored-3d-model",
   "source": {
     "repository": "RamProjector/Backrooms-Fan-game",
-    "commit": "f6649a875eb13b9334f7647f4067d6f4fdf0772bc69c18346a4908b1b861940c",
+    "commit": "1faaa4c11ec8fd965520c357b05829521d15301055a4fc4a331a4c1ece489d94",
     "generator": "tools/blender/create_level1_featureless_crate.py",
-    "generatorSha256": "6080dd9c30a2f0f05f977328edfe34432470efcac507825b75bf967eb4fe2383",
+    "generatorSha256": "a07ce1d2413e4ff42c516feeaeb0734c0b9e98364a23f8d293d0614349399edc",
     "blenderVersion": "4.5.17"
   },
   "dimensionsMeters": {
@@ -69,20 +69,23 @@
     "lid_bottom_y_m": 0.3879999937489629,
     "lid_top_y_m": 0.399999993853271,
     "body_lid_contact_error_m": 1.7695128917694092e-08,
-    "glb_sha256": "f2d3492ab7fafe295a734dad6922fce82a309d17687ce65fa5bc159210eace7b",
+    "glb_sha256": "d9f23f3d075f73ede6f4850f9f5009405703bbe6f60923b38d8cfe51cd5c4bc5",
     "colliders": {
-      "sidecar_sha256": "f5823a8b5fe12486b19301a7b39095325e86d38f189510aa8f18dee154c9248c",
+      "sidecar_sha256": "81306ab8d27369ea1582258674712c092713006e2c546ea941890e87c1d46ecb",
       "body_collider_count": 5,
+      "base_shell_height_m": 0.036000000000000004,
+      "wall_shell_thickness_m": 0.036000000000000004,
+      "body_collider_layout": "one bottom assembly plus four non-overlapping upper wall shells",
       "lid_collider_count": 1,
       "body_collider_union_min_m": [
         -0.3,
         0.0,
-        -0.225
+        -0.22500000000000003
       ],
       "body_collider_union_max_m": [
         0.3,
         0.388,
-        0.225
+        0.22500000000000003
       ],
       "lid_half_extents_m": [
         0.29919999999999997,
@@ -95,22 +98,22 @@
     {
       "path": "level1_featureless_crate.glb",
       "sizeBytes": 17068468,
-      "sha256": "f2d3492ab7fafe295a734dad6922fce82a309d17687ce65fa5bc159210eace7b"
+      "sha256": "d9f23f3d075f73ede6f4850f9f5009405703bbe6f60923b38d8cfe51cd5c4bc5"
     },
     {
       "path": "level1_featureless_crate.blend",
-      "sizeBytes": 29918202,
-      "sha256": "d991793b94b9fb7351d1b8a95b5b3dd7a688a3b25cc0d9fb4dafb519f4ac0def"
+      "sizeBytes": 29918665,
+      "sha256": "19efdd04efed3b7b0b9c3018ebf3db070398ed94f0676d4aafd3c214a30b738d"
     },
     {
       "path": "colliders-rapier.json",
-      "sizeBytes": 1928,
-      "sha256": "f5823a8b5fe12486b19301a7b39095325e86d38f189510aa8f18dee154c9248c"
+      "sizeBytes": 2351,
+      "sha256": "81306ab8d27369ea1582258674712c092713006e2c546ea941890e87c1d46ecb"
     },
     {
       "path": "validation-report.json",
-      "sizeBytes": 1750,
-      "sha256": "2c693c0feffabec2a0ec38b0cdaaaa33e7362b0a54c8d71d8196bd926e0aaf85"
+      "sizeBytes": 1974,
+      "sha256": "1ada43e35db901c8d4b9c2cf103f6277bd2a863f7ecfc7f333681119b3e833db"
     }
   ],
   "productionApproval": "pending-in-engine-review",
