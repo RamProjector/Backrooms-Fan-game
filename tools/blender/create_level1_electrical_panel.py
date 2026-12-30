@@ -283,16 +283,16 @@ def make_studio(collection):
         light.rotation_euler = (target - light.location).to_track_quat("-Z", "Y").to_euler()
         move_to_collection(light, collection)
 
-    area("Panel_Key_Softbox", (0.05, -0.90, 1.18), 170, 0.9, (1.0, 0.93, 0.84))
-    area("Panel_Fill_Softbox", (0.95, -0.45, 0.52), 85, 0.8, (0.82, 0.88, 1.0))
-    area("Panel_Rim_Softbox", (-0.7, 0.20, 0.95), 110, 0.75, (1.0, 0.98, 0.92))
+    area("Panel_Key_Softbox", (0.05, -0.90, 1.18), 42, 0.9, (1.0, 0.93, 0.84))
+    area("Panel_Fill_Softbox", (0.95, -0.45, 0.52), 16, 0.8, (0.82, 0.88, 1.0))
+    area("Panel_Rim_Softbox", (-0.7, 0.20, 0.95), 26, 0.75, (1.0, 0.98, 0.92))
 
     world = bpy.data.worlds.new("Electrical_Panel_Studio_World") if not bpy.data.worlds else bpy.data.worlds[0]
     bpy.context.scene.world = world
     world.use_nodes = True
     background = world.node_tree.nodes.get("Background")
     background.inputs["Color"].default_value = (0.18, 0.18, 0.18, 1.0)
-    background.inputs["Strength"].default_value = 0.25
+    background.inputs["Strength"].default_value = 0.10
 
 
 def blender_box_to_gltf_collider(center, size):
@@ -322,16 +322,18 @@ def build_panel():
     preview_collection = bpy.data.collections.new("Preview_Only_Studio_and_Wall")
     scene.collection.children.link(preview_collection)
 
-    paint = make_material("Aged_Grey_Green_Enamel", (0.19, 0.205, 0.19), 0.28, 0.72)
-    interior_metal = make_material("Galvanized_Internal_Steel", (0.31, 0.33, 0.32), 0.62, 0.58)
-    dark_metal = make_material("Dark_Oxidized_Hardware", (0.055, 0.065, 0.062), 0.72, 0.55)
-    plastic = make_material("Matte_Breaker_Polymer", (0.035, 0.043, 0.041), 0.0, 0.78)
-    toggle = make_material("Breaker_Toggle_Polymer", (0.52, 0.54, 0.50), 0.03, 0.62)
-    red_wire = make_material("Insulated_Wire_Red", (0.36, 0.025, 0.016), 0.0, 0.72)
-    blue_wire = make_material("Insulated_Wire_Blue", (0.018, 0.075, 0.19), 0.0, 0.74)
-    black_wire = make_material("Insulated_Wire_Black", (0.012, 0.016, 0.016), 0.0, 0.8)
-    copper = make_material("Dull_Copper_Terminals", (0.26, 0.13, 0.055), 0.78, 0.48)
-    fastener = make_material("Zinc_Plated_Fasteners", (0.32, 0.34, 0.33), 0.82, 0.42)
+    paint = make_material("Aged_Grey_Green_Enamel", (0.095, 0.112, 0.096), 0.24, 0.86)
+    interior_metal = make_material("Dull_Galvanized_Internal_Steel", (0.17, 0.185, 0.17), 0.48, 0.76)
+    dark_metal = make_material("Dark_Oxidized_Hardware", (0.028, 0.034, 0.031), 0.58, 0.82)
+    plastic = make_material("Matte_Breaker_Polymer", (0.022, 0.028, 0.026), 0.0, 0.88)
+    toggle = make_material("Grey_Breaker_Toggle_Polymer", (0.19, 0.205, 0.185), 0.0, 0.84)
+    red_wire = make_material("Insulated_Wire_Red", (0.22, 0.018, 0.012), 0.0, 0.86)
+    blue_wire = make_material("Insulated_Wire_Blue", (0.012, 0.045, 0.11), 0.0, 0.88)
+    black_wire = make_material("Insulated_Wire_Black", (0.008, 0.011, 0.010), 0.0, 0.9)
+    copper = make_material("Dull_Copper_Terminals", (0.16, 0.075, 0.032), 0.68, 0.72)
+    fastener = make_material("Aged_Zinc_Plated_Fasteners", (0.19, 0.205, 0.195), 0.72, 0.68)
+    worn_steel = make_material("Exposed_Steel_Edge_Wear", (0.22, 0.235, 0.22), 0.52, 0.78)
+    gasket = make_material("Door_Seal_Dark_Rubber", (0.018, 0.022, 0.020), 0.0, 0.92)
 
     body_parts = []
     half_w = WIDTH / 2
@@ -441,6 +443,25 @@ def build_panel():
                               (0.0, door_center_y, HEIGHT / 2), paint, asset_collection, 0.002))
     door_parts.append(add_box("Door_Back_Reinforcement", (DOOR_WIDTH - 0.025, 0.003, DOOR_HEIGHT - 0.025),
                               (0.0, -DEPTH + 0.0015, HEIGHT / 2), interior_metal, asset_collection, 0.0008))
+    # Two low-profile stiffening ribs and a narrow perimeter return make the
+    # inside of the door read as folded sheet metal rather than a blank slab.
+    for index, z in enumerate((0.19, 0.43), start=1):
+        door_parts.append(add_box(f"Door_Inner_Stiffening_Rib_{index}",
+                                  (DOOR_WIDTH - 0.055, 0.006, 0.010),
+                                  (0.0, -DEPTH + 0.005, z),
+                                  dark_metal, asset_collection, 0.0012))
+        for x in (-0.17, 0.17):
+            door_parts.append(add_cylinder(f"Door_Rib_Fixing_{index}_{x:+.2f}",
+                                           0.0025, 0.002,
+                                           (x, -DEPTH + 0.001, z),
+                                           fastener, asset_collection, axis="Y", vertices=16))
+    # A narrow dark seal sits behind the door perimeter. It is mainly visible
+    # when the door opens and also makes the closed seam legible.
+    gasket_y = -DEPTH + 0.001
+    door_parts.append(add_box("Door_Inner_Seal_Top", (DOOR_WIDTH - 0.010, 0.0015, 0.004),
+                              (0.0, gasket_y, HEIGHT - 0.018), gasket, asset_collection, 0.0005))
+    door_parts.append(add_box("Door_Inner_Seal_Bottom", (DOOR_WIDTH - 0.010, 0.0015, 0.004),
+                              (0.0, gasket_y, 0.018), gasket, asset_collection, 0.0005))
 
     # Hinge leaves follow the door; the fixed barrels remain on the cabinet.
     for index, z in enumerate(hinge_zs, start=1):
@@ -463,12 +484,27 @@ def build_panel():
                               (latch_x, door_front_y - 0.010, HEIGHT / 2 + 0.002),
                               fastener, asset_collection, 0.001))
 
-    # Restrained fasteners on the blank front panel.
+    # Restrained fasteners and a handful of tiny edge chips on the blank front.
+    # The chips are sparse and localized to exposed corners; they are not a
+    # repeated grunge pattern or decorative stencil.
     for x in (-DOOR_WIDTH / 2 + 0.018, DOOR_WIDTH / 2 - 0.018):
         for z in (0.022, HEIGHT - 0.022):
             door_parts.append(add_cylinder(f"Door_Fastener_{x:+.3f}_{z:.3f}", 0.0038, 0.0025,
                                            (x, door_front_y - 0.002, z),
                                            fastener, asset_collection, axis="Y", vertices=20))
+    edge_chips = [
+        (-0.204, 0.105, 0.014, 0.0015),
+        (-0.204, 0.474, 0.009, 0.0012),
+        (0.205, 0.145, 0.010, 0.0014),
+        (0.205, 0.522, 0.013, 0.0013),
+        (-0.135, 0.012, 0.011, 0.0012),
+        (0.132, HEIGHT - 0.012, 0.009, 0.0011),
+    ]
+    for index, (x, z, width, height) in enumerate(edge_chips, start=1):
+        door_parts.append(add_box(f"Door_Enamel_Chip_{index}",
+                                  (width, 0.0007, height),
+                                  (x, door_front_y - 0.0012, z),
+                                  worn_steel, asset_collection, 0.00015))
 
     door = join_parts(door_parts, "Level1_Electrical_Panel_Door",
                       "Electrical_Panel_Door_Mesh", asset_collection)
@@ -478,6 +514,7 @@ def build_panel():
     door["pivot_axis"] = "local vertical (glTF Y-up)"
     door["lore_reference"] = "https://backrooms-wiki.wikidot.com/level-1"
     door["door_dimensions_m"] = [DOOR_WIDTH, DOOR_HEIGHT, DOOR_THICKNESS]
+    door["surface_detail_note"] = "Sparse edge wear and inner stiffening ribs are proposed art direction."
 
     # Preview-only wall: it is not selected for GLB export.
     add_preview_wall(preview_collection)
@@ -493,7 +530,7 @@ def build_panel():
     scene.render.image_settings.compression = 15
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
-    scene.view_settings.exposure = -0.2
+    scene.view_settings.exposure = -0.9
     scene.render.film_transparent = False
     scene.render.filepath = str(CLOSED_PREVIEW)
 
@@ -548,6 +585,7 @@ def build_panel():
                 }
             ],
             "note": "Door collider is local to the door pivot and must rotate with its rigid body.",
+            "collision_filter": "Disable contacts between this door and its owning cabinet; retain world contacts.",
         },
     }
     COLLIDER_OUTPUT.write_text(json.dumps(panel_collider, indent=2) + "\n", encoding="utf-8")
