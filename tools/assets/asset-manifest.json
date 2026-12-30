@@ -610,12 +610,47 @@
       "intendedUse": "Optional shelving candidate for crates in Level 1 Halls. The source model is tagged clean/modern and may not fit the worn, abandoned Halls atmosphere. Inspect frame finish, plank finish, fasteners, dimensions, shelf spacing, material roughness and scale in the actual game. Reject it if it looks new, commercial or too contemporary. This asset is evaluation-only, not canon-required.",
       "realismGrade": "B-candidate",
       "decision": "evaluation-only",
-      "downloadStatus": "queued-for-acquisition",
+      "downloadStatus": "acquired-and-sha256-verified",
       "assetDirectory": "public/assets/level-1/steel_frame_shelves_01",
       "metadataFile": "asset-metadata.json",
       "licenseFile": "ASSET_LICENSES.md",
       "productionApproval": "pending-in-engine-style-scale-material-lighting-and-performance-review",
-      "notes": "CC0 model by James Ray Cock. Poly Haven lists 2.1m height and ~4K triangles; tagged clean/modern. Optional shelf candidate only; may be rejected after visual review."
+      "notes": "CC0 model by James Ray Cock. Poly Haven lists 2.1m height and ~4K triangles; tagged clean/modern. Optional shelf candidate only; may be rejected after visual review.",
+      "downloadedAtUtc": "2026-12-30T07:50:24.678874+00:00",
+      "downloadedBytes": 5568913,
+      "binaryAssetCommit": "039c38145ac4e1fa3828aa0379bcf180709ddcd41f1dce72301c4ee3ec3e186a",
+      "committedFiles": [
+        {
+          "path": "steel_frame_shelves_01_2k.gltf",
+          "sizeBytes": 2766,
+          "sha256": "42c992b86966deace163e701fb45df82743d42716eefbedb533e550bcc879b6b",
+          "providerMd5": "75cffab01808b3218eef160fe5a64f55"
+        },
+        {
+          "path": "textures/steel_frame_shelves_01_diff_2k.jpg",
+          "sizeBytes": 1679686,
+          "sha256": "f13b689662757c99dce62503fa98baa54d5c8aec1597fce1ab7c5b8d5a77f721",
+          "providerMd5": "fe1269a8e9cdbe3bd7359269c5f56510"
+        },
+        {
+          "path": "textures/steel_frame_shelves_01_nor_gl_2k.jpg",
+          "sizeBytes": 1350248,
+          "sha256": "bb5db1bdc40938b7f949d773ffdf4c7d2d8319b285ab291173676114ddb91c7b",
+          "providerMd5": "120ff0ce33e1c82f08a8810996033472"
+        },
+        {
+          "path": "steel_frame_shelves_01.bin",
+          "sizeBytes": 142312,
+          "sha256": "306d7e72d12a5d3047b8a189f8d0add51075eaf7f51f935286fda4e1c16dd066",
+          "providerMd5": "5728ceb7ff0d9b0b5ba5e7ef970aced9"
+        },
+        {
+          "path": "textures/steel_frame_shelves_01_arm_2k.jpg",
+          "sizeBytes": 2393901,
+          "sha256": "6aeca77df7c022bec768212cba95011ce4fc67555c5e039e22542db171492a4f",
+          "providerMd5": "08fb268ae9d50baac81cd5e90cc89c3e"
+        }
+      ]
     }
   ]
 }
