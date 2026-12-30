@@ -55,25 +55,23 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
     branch_translation = branch_node.get("translation", [])
     if not all(len(value) == 3 for value in (main_translation, tee_translation, branch_translation)):
         raise ValueError("main pipe, T fitting and riser must expose glTF XYZ translations")
-    if any(abs(float(tee_translation[i]) - float(main_translation[i])) > 1e-4 for i in (1, 2)):
-        raise ValueError("T crossbar centerline must match the main horizontal pipe centerline")
-    if abs(float(tee_translation[0]) - 0.4) > 1e-4:
-        raise ValueError("T fitting must remain at the designated main-run junction")
     if (
-        abs(float(branch_translation[0]) - float(tee_translation[0])) > 1e-4
-        or abs(float(branch_translation[2]) - float(tee_translation[2])) > 1e-4
-        or abs(float(branch_translation[1]) - (float(tee_translation[1]) + 0.13)) > 1e-4
+        abs(float(tee_translation[0]) - 0.4) > 1e-4
+        or abs(float(tee_translation[2]) - float(main_translation[2])) > 1e-4
+        or abs(float(tee_translation[1]) - (float(main_translation[1]) + 0.10)) > 1e-4
     ):
-        raise ValueError("vertical riser must start at the 13 cm upper end of the T fitting stem")
-    tee_rotation = tee_node.get("rotation", [0.0, 0.0, 0.0, 1.0])
+        raise ValueError("T fitting barrel must align with the main run using its measured +10 cm source offset")
+    if any(abs(float(branch_translation[i]) - float(tee_translation[i])) > 1e-4 for i in range(3)):
+        raise ValueError("vertical riser must start at the raised T-stem endpoint")
+    tee_rotation = tee_node.get("rotation", [])
     if (
         len(tee_rotation) != 4
-        or abs(float(tee_rotation[0])) > 1e-3
+        or abs(abs(float(tee_rotation[0])) - 1.0) > 1e-3
         or abs(float(tee_rotation[1])) > 1e-3
         or abs(float(tee_rotation[2])) > 1e-3
-        or abs(abs(float(tee_rotation[3])) - 1.0) > 1e-3
+        or abs(float(tee_rotation[3])) > 1e-3
     ):
-        raise ValueError("T fitting must preserve the source upright orientation without rotation")
+        raise ValueError("T fitting must be flipped 180 degrees around its crossbar axis")
     branch_rotation = branch_node.get("rotation", [])
     if (
         len(branch_rotation) != 4
