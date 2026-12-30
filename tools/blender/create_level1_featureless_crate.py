@@ -241,8 +241,8 @@ def build_crate():
 
     # The lid rests directly on the wall tops. A tiny perimeter clearance is
     # provided for a removable fit, rather than suspending it above the body.
-    lid_width = WIDTH + 2 * LID_CLEARANCE
-    lid_depth = DEPTH + 2 * LID_CLEARANCE
+    lid_width = WIDTH - 2 * LID_CLEARANCE
+    lid_depth = DEPTH - 2 * LID_CLEARANCE
     lid_center_z = HEIGHT - BOARD / 2
     lid = create_board(
         "Crate_Lid_Removable",
@@ -258,8 +258,8 @@ def build_crate():
 
     # Add a non-rendering metadata object for the intended simple collider
     # dimensions. Runtime should build its own Rapier collider from metadata.
-    body["collision_shape"] = "box"
-    body["collision_dimensions_m"] = [WIDTH, DEPTH, body_height]
+    body["collision_shape"] = "compound-panels"
+    body["collision_note"] = "Use separate bottom and four wall colliders; do not fill the crate interior with one solid box."
     lid["collision_shape"] = "box"
     lid["collision_dimensions_m"] = [lid_width, lid_depth, BOARD]
 
