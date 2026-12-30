@@ -55,7 +55,10 @@
           "sha256": "90e161ca5512cff21caea08e891f242feb926ec82a0e38f3f176aa49d63ed31a"
         }
       ],
-      "productionApproval": "pending-in-engine-visual-scale-and-performance-review"
+      "productionApproval": "pending-in-engine-visual-scale-and-performance-review",
+      "assetDirectory": "public/assets/level-0/carpet016",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md"
     },
     {
       "id": "polyhaven-yellow-plaster",
@@ -202,7 +205,10 @@
           "sizeBytes": 1604794,
           "sha256": "0ca21e724a0a29c20505e6827fb667ab652db434bb9147399aaf1a1063461318"
         }
-      ]
+      ],
+      "assetDirectory": "public/assets/level-0/wallpaper001a",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md"
     },
     {
       "id": "polyhaven-mounted-fluorescent-lights",
@@ -271,7 +277,10 @@
           "sizeBytes": 772169,
           "sha256": "e64a97826f538b4136bcf37851b85e75d6864c3e3f1cc195bb2b93e200def731"
         }
-      ]
+      ],
+      "assetDirectory": "public/assets/level-0/mounted_fluorescent_lights",
+      "metadataFile": "asset-metadata.json",
+      "licenseFile": "ASSET_LICENSES.md"
     }
   ]
 }

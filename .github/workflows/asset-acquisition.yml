@@ -6,9 +6,11 @@ on:
       - '.github/workflows/asset-acquisition.yml'
       - 'tools/assets/**'
       - 'docs/ASSET_ACQUISITION.md'
+      - 'public/assets/**'
+      - 'README.md'
       - '.gitignore'
   push:
-    branches: [main]
+    branches: [main, assets/acquisition-pipeline]
     paths:
       - '.github/workflows/asset-acquisition.yml'
       - 'tools/assets/**'
@@ -41,5 +43,7 @@ jobs:
           python-version: '3.12'
       - name: Validate asset manifest
         run: python tools/assets/validate_manifest.py
+      - name: Verify acquired binaries, hashes, and provenance
+        run: python tools/assets/verify_acquired_assets.py
       - name: Run manifest tests
         run: python -m unittest discover -s tools/assets -p 'test_*.py' -v

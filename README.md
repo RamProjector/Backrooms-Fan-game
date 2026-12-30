@@ -14,6 +14,7 @@ This GitHub repository is being populated from the prior project workspace in ve
 - **Wallpaper 001 A** is downloaded from ambientCG and committed under `public/assets/level-0/wallpaper001a/`.
 - **Mounted Fluorescent Lights** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-0/mounted_fluorescent_lights/`.
 - All three packages have source/license records and per-file SHA-256 checksums.
+- CI re-hashes every acquired file from the committed repository tree and cross-checks the manifest, metadata, and license records.
 - All assets remain pending in-engine approval for scale, tiling, material response, lighting, geometry, and performance.
 
 See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksums, licenses, and remaining candidates.

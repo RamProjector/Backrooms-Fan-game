@@ -78,6 +78,16 @@ python -m unittest discover -s tools/assets -p 'test_*.py' -v
 
 The hosted fixture workflow passed 9 offline unit tests, verified the glTF dependencies and geometry, checked MD5 and SHA-256 values, wrote CC0 provenance, and committed the 6-file package.
 
+## Post-commit integrity gate
+
+`tools/assets/verify_acquired_assets.py` re-verifies the actual repository files rather than relying only on checks performed immediately after download. For every acquired manifest entry it checks safe relative paths, file existence, file size, SHA-256, matching metadata records, source/license consistency, and the presence of a provenance record. It deliberately leaves production approval pending until each asset is inspected inside the game. The manifest workflow runs this check on relevant pull requests and pushes, including changes to `public/assets/**`.
+
+Run the verifier from the repository root:
+
+```bash
+python tools/assets/verify_acquired_assets.py
+```
+
 ## License policy
 
 CC0 permits broad reuse, but it does not establish lore accuracy, scale, realism, visual fit, or performance. Preserve source/license records and verify the actual files before accepting any future download.
