@@ -725,8 +725,16 @@ def build_crate():
                 obj.data.color = (0.88, 0.92, 1.0)
                 obj.hide_render = False
             elif obj.name == "Studio_Fill_Softbox":
-                obj.data.energy = 52
-                obj.data.color = (0.82, 0.88, 1.0)
+                # Reposition the fill in front of the crate. The earlier
+                # rear-side placement left both vertical faces nearly black
+                # in the concrete-context preview.
+                obj.location = (1.0, -1.35, 0.72)
+                obj.data.energy = 165
+                obj.data.size = 1.25
+                obj.data.color = (0.88, 0.92, 1.0)
+                obj.rotation_euler = (
+                    Vector((0.0, 0.0, 0.18)) - obj.location
+                ).to_track_quat("-Z", "Y").to_euler()
                 obj.hide_render = False
             else:
                 obj.hide_render = True
@@ -734,7 +742,7 @@ def build_crate():
     bpy.ops.object.light_add(type="AREA", location=(0.0, -0.05, 2.15))
     context_light = bpy.context.object
     context_light.name = "Preview_Only_Level1_Overhead_Area_Light"
-    context_light.data.energy = 380
+    context_light.data.energy = 300
     context_light.data.shape = "RECTANGLE"
     context_light.data.size = 0.85
     context_light.data.size_y = 0.16
