@@ -367,16 +367,16 @@ def make_studio_setup(collection):
             old_collection.objects.unlink(obj)
         collection.objects.link(obj)
 
-    area_light("Studio_Key_Softbox", (0.0, -1.05, 1.35), 180, 1.0, (1.0, 0.91, 0.80))
-    area_light("Studio_Fill_Softbox", (1.15, 0.25, 0.78), 55, 0.85, (0.78, 0.86, 1.0))
-    area_light("Studio_Rim_Softbox", (-0.8, 0.75, 1.15), 110, 0.75, (1.0, 0.96, 0.88))
+    area_light("Studio_Key_Softbox", (0.0, -1.25, 0.95), 130, 1.2, (1.0, 0.91, 0.80))
+    area_light("Studio_Fill_Softbox", (1.15, 0.15, 0.75), 85, 1.0, (0.82, 0.88, 1.0))
+    area_light("Studio_Rim_Softbox", (-0.8, 0.75, 1.15), 60, 0.95, (1.0, 0.96, 0.88))
 
     world = bpy.data.worlds.new("Crate_Studio_World") if not bpy.data.worlds else bpy.data.worlds[0]
     bpy.context.scene.world = world
     world.use_nodes = True
     background = world.node_tree.nodes.get("Background")
     background.inputs["Color"].default_value = (0.18, 0.18, 0.18, 1.0)
-    background.inputs["Strength"].default_value = 0.16
+    background.inputs["Strength"].default_value = 0.20
 
 
 def build_crate():
@@ -557,8 +557,8 @@ def build_crate():
     # the crate and tilt it slightly around its own center. This is a static
     # removable-lid presentation, not an animation or a hinge claim.
     lid.location.x = WIDTH / 2 + lid_width / 2 + 0.08
-    lid.location.z += 0.10
-    lid.rotation_euler.y = math.radians(-7)
+    lid.location.z = BOARD / 2
+    lid.rotation_euler = (0.0, 0.0, 0.0)
     scene.camera.location = (1.55, -2.45, 1.72)
     target = Vector((0.22, 0.0, HEIGHT * 0.48))
     scene.camera.rotation_euler = (target - scene.camera.location).to_track_quat("-Z", "Y").to_euler()
