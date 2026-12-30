@@ -62,7 +62,7 @@ def validate_collider_vector(values, label, positive=False):
     return parsed
 
 
-def validate_sidecar(path: Path) -> dict[str, Any]:
+def validate_sidecar(path: Path, cabinet_bounds, door_bounds) -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
     require(data.get("schema_version") == 1, "Unsupported electrical-panel collider schema")
     require(data.get("asset") == "level1_electrical_panel", "Collider sidecar has wrong asset ID")
@@ -83,6 +83,13 @@ def validate_sidecar(path: Path) -> dict[str, Any]:
     cabinet_half = validate_collider_vector(
         cabinet_colliders[0].get("half_extents_m"), "Cabinet half-extents", positive=True
     )
+    cabinet_min = [cabinet_center[i] - cabinet_half[i] for i in range(3)]
+    cabinet_max = [cabinet_center[i] + cabinet_half[i] for i in range(3)]
+    for axis in range(3):
+        require(cabinet_min[axis] <= cabinet_bounds[0][axis] + 1e-4,
+                f"Cabinet collider misses the cabinet mesh minimum on axis {axis}")
+        require(cabinet_max[axis] >= cabinet_bounds[1][axis] - 1e-4,
+                f"Cabinet collider misses the cabinet mesh maximum on axis {axis}")
 
     door = data.get("door", {})
     require(door.get("node") == "Level1_Electrical_Panel_Door",
@@ -96,6 +103,16 @@ def validate_sidecar(path: Path) -> dict[str, Any]:
         door_colliders[0].get("half_extents_m"), "Door half-extents", positive=True
     )
     require(door_center[0] > 0, "Door collider center must be offset from its left hinge pivot")
+    door_min = [door_center[i] - door_half[i] for i in range(3)]
+    door_max = [door_center[i] + door_half[i] for i in range(3)]
+    for axis in range(3):
+        require(door_min[axis] <= door_bounds[0][axis] + 1e-4,
+                f"Door collider misses the door mesh minimum on axis {axis}")
+        require(door_max[axis] >= door_bounds[1][axis] - 1e-4,
+                f"Door collider misses the door mesh maximum on axis {axis}")
+    collision_filter = door.get("collision_filter", "")
+    require("Disable contacts" in collision_filter and "owning cabinet" in collision_filter,
+            "Door collider must document cabinet self-contact filtering")
 
     return {
         "sidecar_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
@@ -103,9 +120,39 @@ def validate_sidecar(path: Path) -> dict[str, Any]:
         "door_collider_count": len(door_colliders),
         "cabinet_center_m": cabinet_center,
         "cabinet_half_extents_m": cabinet_half,
+        "cabinet_mesh_local_bounds_m": {"min": cabinet_bounds[0], "max": cabinet_bounds[1]},
+        "cabinet_collider_bounds_m": {"min": cabinet_min, "max": cabinet_max},
         "door_center_local_m": door_center,
         "door_half_extents_m": door_half,
+        "door_mesh_local_bounds_m": {"min": door_bounds[0], "max": door_bounds[1]},
+        "door_collider_bounds_m": {"min": door_min, "max": door_max},
+        "door_cabinet_self_contact_filter_documented": True,
     }
+
+
+def mesh_local_bounds(document: dict[str, Any], mesh_index: int):
+    meshes = document.get("meshes", [])
+    require(0 <= mesh_index < len(meshes), f"Invalid mesh index {mesh_index}")
+    mins = [float("inf")] * 3
+    maxs = [float("-inf")] * 3
+    accessors = document.get("accessors", [])
+    primitives = meshes[mesh_index].get("primitives", [])
+    require(bool(primitives), f"Mesh {mesh_index} has no primitives")
+    for primitive in primitives:
+        position_index = primitive.get("attributes", {}).get("POSITION")
+        require(position_index is not None and 0 <= position_index < len(accessors),
+                f"Mesh {mesh_index} primitive has no valid POSITION accessor")
+        position = accessors[position_index]
+        pmin = position.get("min")
+        pmax = position.get("max")
+        require(isinstance(pmin, list) and len(pmin) == 3,
+                f"Mesh {mesh_index} POSITION accessor has no minimum bounds")
+        require(isinstance(pmax, list) and len(pmax) == 3,
+                f"Mesh {mesh_index} POSITION accessor has no maximum bounds")
+        for axis in range(3):
+            mins[axis] = min(mins[axis], float(pmin[axis]))
+            maxs[axis] = max(maxs[axis], float(pmax[axis]))
+    return mins, maxs
 
 
 def validate_glb(path: Path, sidecar_path: Path) -> dict[str, Any]:
@@ -165,7 +212,11 @@ def validate_glb(path: Path, sidecar_path: Path) -> dict[str, Any]:
         require(material.get("pbrMetallicRoughness") is not None,
                 f"Material {material.get('name')} has no metallic-roughness PBR block")
 
-    collider_report = validate_sidecar(sidecar_path)
+    cabinet_mesh_index = node_map["Level1_Electrical_Panel_Cabinet"]["mesh"]
+    door_mesh_index = node_map["Level1_Electrical_Panel_Door"]["mesh"]
+    cabinet_bounds = mesh_local_bounds(document, cabinet_mesh_index)
+    door_bounds = mesh_local_bounds(document, door_mesh_index)
+    collider_report = validate_sidecar(sidecar_path, cabinet_bounds, door_bounds)
     return {
         "asset": "Level 1 scratch-authored electrical-panel landmark",
         "mesh_count": len(meshes),
