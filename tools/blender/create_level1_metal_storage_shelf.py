@@ -70,13 +70,13 @@ WALL_TEXTURE_DIR = Path(os.environ.get(
 # The source article does not define these values.
 RACK_WIDTH = 1.40
 RACK_DEPTH = 0.60
-RACK_HEIGHT = 2.10
+RACK_HEIGHT = 2.40
 POST = 0.040
 POST_SKIN = 0.003
 SHELF_THICKNESS = 0.012
 LIP_HEIGHT = 0.018
 LIP_THICKNESS = 0.002
-SHELF_LEVELS = (0.12, 0.72, 1.32, 1.92)
+SHELF_LEVELS = (0.12, 0.70, 1.28, 1.86)
 BEVEL = 0.0012
 EPSILON = 1e-6
 
@@ -338,7 +338,7 @@ def create_rack(collection):
             # A narrow dark inset face sits just proud of the exposed web
             # so it remains visible in the render; it is not a printed marking.
             slot_y = web_y + outward * (POST_SKIN / 2 + 0.00012)
-            for slot_index in range(27):
+            for slot_index in range(31):
                 slot_z = 0.14 + slot_index * 0.070
                 if slot_z > RACK_HEIGHT - 0.08:
                     continue
@@ -548,10 +548,10 @@ def build_collider_sidecar(path: Path):
 
 
 def add_camera_and_lights(scene, collection):
-    bpy.ops.object.camera_add(location=(2.75, -4.4, 2.35))
+    bpy.ops.object.camera_add(location=(2.75, -4.4, 2.75))
     camera = bpy.context.object
     camera.name = "Shelf_Inspection_Camera"
-    direction = Vector((0.0, 0.0, 1.02)) - camera.location
+    direction = Vector((0.0, 0.0, 1.20)) - camera.location
     camera.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
     camera.data.lens = 58
     scene.camera = camera
