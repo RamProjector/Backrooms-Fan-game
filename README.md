@@ -8,28 +8,28 @@ This GitHub repository is being populated from the prior project workspace in ve
 
 ## Current verified work
 
-- A thirteen-entry curated asset manifest and offline validator are tracked under `tools/assets/`.
+- A fourteen-entry curated asset manifest and offline validator are tracked under `tools/assets/`.
 - GitHub Actions validates the manifest and runs acquisition tests.
 - **Carpet 016** is downloaded from ambientCG and committed under `public/assets/level-0/carpet016/`.
 - **Wallpaper 001 A** is downloaded from ambientCG and committed under `public/assets/level-0/wallpaper001a/`.
 - **Mounted Fluorescent Lights** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-0/mounted_fluorescent_lights/`.
 - **Modular Pipes** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-1/modular_pipes/`, as a candidate source kit for the small overhead pipes described in Level 1's Aquila Sector.
 - **Concrete Floor Worn 001** and **Concrete Wall 008** are acquired as distinct Level 1 2K PBR floor/wall candidates; in-engine approval remains pending.
-- All eight acquired packages have source/license records and per-file SHA-256 checksums.
+- All nine acquired packages have source/license records and per-file SHA-256 checksums.
 - CI re-hashes every acquired file from the committed repository tree and cross-checks the manifest, metadata, and license records.
 - All assets remain pending in-engine approval for scale, tiling, material response, lighting, geometry, and performance.
 
 See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksums, licenses, and remaining candidates. See [Level 1 Crate System Specification](docs/LEVEL1_CRATE_SYSTEM_SPEC.md) for the lore boundary and future acceptance tests. See [Blender Asset Pipeline](docs/BLENDER_ASSET_PIPELINE.md) for procedural model authoring and review requirements.
 
-- **Wooden Planks — Level 1 crates** is acquired as a subdued CC0 wood material for future plain, featureless crate geometry. It is not a finished crate model; out-of-sight disappearance and flicker-linked appearance are separate gameplay behaviors.
+- **Plywood — Level 1 crates** is now the primary CC0 surface material for the broad, continuous faces of the crate candidate. The six official 2K PBR maps are SHA-256 verified. **Wooden Planks** remains acquired but is not used on the current crate face model because its visible plank seams made the first prototype look like stacked slats.
 - **Steel Frame Shelves 01** is acquired as an optional CC0 Level 1 shelving candidate; the source is tagged clean/modern, so it remains evaluation-only and may be rejected.
-- A Blender-authored Level 1 crate candidate now has an editable `.blend`, GLB export, closed/open/context renders, and validated Rapier collider metadata. It remains pending in-engine style, lighting, material and interaction review.
+- A Blender-authored Level 1 crate candidate now uses broad inset plywood panels, four corner posts, perimeter rails and a separately removable framed lid. Its GLB, editable `.blend`, renders and Rapier collider sidecar are generated and structurally validated in Blender 4.5.17 LTS. It remains pending in-engine style, lighting, material and interaction review.
 
 ## Blender-authored crate candidate
 
 - `tools/blender/create_level1_featureless_crate.py` builds a lore-constrained Level 1 wooden crate body and separately removable lid.
-- The Blender 4.5.17 LTS workflow generates the GLB, editable .blend source, three inspection renders and a Rapier-ready collider sidecar; CI validates GLB geometry, embedded PBR maps, body-lid contact and collider bounds.
-- Generated files are available as the GitHub Actions artifact `level1-crate-blender-build`; the sidecar describes five body panel cuboids plus a separate lid cuboid in glTF Y-up meters. These are source/build artifacts, not a completed runtime integration or production approval.
+- The Blender 4.5.17 LTS workflow generates the GLB, editable .blend source, three inspection renders and a Rapier-ready collider sidecar; CI validates GLB geometry, embedded plywood PBR maps, body-lid contact and collider bounds.
+- Generated files are available as the GitHub Actions artifact `level1-crate-blender-build`; the sidecar describes one interior base-panel collider, four framed-wall colliders and a separate lid cuboid in glTF Y-up meters. These are source/build artifacts, not a completed runtime integration or production approval.
 - See [Blender Asset Pipeline](docs/BLENDER_ASSET_PIPELINE.md) for dimensions, material review, collision metadata and acceptance criteria.
 
 ## Blender-authored Level 1 electrical-panel landmark
