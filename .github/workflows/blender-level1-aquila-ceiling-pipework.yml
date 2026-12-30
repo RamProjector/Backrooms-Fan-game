@@ -150,7 +150,7 @@ jobs:
                   raise SystemExit(f'Missing Poly Haven inspection render: {path}')
               with path.open('rb') as stream: header = stream.read(24)
               if header[:8] != b'\\x89PNG\\r\\n\\x1a\\n':
-                  raise SystemExit(f'Invalid Poly Haven preview PNG: {path.name}')
+              if header[:8] != b'\x89PNG\r\n\x1a\n':
               width, height = struct.unpack('>II', header[16:24])
               if width < 1200 or height < 900:
                   raise SystemExit(f'Poly Haven preview too small: {path.name} {width}x{height}')
@@ -160,8 +160,8 @@ jobs:
       - name: Validate Poly Haven source-kit model and PBR payload
         run: |
           python tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py \\
-            --input artifacts/level1_aquila_ceiling_pipework_polyhaven.glb \\
-            --colliders artifacts/level1_aquila_ceiling_pipework_polyhaven_colliders.json \\
+            --input artifacts/level1_aquila_ceiling_pipework_polyhaven.glb \
+            --colliders artifacts/level1_aquila_ceiling_pipework_polyhaven_colliders.json \
             --report artifacts/level1_aquila_ceiling_pipework_polyhaven_validation.json
 
       - name: Upload reproducible Blender build outputs
