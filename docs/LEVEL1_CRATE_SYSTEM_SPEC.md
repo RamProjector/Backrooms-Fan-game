@@ -21,19 +21,23 @@ These are the lore constraints. The article does not specify exact crate dimensi
 
 ## 2. Visual asset boundary
 
-The acquired Poly Haven Wooden Planks texture is a **material candidate only**:
+The current authored crate candidate uses a **broad plywood panel** material with restrained perimeter framing:
 
-- Repository path: public/assets/level-1/wooden_planks/
-- License: CC0 1.0.
-- Format: 2K JPG PBR maps.
-- Files: AO, ARM, diffuse, displacement, OpenGL normal, and roughness.
-- Binary commit: df2fa36eaab7ed38499d187bc56d4270350b32944d56bdfe7f053aa5f740a7dc.
-- Per-file sizes, provider MD5 values, source URLs and SHA-256 digests are in asset-metadata.json.
+- Primary material: Poly Haven Plywood (CC0 1.0).
+- Repository path: public/assets/level-1/plywood/.
+- Format: six official 2K JPG PBR maps (AO, ARM, diffuse, displacement, OpenGL normal and roughness).
+- Source: https://polyhaven.com/a/plywood; creator Rob Tuytel.
+- Nominal source tile: 0.5 m × 0.5 m.
+- Acquired package: 19,466,861 bytes; binary commit a83cc5a6e694679c5d7f9a189c318eef6fcaef667bddb0965dd9061215f0dce1.
+- Per-file SHA-256, provider MD5, byte counts and URLs are stored in asset-metadata.json and the asset manifest.
 
-The material is not a finished crate mesh. Build the initial prop from simple, reusable box geometry and restrained wood surfaces. Keep it visually plain: no rope handles, brass corners, padlocks, labels, stencils, logos, manufacturer marks, decorative trim or ornate hardware. Do not use military or antique crate models as a shortcut.
+The earlier Poly Haven Wooden Planks material is also acquired at public/assets/level-1/wooden_planks/, CC0 1.0, but it is not used on the current crate faces: its strong visible plank seams made the first model read as stacked slats. Keep it as an unused candidate unless a later review establishes a suitable use.
 
-Production approval remains pending until the material is inspected in the actual Level 1 lighting, with real UV scale, material response, memory use and draw calls.
+The current model is an art-direction interpretation of the Wikidot reference image: broad recessed plywood faces, four simple corner posts, top/bottom perimeter rails and a separately removable framed lid. The article does not define exact dimensions, materials, joinery or lid construction. The static asset remains unmarked. The reference image's collector-applied labels and markings are not intrinsic crate details and must not be baked into the base model.
 
+Keep it visually plain: no rope handles, locks, logos, manufacturer marks, red numbers, labels, decorative metal corners or ornate fittings. Appearance/disappearance, contents, opening interaction, resource generation and out-of-sight behavior remain separate gameplay systems.
+
+Production approval remains pending until the material and geometry are inspected in actual Level 1 lighting, with correct physical UV scale, material response, memory use, collider behavior and draw calls.
 ## 3. Proposed implementation architecture
 
 The following are implementation choices, not additional canon claims:
@@ -41,7 +45,7 @@ The following are implementation choices, not additional canon claims:
 | System | Responsibility |
 |---|---|
 | CrateDefinition | Serializable dimensions, material reference, lid style, contents seed and stable ID. Keep dimensions configurable because canon gives no fixed size. |
-| CrateGeometryFactory | Creates the plain box from reusable boards/panels, with simple interior volume and minimal geometry. |
+| CrateGeometryFactory | Creates broad plywood faces, a simple perimeter frame/corner-post system, an interior volume and a separately removable lid with minimal reusable geometry. |
 | CratePlacementService | Validates shelf/floor anchors, clearance, collision and accessible interaction space. |
 | CrateSpawnDirector | Schedules rare Halls-only appearances; can use behind-player placement or a Flickering event as triggers. |
 | CrateObservationTracker | Tracks whether the player is looking at a crate and whether it is visually observable. |
