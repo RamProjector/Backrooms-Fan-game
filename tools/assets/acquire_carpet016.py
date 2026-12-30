@@ -36,8 +36,8 @@ def is_carpet016_2k_map(name: str) -> bool:
     base = path.name.lower()
     return (
         path.suffix.lower() in {".jpg", ".jpeg"}
-        and base.startswith("carpet016_2k_")
-        and not base.endswith("_preview.jpg")
+        and base.startswith("carpet016_2k-jpg_")
+        and not base.endswith("_preview.jpg")\n        and not base.endswith("_normaldx.jpg")
     )
 
 

@@ -13,16 +13,16 @@ import acquire_carpet016 as acquirer
 
 class Carpet016AcquisitionTests(unittest.TestCase):
     def test_safe_member_paths(self):
-        self.assertTrue(acquirer.is_safe_member("Carpet016_2K_Color.jpg"))
+        self.assertTrue(acquirer.is_safe_member("Carpet016_2K-JPG_Color.jpg"))
         self.assertFalse(acquirer.is_safe_member("../escape.jpg"))
         self.assertFalse(acquirer.is_safe_member("/absolute.jpg"))
 
     def test_only_expected_2k_jpegs_selected(self):
-        self.assertTrue(acquirer.is_carpet016_2k_map("Carpet016_2K_Color.jpg"))
-        self.assertTrue(acquirer.is_carpet016_2k_map("folder/Carpet016_2K_NormalGL.jpeg"))
-        self.assertFalse(acquirer.is_carpet016_2k_map("Carpet016_1K_Color.jpg"))
-        self.assertFalse(acquirer.is_carpet016_2k_map("other_2K_Color.jpg"))
-        self.assertFalse(acquirer.is_carpet016_2k_map("Carpet016_2K_Color.png"))
+        self.assertTrue(acquirer.is_carpet016_2k_map("Carpet016_2K-JPG_Color.jpg"))
+        self.assertTrue(acquirer.is_carpet016_2k_map("folder/Carpet016_2K-JPG_NormalGL.jpeg"))
+        self.assertFalse(acquirer.is_carpet016_2k_map("Carpet016_1K-JPG_Color.jpg"))
+        self.assertFalse(acquirer.is_carpet016_2k_map("Other_2K-JPG_Color.jpg"))
+        self.assertFalse(acquirer.is_carpet016_2k_map("Carpet016_2K-JPG_Color.png"))\n        self.assertFalse(acquirer.is_carpet016_2k_map("Carpet016_2K-JPG_NormalDX.jpg"))
 
     def test_archive_extraction_writes_maps_and_hash_metadata(self):
         jpeg = b"\xff\xd8\xff" + b"mock-jpeg-bytes"
