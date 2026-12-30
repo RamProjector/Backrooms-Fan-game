@@ -18,6 +18,9 @@ on:
       - 'tools/blender/create_level1_aquila_ceiling_pipework.py'
       - 'tools/blender/validate_level1_aquila_ceiling_pipework.py'
       - 'tools/blender/test_level1_aquila_pipework_validator.py'
+      - 'tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py'
+      - 'tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py'
+      - 'tools/blender/test_level1_aquila_polyhaven_validator.py'
       - 'docs/LEVEL1_AQUILA_CEILING_PIPEWORK_SPEC.md'
       - 'public/assets/level-1/generated/aquila-ceiling-pipework/**'
 
