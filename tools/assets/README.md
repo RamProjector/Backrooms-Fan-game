@@ -11,12 +11,21 @@ python tools/assets/validate_manifest.py
 python -m unittest discover -s tools/assets -p 'test_*.py' -v
 ```
 
-The validator is offline. It checks unique IDs, provider and asset categories, decision states, HTTPS source and license URLs, and guards against assigning the industrial model candidates to Level 0.
+## Acquire Carpet016
 
-## Download toolkit
+The reviewed first binary-asset request is recorded in `download-request.json`. Pushing a change to that request file on `assets/acquisition-pipeline` triggers `.github/workflows/download-level0-carpet.yml`.
 
-The standalone downloader and its seven provider/verification tests are available separately here: [Backrooms asset acquisition kit](sandbox:/mnt/data/backrooms-asset-acquisition-kit.zip). Extract it and follow its README to acquire real files in a network-enabled environment.
+The workflow:
+1. validates the exact asset ID and resolution;
+2. runs offline unit tests;
+3. downloads the official ambientCG package on a hosted runner;
+4. verifies ZIP CRCs, safe member paths, JPEG signatures, and file hashes;
+5. stages only the Carpet016 2K JPEG maps;
+6. writes `asset-metadata.json` and `ASSET_LICENSES.md`;
+7. commits the verified maps to this same branch.
+
+The workflow uses the explicit CC0 record from the asset manifest. It does not fetch third-party models or silently add unrelated assets.
 
 ## Binary asset policy
 
-No texture or model binaries are currently committed. A candidate is not an acquired asset. Commit only files actually downloaded from official provider endpoints and verified for archive integrity, checksums, licensing, geometry, scale, material maps, and intended level suitability.
+An asset is not acquired until actual files, hashes, provider provenance, license, and validation evidence are present in the repository. A successful download does not mean the material has passed in-engine visual or scale approval.

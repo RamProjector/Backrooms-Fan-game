@@ -2,9 +2,7 @@
 
 ## Current state
 
-The curated manifest and offline validator are tracked in this repository. The standalone downloader package is supplied separately as a downloadable toolkit. No texture or model binaries are committed.
-
-The manifest contains one priority Level 0 carpet candidate, three comparison wall materials, and two industrial models reserved for levels where the lore supports them. A CC0 license does not automatically mean an asset is lore-accurate, sufficiently realistic, correctly scaled, or performant.
+The repository tracks a curated six-asset manifest, offline schema validation, and automated tests. The first binary request is Carpet016 2K-JPG from ambientCG, intended as a candidate for Level 0 flooring.
 
 ## Candidates
 
@@ -17,6 +15,21 @@ The manifest contains one priority Level 0 carpet candidate, three comparison wa
 | Modular Industrial Pipes 01 | Poly Haven | Lore-appropriate industrial levels | Later pack |
 | Modular Electric Cables | Poly Haven | Lore-appropriate utility/industrial levels | Later pack |
 
+## Carpet016 acquisition
+
+The request is defined in `tools/assets/download-request.json`. A push touching that request on `assets/acquisition-pipeline` triggers the dedicated hosted-runner workflow.
+
+The acquisition code:
+- downloads only from the asset URL recorded in the reviewed manifest;
+- enforces a download size cap and HTTPS;
+- verifies ZIP CRCs, rejects path traversal and symbolic links, and caps expanded size;
+- selects only 2K Carpet016 JPEG PBR maps;
+- verifies JPEG signatures and computes SHA-256 for every staged file;
+- writes source, CC0 license, retrieval time, archive hash, and per-map hashes;
+- commits the maps only after verification succeeds.
+
+After commit, the asset still requires engine-side inspection for physical scale, UV tiling, roughness response, normal-map orientation, memory use, and lighting compatibility before it is marked production-approved.
+
 ## Offline validation
 
 Run from the repository root:
@@ -26,21 +39,12 @@ python tools/assets/validate_manifest.py
 python -m unittest discover -s tools/assets -p 'test_*.py' -v
 ```
 
-GitHub Actions runs these checks on relevant pull requests and pushes to `main`.
+GitHub Actions runs these tests on relevant pull requests and pushes to `main`.
 
-## Acquisition rules
+## Later acquisition
 
-- ambientCG material downloads use its official ZIP endpoint.
-- Poly Haven material maps are downloaded individually through its official API. Models are acquired as glTF plus API-listed dependencies; do not assume a generic ZIP download exists for Poly Haven models.
-- The separate downloader verifies provider MD5 values when present and computes SHA-256 for acquired files.
-- ZIP extraction rejects path traversal and symbolic links and applies an expanded-size limit.
-- Raw downloads should be stored in a separate asset library, outside the client-served `public/` directory.
-- Every download must be followed by visual and technical inspection before acceptance into a game level.
+Poly Haven material maps are obtained individually through its official API. Models are obtained as glTF plus API-listed dependencies; a generic ZIP download must not be assumed. The existing manifest reserves pipes and electric cables for level-specific review.
 
 ## Binary asset status
 
-No texture or model binaries are included. Actual downloads were not verified in this environment because provider DNS resolution failed. Do not mark assets as acquired until the files, checksums, maps, dimensions, formats, and licenses are recorded.
-
-## Git policy
-
-Commit only assets that are actually downloaded and verified. For larger files, assess Git LFS storage and bandwidth limits first. Do not commit temporary `.part` files, raw unreviewed archives, caches, or bulk collections.
+No external binary asset is marked acquired until its files, checksums, source, license, and validation evidence exist in Git. CC0 status alone does not prove lore accuracy, realism, correct scale, or performance.
