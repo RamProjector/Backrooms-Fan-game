@@ -807,6 +807,47 @@
         }
       ],
       "notes": "Generated from project-authored Blender geometry and structurally validated by Blender 4.5.17 CI. The current renders read as a clean structural prototype rather than a photoreal final asset; retain as an evaluation candidate until material/weathering work and in-engine visual, scale, lighting and performance review are complete. The Level 1 lore mentions small overhead pipes that can leak damp water but does not canonically specify this route, dimensions, supports or fittings."
+    },
+    {
+      "id": "polyhaven-level1-aquila-pipework-assembly",
+      "name": "Aquila Sector Ceiling Pipework — sourced component assembly",
+      "provider": "polyhaven",
+      "providerAssetId": "modular_pipes",
+      "sourcePage": "https://polyhaven.com/a/modular_pipes",
+      "license": "CC0 1.0 for source modular pipe geometry and PBR maps; the project-authored assembly, supports and integration code have no separately declared repository-wide redistribution license.",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "model",
+      "resolution": "2K glTF source kit",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Aquila Sector"
+      ],
+      "intendedUse": "Evaluation candidate assembling selected small-diameter weathered metal pipe sections and fittings from the existing Poly Haven kit. Keep scoped to lore-appropriate Aquila-like areas.",
+      "realismGrade": "B-candidate",
+      "decision": "evaluation-only",
+      "downloadStatus": "source-kit-assembly-pending-ci-validation",
+      "sourceAssetDirectory": "public/assets/level-1/modular_pipes",
+      "sourceAuthor": "Kuutti Siitonen",
+      "sourceLicense": "CC0 1.0",
+      "assemblyScript": "tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py",
+      "validatorScript": "tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py",
+      "intendedOutputDirectory": "public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven",
+      "sourceComponents": [
+        "pipe_thin_200cm_metal",
+        "pipe_thin_100cm_metal",
+        "pipe_thin_60cm_metal",
+        "pipe_thin_40cm_metal",
+        "pipe_thin_20cm_metal",
+        "pipe_thin_10cm_metal",
+        "pipe_thin_junction_t_metal",
+        "pipe_thin_support_metal"
+      ],
+      "sourceTextureMaps": [
+        "metal diffuse",
+        "OpenGL normal",
+        "packed ambient-occlusion/roughness/metallic"
+      ],
+      "productionApproval": "pending-Blender-build-visual-review-scale-routing-and-in-engine-integration",
+      "notes": "The Wikidot describes small ceiling pipes in the Aquila Sector but does not prescribe this assembly's exact route, material, diameter, fittings or support spacing. This record is a planned/evaluation source-kit assembly, not evidence that the derived GLB has already built successfully. The leak anchor is intended to remain disabled and is not a water simulation."
     }
   ]
 }
