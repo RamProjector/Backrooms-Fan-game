@@ -71,6 +71,9 @@ jobs:
             --background --factory-startup \
             --python tools/blender/create_level1_featureless_crate.py
 
+      - name: Compile Blender authoring and GLB validation scripts
+        run: python -m py_compile tools/blender/create_level1_featureless_crate.py tools/blender/validate_crate_glb.py
+
       - name: Validate generated artifacts
         run: |
           python - <<'PY'
@@ -130,6 +133,12 @@ jobs:
               "context_preview_dimensions": [context_width, context_height],
           }, indent=2))
           PY
+
+      - name: Validate GLB scene graph, meshes, PBR textures and lid contact
+        run: |
+          python tools/blender/validate_crate_glb.py \
+            --input artifacts/level1_featureless_crate.glb \
+            --report artifacts/level1_crate_glb_validation.json
 
       - name: Upload Blender build artifacts for visual inspection
         uses: actions/upload-artifact@v4
