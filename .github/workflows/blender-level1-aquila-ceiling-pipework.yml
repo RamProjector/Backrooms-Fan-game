@@ -6,6 +6,9 @@ on:
       - 'tools/blender/create_level1_aquila_ceiling_pipework.py'
       - 'tools/blender/validate_level1_aquila_ceiling_pipework.py'
       - 'tools/blender/test_level1_aquila_pipework_validator.py'
+      - 'tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py'
+      - 'tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py'
+      - 'tools/blender/test_level1_aquila_polyhaven_validator.py'
       - 'docs/LEVEL1_AQUILA_CEILING_PIPEWORK_SPEC.md'
       - 'public/assets/level-1/generated/aquila-ceiling-pipework/**'
   push:
@@ -49,10 +52,15 @@ jobs:
           python -m py_compile \
             tools/blender/create_level1_aquila_ceiling_pipework.py \
             tools/blender/validate_level1_aquila_ceiling_pipework.py \
-            tools/blender/test_level1_aquila_pipework_validator.py
+            tools/blender/test_level1_aquila_pipework_validator.py \
+            tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py \
+            tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py \
+            tools/blender/test_level1_aquila_polyhaven_validator.py
 
       - name: Run offline GLB and collider contract tests
-        run: python -m unittest discover -s tools/blender -p 'test_level1_aquila_pipework_validator.py' -v
+        run: |
+          python -m unittest discover -s tools/blender -p 'test_level1_aquila_pipework_validator.py' -v
+          python -m unittest discover -s tools/blender -p 'test_level1_aquila_polyhaven_validator.py' -v
 
       - name: Validate the committed candidate binary
         run: |
@@ -91,6 +99,15 @@ jobs:
             --background --factory-startup \
             --python tools/blender/create_level1_aquila_ceiling_pipework.py
 
+      - name: Generate Poly Haven source-kit assembly variant
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          BLENDER_USER_CONFIG: /tmp/blender-user-config
+        run: |
+          xvfb-run -a /opt/blender/blender \
+            --background --factory-startup \
+            --python tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py
+
       - name: Validate freshly generated model, colliders and previews
         run: |
           set -euo pipefail
@@ -123,8 +140,26 @@ jobs:
               width, height = struct.unpack('>II', header[16:24])
               if width < 1200 or height < 900:
                   raise SystemExit(f'Inspection render too small: {name} {width}x{height}')
-          print('Fresh Blender build, GLB, collider sidecar and inspection renders passed.')
+          poly = Path('artifacts/level1_aquila_ceiling_pipework_polyhaven_preview.png')
+          detail = Path('artifacts/level1_aquila_ceiling_pipework_polyhaven_detail.png')
+          for path in (poly, detail):
+              if not path.is_file() or path.stat().st_size == 0:
+                  raise SystemExit(f'Missing Poly Haven inspection render: {path}')
+              with path.open('rb') as stream: header = stream.read(24)
+              if header[:8] != b'\\x89PNG\\r\\n\\x1a\\n':
+                  raise SystemExit(f'Invalid Poly Haven preview PNG: {path.name}')
+              width, height = struct.unpack('>II', header[16:24])
+              if width < 1200 or height < 900:
+                  raise SystemExit(f'Poly Haven preview too small: {path.name} {width}x{height}')
+          print('Fresh Blender build, both GLBs, collider sidecars and inspection renders passed.')
           PY
+
+      - name: Validate Poly Haven source-kit model and PBR payload
+        run: |
+          python tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py \\
+            --input artifacts/level1_aquila_ceiling_pipework_polyhaven.glb \\
+            --colliders artifacts/level1_aquila_ceiling_pipework_polyhaven_colliders.json \\
+            --report artifacts/level1_aquila_ceiling_pipework_polyhaven_validation.json
 
       - name: Upload reproducible Blender build outputs
         if: always()
