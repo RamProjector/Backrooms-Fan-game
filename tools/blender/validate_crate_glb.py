@@ -142,6 +142,67 @@ def validate_collider_sidecar(
         require(abs(body_union_max[axis] - expected_body_max[axis]) < 1e-4,
                 f"Body collider union maximum differs from render mesh on axis {axis}")
 
+    # Verify the five compound boxes match the plywood-frame construction,
+    # not merely the body's overall bounding box. A union-only test could pass
+    # while leaving the recessed plywood panels without collision coverage.
+    frame_width = float(body.get("frame_member_width_m", 0.0))
+    panel_thickness = float(body.get("plywood_panel_thickness_m", 0.0))
+    wall_thickness = float(body.get("wall_shell_thickness_m", 0.0))
+    require(frame_width > 0 and panel_thickness > 0,
+            "Collider sidecar must provide frame and plywood thickness metadata")
+    require(abs(wall_thickness - (frame_width + panel_thickness)) < 1e-6,
+            "Wall collider thickness must cover the frame member plus plywood panel")
+
+    body_width = expected_body_max[0] - expected_body_min[0]
+    body_height = expected_body_max[1] - expected_body_min[1]
+    body_depth = expected_body_max[2] - expected_body_min[2]
+    center_x = (expected_body_min[0] + expected_body_max[0]) / 2
+    center_z = (expected_body_min[2] + expected_body_max[2]) / 2
+    base_center_y = expected_body_min[1] + frame_width + panel_thickness / 2
+    expected_panels = {
+        "base_panel": (
+            [center_x, base_center_y, center_z],
+            [
+                (body_width - 2 * frame_width) / 2,
+                panel_thickness / 2,
+                (body_depth - 2 * frame_width) / 2,
+            ],
+        ),
+        "front_wall": (
+            [center_x, expected_body_min[1] + body_height / 2,
+             expected_body_max[2] - wall_thickness / 2],
+            [body_width / 2, body_height / 2, wall_thickness / 2],
+        ),
+        "back_wall": (
+            [center_x, expected_body_min[1] + body_height / 2,
+             expected_body_min[2] + wall_thickness / 2],
+            [body_width / 2, body_height / 2, wall_thickness / 2],
+        ),
+        "left_wall": (
+            [expected_body_min[0] + wall_thickness / 2,
+             expected_body_min[1] + body_height / 2, center_z],
+            [wall_thickness / 2, body_height / 2,
+             max(0.0, body_depth - 2 * wall_thickness) / 2],
+        ),
+        "right_wall": (
+            [expected_body_max[0] - wall_thickness / 2,
+             expected_body_min[1] + body_height / 2, center_z],
+            [wall_thickness / 2, body_height / 2,
+             max(0.0, body_depth - 2 * wall_thickness) / 2],
+        ),
+    }
+    by_name = {item.get("name"): item for item in body_colliders}
+    for name, (expected_center, expected_half) in expected_panels.items():
+        collider = by_name[name]
+        actual_center = [float(value) for value in collider["center_m"]]
+        actual_half = [float(value) for value in collider["half_extents_m"]]
+        require(all(abs(a - b) < 1e-4 for a, b in zip(actual_center, expected_center)),
+                f"{name} center does not match its framed-wall layout")
+        require(all(abs(a - b) < 1e-4 for a, b in zip(actual_half, expected_half)),
+                f"{name} half-extents do not cover the corresponding frame and plywood panel")
+    require(body_depth > 2 * wall_thickness,
+            "Crate depth is insufficient for non-overlapping side-wall colliders")
+
     lid = data.get("lid", {})
     require(lid.get("node") == "Crate_Lid_Removable", "Lid collider node does not match GLB")
     require(lid.get("origin") == "lid_center", "Lid collider origin must be lid_center")
@@ -173,6 +234,8 @@ def validate_collider_sidecar(
     return {
         "sidecar_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "body_collider_count": len(body_colliders),
+        "wall_shell_thickness_m": wall_thickness,
+        "body_collider_layout": "five frame-and-panel colliders; side shells trimmed between front/back shells",
         "lid_collider_count": len(lid_colliders),
         "body_collider_union_min_m": body_union_min,
         "body_collider_union_max_m": body_union_max,
