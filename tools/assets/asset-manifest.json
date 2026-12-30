@@ -651,6 +651,37 @@
           "providerMd5": "08fb268ae9d50baac81cd5e90cc89c3e"
         }
       ]
+    },
+    {
+      "id": "polyhaven-level1-crate-plywood",
+      "name": "Plywood",
+      "provider": "polyhaven",
+      "providerAssetId": "plywood",
+      "sourcePage": "https://polyhaven.com/a/plywood",
+      "apiInfoEndpoint": "https://api.polyhaven.com/info/plywood",
+      "apiFilesEndpoint": "https://api.polyhaven.com/files/plywood",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "material",
+      "resolution": "2K JPG PBR maps",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Halls - Crates"
+      ],
+      "intendedUse": "Primary continuous plywood surface candidate for broad, plain crate faces and a fitted lid. Pair it with restrained wood perimeter rails/corner battens based on the Wikidot crate reference. The texture is a material candidate, not a finished crate model.",
+      "realismGrade": "B-candidate",
+      "decision": "priority-download",
+      "downloadStatus": "not-yet-acquired",
+      "assetDirectory": "public/assets/level-1/plywood",
+      "requiredMaps": [
+        "ao",
+        "arm",
+        "diff",
+        "disp",
+        "nor_gl",
+        "rough"
+      ],
+      "productionApproval": "pending-in-engine-crate-geometry-grain-scale-lighting-material-response-and-performance-review",
+      "notes": "Poly Haven describes this CC0 plywood material as smooth, even, continuous linear grain, a low-sheen raw wood surface, nominal 0.5 m width, 2K option 41 px/cm; author Rob Tuytel. Select it to avoid the repeated horizontal plank seams in the first crate prototype. Verify actual map response and UV scale in Blender and Three.js before production approval."
     }
   ]
 }
