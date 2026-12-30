@@ -24,6 +24,7 @@ import os
 from pathlib import Path
 
 import bpy
+import numpy as np
 from mathutils import Vector
 
 
@@ -76,7 +77,6 @@ def load_image(path: Path | None, color_space: str):
         return None
     image = bpy.data.images.load(str(path), check_existing=True)
     image.colorspace_settings.name = color_space
-    image.pack()
     return image
 
 
@@ -104,14 +104,27 @@ def make_wood_material():
     normal = load_image(find_map("nor_gl"), "Non-Color")
     rough = load_image(find_map("rough"), "Non-Color")
 
+    # Bake the albedo tint into the image pixels. A Hue/Saturation shader
+    # node is not reliably represented by glTF, so leaving the correction in
+    # the node graph would make the game asset brighter than the Blender view.
+    albedo_multiplier = np.array((0.50, 0.42, 0.32), dtype=np.float32)
     if color:
-        node = image_node(nodes, color, "Wood_Color_2K")
-        correction = nodes.new("ShaderNodeHueSaturation")
-        correction.name = "Muted_Aged_Wood_Color"
-        correction.inputs["Saturation"].default_value = 0.78
-        correction.inputs["Value"].default_value = 0.52
-        links.new(node.outputs["Color"], correction.inputs["Color"])
-        links.new(correction.outputs["Color"], shader.inputs["Base Color"])
+        pixels = np.empty(len(color.pixels), dtype=np.float32)
+        color.pixels.foreach_get(pixels)
+        rgba = pixels.reshape((-1, 4))
+        rgba[:, :3] *= albedo_multiplier
+        np.clip(rgba[:, :3], 0.0, 1.0, out=rgba[:, :3])
+        color.pixels.foreach_set(pixels)
+        color.update()
+        color.pack()
+        node = image_node(nodes, color, "Wood_Color_Tinted_For_glTF")
+        links.new(node.outputs["Color"], shader.inputs["Base Color"])
+    else:
+        shader.inputs["Base Color"].default_value = (0.24, 0.15, 0.08, 1.0)
+
+    for image in (arm, normal, rough):
+        if image:
+            image.pack()
 
     if arm:
         node = image_node(nodes, arm, "Wood_ARM_2K")
@@ -139,6 +152,8 @@ def make_wood_material():
 
     material["source_material"] = "Poly Haven Wooden Planks (CC0)"
     material["texture_directory"] = str(TEXTURE_DIR)
+    material["albedo_multiplier_linear"] = [float(v) for v in albedo_multiplier]
+    material["albedo_correction_baked_for_gltf"] = True
     material["authoring_note"] = (
         "Inspect grain scale, color and normal strength in Level 1 lighting. "
         "This is a source material candidate, not a complete crate asset."
@@ -359,6 +374,7 @@ def build_crate():
         collection,
     )
     set_origin_at_world_point(lid, (0, 0, lid_center_z))
+    lid.data.name = "Crate_Lid_Mesh"
     lid["interaction_role"] = "independent removable lid; no hinge or hardware"
     lid["lore_reference"] = "https://backrooms-wiki.wikidot.com/level-1"
     lid["lid_clearance_per_side_m"] = LID_CLEARANCE
