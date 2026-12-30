@@ -583,6 +583,8 @@ def build_crate():
     print(f"Rendered closed preview: {PREVIEW_OUTPUT}")
     print(f"Rendered open preview: {OPEN_PREVIEW_OUTPUT}")
     print(f"Rendered Level 1 floor context preview: {CONTEXT_PREVIEW_OUTPUT}")
+    # Preserve the final closed, context-staged scene for inspection in Blender.
+    bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_OUTPUT))
     print(f"Closed dimensions (m): {WIDTH:.4f} x {DEPTH:.4f} x {HEIGHT:.4f}")
     print(f"Validated bounds: {json.dumps(validation, sort_keys=True)}")
     print(f"Body triangle count: {sum(len(poly.vertices) - 2 for poly in body.data.polygons)}")
