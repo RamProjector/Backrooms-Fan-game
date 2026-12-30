@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Backrooms Fan Game",
-  "licensePolicy": "Only acquire assets with an explicit, verifiable license. This initial manifest uses ambientCG CC0 1.0 and Poly Haven CC0 assets.",
+  "licensePolicy": "External third-party assets require an explicit, verifiable license. Project-authored work is labeled separately with provenance; repository-wide redistribution terms must not be assumed when no LICENSE file is present.",
   "assets": [
     {
       "id": "ambientcg-carpet-016",
@@ -725,6 +725,88 @@
           "providerMd5": "e2a088861afd9580f3695ee0c25abf46"
         }
       ]
+    },
+    {
+      "id": "project-authored-level1-aquila-ceiling-pipework",
+      "name": "Aquila Sector Ceiling Pipework Module",
+      "provider": "project-authored",
+      "sourcePage": "https://github.com/RamProjector/Backrooms-Fan-game/blob/main/docs/LEVEL1_AQUILA_CEILING_PIPEWORK_SPEC.md",
+      "license": "Project-authored original geometry; no third-party model or texture binaries. The repository does not currently declare a distribution license.",
+      "assetKind": "model",
+      "format": "Blender 4.5.17 .blend + glTF 2.0 Binary (.glb)",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Aquila Sector"
+      ],
+      "intendedUse": "Structural candidate for small overhead service-pipe runs in the Aquila Sector. The inert leak anchor is a named runtime attachment point only; damp-water effects, puddles, audio and gameplay remain separate systems.",
+      "realismGrade": "C-candidate",
+      "decision": "evaluation-only",
+      "downloadStatus": "generated-and-sha256-verified",
+      "assetDirectory": "public/assets/level-1/generated/aquila-ceiling-pipework",
+      "sourceScript": "tools/blender/create_level1_aquila_ceiling_pipework.py",
+      "metadataFile": "level1_aquila_ceiling_pipework_metadata.json",
+      "validationFile": "level1_aquila_ceiling_pipework_validation.json",
+      "measuredGeometry": {
+        "triangleCount": 32888,
+        "nodeCount": 6,
+        "meshCount": 4,
+        "materialCount": 4,
+        "colliderProxyCount": 7,
+        "disabledLeakAnchorCount": 1
+      },
+      "productionApproval": "pending-visual-art-direction-and-in-engine-review",
+      "candidateFiles": [
+        {
+          "path": "ASSET_PROVENANCE.md",
+          "sizeBytes": 361,
+          "sha256": "3c94bcd9c9244a5068948d458cd6d626bb8214dfea067d639a7f9616a46cfcd8"
+        },
+        {
+          "path": "create_level1_aquila_ceiling_pipework.py",
+          "sizeBytes": 22357,
+          "sha256": "1b78f232c44026c98d04b2cdc42a9e014649f3c9391effa5543245643c20dea8"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework.blend",
+          "sizeBytes": 2143818,
+          "sha256": "9ec2a473fad0de90b9316506f1430bb8e36fd7ab00cfeab3bea203c54e40d8ac"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework.glb",
+          "sizeBytes": 1877072,
+          "sha256": "7d0e7b9a1cca8829fd9974c0a9b589cafd59481bcc970669f33f821c890f7726"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_colliders.json",
+          "sizeBytes": 2754,
+          "sha256": "9b2b3f52e1a475f7519e85f185edc008b1bc848a1236969cd0717fe4de3d1495"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_detail.png",
+          "sizeBytes": 1818515,
+          "sha256": "9778a86fd560ba7a919220bf40e89e316e480c5a910132ca06a180257c530806"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_metadata.json",
+          "sizeBytes": 930,
+          "sha256": "13eec61f59782d396f579661d6ff4ee57ace9969c58471fc4ac19806a8f546d3"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_preview.png",
+          "sizeBytes": 1579820,
+          "sha256": "cb48faf0f62bd7e9769f61fb70b49c6985bc57711adb3f7f38dc489a58e2ea51"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_validation.json",
+          "sizeBytes": 546,
+          "sha256": "cf726eb1f439fc9ff0d802c995c774d92602bc663b55bf6f03f89fce1dd9f73f"
+        },
+        {
+          "path": "validate_level1_aquila_ceiling_pipework.py",
+          "sizeBytes": 5932,
+          "sha256": "36e5ca1c1732e8487ad95ad26e04f1b72b663498e552c7787c4a39de1d61fe7d"
+        }
+      ],
+      "notes": "Generated from project-authored Blender geometry and structurally validated by Blender 4.5.17 CI. The current renders read as a clean structural prototype rather than a photoreal final asset; retain as an evaluation candidate until material/weathering work and in-engine visual, scale, lighting and performance review are complete. The Level 1 lore mentions small overhead pipes that can leak damp water but does not canonically specify this route, dimensions, supports or fittings."
     }
   ]
 }
