@@ -505,6 +505,13 @@ def build_crate():
     base_shell_height = FRAME_WIDTH + BOARD
     wall_panel_height = body_height - base_shell_height - FRAME_WIDTH
     wall_center_z = base_shell_height + wall_panel_height / 2
+    wall_panel_min_z = wall_center_z - wall_panel_height / 2
+    wall_panel_max_z = wall_center_z + wall_panel_height / 2
+    expected_wall_top_z = body_height - FRAME_WIDTH
+    if abs(wall_panel_min_z - base_shell_height) > EPSILON:
+        raise RuntimeError("Plywood walls must sit on the top face of the bottom assembly.")
+    if abs(wall_panel_max_z - expected_wall_top_z) > EPSILON:
+        raise RuntimeError("Plywood walls must terminate at the lower face of the top rails.")
     wall_collider_height = body_height - base_shell_height
     wall_collider_center_z = base_shell_height + wall_collider_height / 2
     inner_w = WIDTH - 2 * FRAME_WIDTH
@@ -628,6 +635,11 @@ def build_crate():
     body["outer_dimensions_m"] = [WIDTH, DEPTH, body_height]
     body["plywood_panel_thickness_m"] = BOARD
     body["frame_member_width_m"] = FRAME_WIDTH
+    body["base_shell_height_m"] = base_shell_height
+    body["wall_panel_vertical_bounds_m"] = [
+        base_shell_height,
+        body_height - FRAME_WIDTH,
+    ]
     body["construction_note"] = (
         "Broad plywood faces with butt-fitted perimeter rails and four "
         "corner posts, based on the Wikidot crate reference image. Exact "
