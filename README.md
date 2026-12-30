@@ -29,7 +29,7 @@ See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksu
 
 - `tools/blender/create_level1_featureless_crate.py` builds a lore-constrained Level 1 wooden crate body and separately removable lid.
 - The Blender 4.5.17 LTS workflow generates the GLB, editable .blend source, three inspection renders and a Rapier-ready collider sidecar; CI validates GLB geometry, embedded plywood PBR maps, body-lid contact and collider bounds.
-- Generated files are available as the GitHub Actions artifact `level1-crate-blender-build`; the sidecar describes one interior base-panel collider, four framed-wall colliders and a separate lid cuboid in glTF Y-up meters. These are source/build artifacts, not a completed runtime integration or production approval.
+- Generated files are available as the GitHub Actions artifact `level1-crate-blender-build`; the sidecar describes one thin bottom-assembly collider, four non-overlapping upper-wall colliders and a separate lid cuboid in glTF Y-up meters. These are source/build artifacts, not a completed runtime integration or production approval.
 - See [Blender Asset Pipeline](docs/BLENDER_ASSET_PIPELINE.md) for dimensions, material review, collision metadata and acceptance criteria.
 
 ## Blender-authored Level 1 electrical-panel landmark
