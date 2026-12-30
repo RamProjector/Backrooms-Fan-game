@@ -53,14 +53,14 @@ def read_glb(path: Path) -> tuple[dict[str, Any], bytes]:
         if chunk_type == b"JSON":
             require(json_chunk is None, "GLB contains multiple JSON chunks")
             json_chunk = payload
-        elif chunk_type == b"BIN\\x00":
+        elif chunk_type == b"BIN\x00":
             require(binary_chunk is None, "GLB contains multiple BIN chunks")
             binary_chunk = payload
         offset = end
 
     require(json_chunk is not None, "GLB has no JSON chunk")
     require(binary_chunk is not None, "GLB has no embedded BIN chunk")
-    document = json.loads(json_chunk.decode("utf-8").rstrip(" \\t\\r\\n\\x00"))
+    document = json.loads(json_chunk.decode("utf-8").rstrip(" \t\r\n\x00"))
     require(document.get("asset", {}).get("version") == "2.0", "glTF asset version is not 2.0")
     return document, binary_chunk
 
@@ -88,7 +88,7 @@ def vector3_bounds(value: dict[str, Any], label: str):
     return [float(x) for x in minimum], [float(x) for x in maximum]
 
 
-def validate(document: dict[str, Any], binary_chunk: bytes) -> dict[str, Any]:
+def validate(document: dict[str, Any], binary_chunk: bytes, glb_path: Path) -> dict[str, Any]:
     buffers = document.get("buffers", [])
     require(len(buffers) == 1, "Expected exactly one embedded glTF buffer")
     require(buffers[0].get("uri") is None, "GLB buffer unexpectedly references an external URI")
@@ -220,7 +220,7 @@ def validate(document: dict[str, Any], binary_chunk: bytes) -> dict[str, Any]:
         "lid_bottom_y_m": lid_world_min[1],
         "lid_top_y_m": lid_world_max[1],
         "body_lid_contact_error_m": abs(body_max[1] - lid_world_min[1]),
-        "glb_sha256": hashlib.sha256(GLB_PATH.read_bytes()).hexdigest(),
+        "glb_sha256": hashlib.sha256(glb_path.read_bytes()).hexdigest(),
     }
 
 
@@ -231,9 +231,7 @@ def main() -> None:
     args = parser.parse_args()
 
     document, binary_chunk = read_glb(args.input)
-    global GLB_PATH
-    GLB_PATH = args.input
-    report = validate(document, binary_chunk)
+    report = validate(document, binary_chunk, args.input)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
