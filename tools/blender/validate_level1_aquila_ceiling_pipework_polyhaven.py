@@ -46,6 +46,34 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
     if missing:
         raise ValueError("missing required sourced assembly nodes: " + ", ".join(missing))
 
+    node_by_name = {node.get("name"): node for node in nodes}
+    tee_node = node_by_name.get("AquilaV2_MainRun_Tee", {})
+    tee_rotation = tee_node.get("rotation", [])
+    if (
+        len(tee_rotation) != 4
+        or abs(abs(float(tee_rotation[0])) - 1.0) > 1e-3
+        or abs(float(tee_rotation[1])) > 1e-3
+        or abs(float(tee_rotation[2])) > 1e-3
+        or abs(float(tee_rotation[3])) > 1e-3
+    ):
+        raise ValueError("T fitting must be inverted 180 degrees around its horizontal X axis")
+    tee_branch_node = node_by_name.get("AquilaV2_TeeBranch_010cm", {})
+    tee_translation = tee_node.get("translation", [])
+    branch_translation = tee_branch_node.get("translation", [])
+    if len(tee_translation) != 3 or len(branch_translation) != 3 or any(
+        abs(float(a) - float(b)) > 1e-4
+        for a, b in zip(tee_translation, branch_translation)
+    ):
+        raise ValueError("T fitting stem and vertical riser must share the same attachment origin")
+    branch_rotation = tee_branch_node.get("rotation", [])
+    if (
+        len(branch_rotation) != 4
+        or abs(float(branch_rotation[0])) > 1e-3
+        or abs(float(branch_rotation[1])) > 1e-3
+        or abs(abs(float(branch_rotation[2])) - 0.70710678) > 1e-3
+        or abs(abs(float(branch_rotation[3])) - 0.70710678) > 1e-3
+    ):
+        raise ValueError("Tee riser must orient the sourced straight pipe vertically along glTF Y")
     assembly_nodes = sorted(
         name for name in node_names
         if isinstance(name, str) and name.startswith("AquilaV2_")
