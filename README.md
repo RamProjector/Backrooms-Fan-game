@@ -25,6 +25,13 @@ See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksu
 - **Steel Frame Shelves 01** is acquired as an optional CC0 Level 1 shelving candidate; the source is tagged clean/modern, so it remains evaluation-only and may be rejected.
 - A Blender Python source generator now defines a plain Level 1 crate body and separate removable lid, with UVs and optional use of the acquired wood PBR maps. It is source code only; no rendered or production-approved model is claimed.
 
+## Blender-authored crate candidate
+
+- `tools/blender/create_level1_featureless_crate.py` builds a lore-constrained Level 1 wooden crate body and separately removable lid.
+- The Blender 4.5.17 LTS workflow generates and validates the GLB, editable .blend source, closed-crate preview and open-lid preview.
+- Generated files are available as the GitHub Actions artifact `level1-crate-blender-build`; they are not marked production-approved until visual inspection and in-engine review.
+- See [Blender Asset Pipeline](docs/BLENDER_ASSET_PIPELINE.md) for dimensions, material review, collision metadata and acceptance criteria.
+
 ## Development principles
 
 1. Preserve the previous Three.js/Rapier/Next.js game architecture when importing the original source workspace; do not replace it with a mock project.
