@@ -36,14 +36,14 @@ def read_glb(path: Path) -> dict[str, Any]:
         if chunk_type == b"JSON":
             require(json_chunk is None, "GLB contains duplicate JSON chunks")
             json_chunk = chunk
-        elif chunk_type == b"BIN\\x00":
+        elif chunk_type == b"BIN\x00":
             require(binary_chunk is None, "GLB contains duplicate binary chunks")
             binary_chunk = chunk
         offset = end
 
     require(json_chunk is not None, "GLB has no JSON chunk")
     require(binary_chunk is not None, "GLB has no embedded binary chunk")
-    document = json.loads(json_chunk.decode("utf-8").rstrip(" \\t\\r\\n\\x00"))
+    document = json.loads(json_chunk.decode("utf-8").rstrip(" \t\r\n\x00"))
     require(document.get("asset", {}).get("version") == "2.0", "glTF asset version is not 2.0")
     buffers = document.get("buffers", [])
     require(len(buffers) == 1 and buffers[0].get("uri") is None,
