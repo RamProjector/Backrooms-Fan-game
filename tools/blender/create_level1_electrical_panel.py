@@ -307,6 +307,27 @@ def blender_box_to_gltf_collider(center, size):
     }
 
 
+def blender_object_bounds_to_gltf_collider(obj, padding=0.002):
+    # The door assembly includes small hinge caps, leaves, fasteners and a
+    # quarter-turn latch. Derive its collider from the actual hinge-local mesh
+    # bounds so every physical protrusion remains inside the collider.
+    corners = [Vector(corner) for corner in obj.bound_box]
+    minimum = [min(point[axis] for point in corners) for axis in range(3)]
+    maximum = [max(point[axis] for point in corners) for axis in range(3)]
+    center = [(minimum[axis] + maximum[axis]) / 2 for axis in range(3)]
+    size = [maximum[axis] - minimum[axis] for axis in range(3)]
+    return {
+        "shape": "cuboid",
+        "center_m": [float(center[0]), float(center[2]), -float(center[1])],
+        "half_extents_m": [
+            float(size[0]) / 2 + padding,
+            float(size[2]) / 2 + padding,
+            float(size[1]) / 2 + padding,
+        ],
+        "mesh_bounds_padding_m": padding,
+    }
+
+
 def build_panel():
     if bpy.app.version < (4, 5, 0):
         raise RuntimeError(f"Blender 4.5+ required; found {bpy.app.version_string}")
@@ -555,8 +576,9 @@ def build_panel():
         export_yup=True,
     )
 
-    # The collision bodies are conservative cuboids in glTF Y-up meters.
-    door_pivot_x = hinge_x
+    # The cabinet and moving door colliders are expressed in glTF Y-up meters.
+    # Door bounds are measured from the actual joined mesh in hinge-local space.
+    door_collider = blender_object_bounds_to_gltf_collider(door, padding=0.002)
     panel_collider = {
         "schema_version": 1,
         "asset": "level1_electrical_panel",
@@ -577,13 +599,7 @@ def build_panel():
         "door": {
             "node": "Level1_Electrical_Panel_Door",
             "origin": "left_hinge_axis",
-            "colliders": [
-                {
-                    "shape": "cuboid",
-                    "center_m": [DOOR_WIDTH / 2, 0.0, 0.0045],
-                    "half_extents_m": [DOOR_WIDTH / 2 + 0.0035, DOOR_HEIGHT / 2, 0.0135],
-                }
-            ],
+            "colliders": [door_collider],
             "note": "Door collider is local to the door pivot and must rotate with its rigid body.",
             "collision_filter": "Disable contacts between this door and its owning cabinet; retain world contacts.",
         },
