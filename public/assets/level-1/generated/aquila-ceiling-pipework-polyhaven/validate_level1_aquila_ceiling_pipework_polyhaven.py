@@ -47,25 +47,34 @@ def validate(glb_path: Path, collider_path: Path) -> dict:
         raise ValueError("missing required sourced assembly nodes: " + ", ".join(missing))
 
     node_by_name = {node.get("name"): node for node in nodes}
+    main_node = node_by_name.get("AquilaV2_MainRun_200cm", {})
     tee_node = node_by_name.get("AquilaV2_MainRun_Tee", {})
-    tee_rotation = tee_node.get("rotation", [])
+    branch_node = node_by_name.get("AquilaV2_TeeBranch_010cm", {})
+    main_translation = main_node.get("translation", [])
+    tee_translation = tee_node.get("translation", [])
+    branch_translation = branch_node.get("translation", [])
+    if not all(len(value) == 3 for value in (main_translation, tee_translation, branch_translation)):
+        raise ValueError("main pipe, T fitting and riser must expose glTF XYZ translations")
+    if any(abs(float(tee_translation[i]) - float(main_translation[i])) > 1e-4 for i in (1, 2)):
+        raise ValueError("T crossbar centerline must match the main horizontal pipe centerline")
+    if abs(float(tee_translation[0]) - 0.4) > 1e-4:
+        raise ValueError("T fitting must remain at the designated main-run junction")
+    if (
+        abs(float(branch_translation[0]) - float(tee_translation[0])) > 1e-4
+        or abs(float(branch_translation[2]) - float(tee_translation[2])) > 1e-4
+        or abs(float(branch_translation[1]) - (float(tee_translation[1]) + 0.13)) > 1e-4
+    ):
+        raise ValueError("vertical riser must start at the 13 cm upper end of the T fitting stem")
+    tee_rotation = tee_node.get("rotation", [0.0, 0.0, 0.0, 1.0])
     if (
         len(tee_rotation) != 4
-        or abs(abs(float(tee_rotation[0])) - 1.0) > 1e-3
+        or abs(float(tee_rotation[0])) > 1e-3
         or abs(float(tee_rotation[1])) > 1e-3
         or abs(float(tee_rotation[2])) > 1e-3
-        or abs(float(tee_rotation[3])) > 1e-3
+        or abs(abs(float(tee_rotation[3])) - 1.0) > 1e-3
     ):
-        raise ValueError("T fitting must be inverted 180 degrees around its horizontal X axis")
-    tee_branch_node = node_by_name.get("AquilaV2_TeeBranch_010cm", {})
-    tee_translation = tee_node.get("translation", [])
-    branch_translation = tee_branch_node.get("translation", [])
-    if len(tee_translation) != 3 or len(branch_translation) != 3 or any(
-        abs(float(a) - float(b)) > 1e-4
-        for a, b in zip(tee_translation, branch_translation)
-    ):
-        raise ValueError("T fitting stem and vertical riser must share the same attachment origin")
-    branch_rotation = tee_branch_node.get("rotation", [])
+        raise ValueError("T fitting must preserve the source upright orientation without rotation")
+    branch_rotation = branch_node.get("rotation", [])
     if (
         len(branch_rotation) != 4
         or abs(float(branch_rotation[0])) > 1e-3
