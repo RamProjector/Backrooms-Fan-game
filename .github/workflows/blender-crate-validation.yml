@@ -63,6 +63,7 @@ jobs:
           CRATE_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate_preview.png
           CRATE_OPEN_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate_open_preview.png
           CRATE_CONTEXT_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate_floor_context.png
+          CRATE_COLLIDER_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate_colliders.json
           CRATE_CONCRETE_TEXTURE_DIR: ${{ github.workspace }}/public/assets/level-1/concrete_floor_worn_001
         run: |
           set -euo pipefail
@@ -87,8 +88,9 @@ jobs:
           preview = root / "level1_featureless_crate_preview.png"
           open_preview = root / "level1_featureless_crate_open_preview.png"
           context_preview = root / "level1_featureless_crate_floor_context.png"
+          colliders = root / "level1_featureless_crate_colliders.json"
 
-          for path in (glb, blend, preview, open_preview, context_preview):
+          for path in (glb, blend, preview, open_preview, context_preview, colliders):
               if not path.is_file() or path.stat().st_size == 0:
                   raise SystemExit(f"Missing or empty artifact: {path}")
 
@@ -122,8 +124,11 @@ jobs:
           if context_width < 1000 or context_height < 1000:
               raise SystemExit(f"Context preview resolution is too small: {context_width}x{context_height}")
 
+          json.loads(colliders.read_text(encoding="utf-8"))
+
           print(json.dumps({
               "glb_bytes": glb.stat().st_size,
+              "collider_sidecar_bytes": colliders.stat().st_size,
               "blend_bytes": blend.stat().st_size,
               "closed_preview_bytes": preview.stat().st_size,
               "open_preview_bytes": open_preview.stat().st_size,
