@@ -10,7 +10,7 @@ from pathlib import Path
 from validate_level1_aquila_ceiling_pipework_polyhaven import validate
 
 
-def write_glb(path: Path, include_textures=True, include_anchor=True, include_preview=False):
+def write_glb(path: Path, include_textures=True, include_anchor=True, include_preview=False, include_occlusion=True, shared_arm_texture=True):
     names = [
         "AquilaV2_MainRun_200cm", "AquilaV2_MainRun_Tee",
         "AquilaV2_TeeBranch_010cm", "AquilaV2_SecondaryRun_200cm", "AquilaV2_Support_01",
@@ -49,8 +49,18 @@ def write_glb(path: Path, include_textures=True, include_anchor=True, include_pr
         "accessors": [{"count": 900} for _ in range(6)],
         "materials": [{
             "name": "PolyHaven metal",
-            "pbrMetallicRoughness": {"metallicFactor": 0.8, "roughnessFactor": 0.62},
+            "pbrMetallicRoughness": {
+                "metallicFactor": 0.8,
+                "roughnessFactor": 0.62,
+                "metallicRoughnessTexture": {"index": 2},
+            },
             "normalTexture": {"index": 0},
+            **({
+                "occlusionTexture": {
+                    "index": 2 if shared_arm_texture else 1,
+                    "strength": 1.0,
+                }
+            } if include_occlusion else {}),
         }],
         "images": [{"bufferView": i, "mimeType": "image/jpeg"} for i in range(3)] if include_textures else [],
         "textures": [{"source": i} for i in range(3)] if include_textures else [],
@@ -109,11 +119,22 @@ class PolyHavenAquilaValidatorTests(unittest.TestCase):
         self.assertEqual(report["validation"], "passed")
         self.assertEqual(report["images"], 3)
         self.assertEqual(report["textures"], 3)
+        self.assertEqual(report["occlusionTextures"], 1)
         self.assertEqual(report["colliders"], 8)
 
     def test_rejects_missing_embedded_pbr_textures(self):
         write_glb(self.glb, include_textures=False)
         with self.assertRaisesRegex(ValueError, "PBR textures"):
+            validate(self.glb, self.colliders)
+
+    def test_rejects_missing_occlusion_texture(self):
+        write_glb(self.glb, include_occlusion=False)
+        with self.assertRaisesRegex(ValueError, "packed ARM AO or metallic-roughness"):
+            validate(self.glb, self.colliders)
+
+    def test_rejects_occlusion_texture_not_shared_with_arm_map(self):
+        write_glb(self.glb, shared_arm_texture=False)
+        with self.assertRaisesRegex(ValueError, "same packed ARM texture"):
             validate(self.glb, self.colliders)
 
     def test_rejects_missing_leak_anchor(self):
