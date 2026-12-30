@@ -60,6 +60,7 @@ jobs:
           CRATE_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate.glb
           CRATE_BLEND_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate.blend
           CRATE_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate_preview.png
+          CRATE_OPEN_PREVIEW_OUTPUT: ${{ github.workspace }}/artifacts/level1_featureless_crate_open_preview.png
         run: |
           set -euo pipefail
           mkdir -p artifacts
@@ -78,8 +79,9 @@ jobs:
           glb = root / "level1_featureless_crate.glb"
           blend = root / "level1_featureless_crate.blend"
           preview = root / "level1_featureless_crate_preview.png"
+          open_preview = root / "level1_featureless_crate_open_preview.png"
 
-          for path in (glb, blend, preview):
+          for path in (glb, blend, preview, open_preview):
               if not path.is_file() or path.stat().st_size == 0:
                   raise SystemExit(f"Missing or empty artifact: {path}")
 
@@ -96,11 +98,21 @@ jobs:
           if width < 1000 or height < 1000:
               raise SystemExit(f"Preview resolution is too small: {width}x{height}")
 
+          with open_preview.open("rb") as stream:
+              open_header = stream.read(24)
+          if open_header[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+              raise SystemExit("Open-lid preview is not a PNG image")
+          open_width, open_height = struct.unpack(">II", open_header[16:24])
+          if open_width < 1000 or open_height < 1000:
+              raise SystemExit(f"Open-lid preview resolution is too small: {open_width}x{open_height}")
+
           print(json.dumps({
               "glb_bytes": glb.stat().st_size,
               "blend_bytes": blend.stat().st_size,
-              "preview_bytes": preview.stat().st_size,
+              "closed_preview_bytes": preview.stat().st_size,
+              "open_preview_bytes": open_preview.stat().st_size,
               "preview_dimensions": [width, height],
+              "open_preview_dimensions": [open_width, open_height],
           }, indent=2))
           PY
 
