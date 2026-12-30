@@ -8,20 +8,20 @@ This GitHub repository is being populated from the prior project workspace in ve
 
 ## Current verified work
 
-- An eleven-entry curated asset manifest and offline validator are tracked under `tools/assets/`.
+- A twelve-entry curated asset manifest and offline validator are tracked under `tools/assets/`.
 - GitHub Actions validates the manifest and runs acquisition tests.
 - **Carpet 016** is downloaded from ambientCG and committed under `public/assets/level-0/carpet016/`.
 - **Wallpaper 001 A** is downloaded from ambientCG and committed under `public/assets/level-0/wallpaper001a/`.
 - **Mounted Fluorescent Lights** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-0/mounted_fluorescent_lights/`.
 - **Modular Pipes** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-1/modular_pipes/`, as a candidate source kit for the small overhead pipes described in Level 1's Aquila Sector.
-- **Concrete Floor Worn 001** and **Concrete Wall 008** are queued as distinct Level 1 floor/wall PBR material candidates; their 2K maps are not yet acquired.
-- All four packages have source/license records and per-file SHA-256 checksums.
+- **Concrete Floor Worn 001** and **Concrete Wall 008** are acquired as distinct Level 1 2K PBR floor/wall candidates; in-engine approval remains pending.
+- All seven acquired packages have source/license records and per-file SHA-256 checksums.
 - CI re-hashes every acquired file from the committed repository tree and cross-checks the manifest, metadata, and license records.
 - All assets remain pending in-engine approval for scale, tiling, material response, lighting, geometry, and performance.
 
-See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksums, licenses, and remaining candidates.
+See [Asset Acquisition](docs/ASSET_ACQUISITION.md) for exact provenance, checksums, licenses, and remaining candidates. See [Level 1 Crate System Specification](docs/LEVEL1_CRATE_SYSTEM_SPEC.md) for the lore boundary and future acceptance tests.
 
-- **Wooden Planks — Level 1 crates** is queued as a subdued CC0 wood material for future plain, featureless crate geometry. It is not a finished crate model; out-of-sight disappearance and flicker-linked appearance are separate gameplay behaviors.
+- **Wooden Planks — Level 1 crates** is acquired as a subdued CC0 wood material for future plain, featureless crate geometry. It is not a finished crate model; out-of-sight disappearance and flicker-linked appearance are separate gameplay behaviors.
 
 ## Development principles
 
