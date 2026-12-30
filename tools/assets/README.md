@@ -1,31 +1,26 @@
 # Asset acquisition
 
-The curated six-asset candidate list is tracked in `asset-manifest.json`. It covers the Level 0 carpet candidate, comparison wall materials, and two industrial models reserved for lore-appropriate later levels.
+## Current download
+
+**Carpet 016 (ambientCG, CC0 1.0)** has been acquired and committed under:
+
+`public/assets/level-0/carpet016/`
+
+Included 2K maps: color, ambient occlusion, displacement, OpenGL normal, and roughness. The per-map SHA-256 checksums, source archive hash, source URL, retrieval timestamp, and license are recorded in `asset-metadata.json` and `ASSET_LICENSES.md`.
+
+It is **not yet production-approved**. Inspect scale, tiling, normal orientation, displacement strength, roughness, memory, and appearance under the actual Level 0 lighting before using it as the final material.
 
 ## Validate the manifest
-
-Run from the repository root:
 
 ```bash
 python tools/assets/validate_manifest.py
 python -m unittest discover -s tools/assets -p 'test_*.py' -v
 ```
 
-## Acquire Carpet016
+## Acquire flow
 
-The reviewed first binary-asset request is recorded in `download-request.json`. Pushing a change to that request file on `assets/acquisition-pipeline` triggers `.github/workflows/download-level0-carpet.yml`.
+The reviewed request is in `download-request.json`. The hosted-runner workflow downloads the official ambientCG package, validates the archive and selected JPEG files, writes provenance/checksums, and commits verified outputs to the feature branch. It does not commit the raw ZIP.
 
-The workflow:
-1. validates the exact asset ID and resolution;
-2. runs offline unit tests;
-3. downloads the official ambientCG package on a hosted runner;
-4. verifies ZIP CRCs, safe member paths, JPEG signatures, and file hashes;
-5. stages only the Carpet016 2K JPEG maps;
-6. writes `asset-metadata.json` and `ASSET_LICENSES.md`;
-7. commits the verified maps to this same branch.
+## Remaining assets
 
-The workflow uses the explicit CC0 record from the asset manifest. It does not fetch third-party models or silently add unrelated assets.
-
-## Binary asset policy
-
-An asset is not acquired until actual files, hashes, provider provenance, license, and validation evidence are present in the repository. A successful download does not mean the material has passed in-engine visual or scale approval.
+The wall-material candidates remain evaluation-only; the industrial models are reserved for lore-appropriate later levels and have not yet been downloaded. Never treat a candidate manifest record as proof of acquisition.
