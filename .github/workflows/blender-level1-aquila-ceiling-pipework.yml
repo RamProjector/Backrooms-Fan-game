@@ -30,8 +30,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: aquila-pipework-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: blender-asset-pipeline-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -75,6 +75,34 @@ jobs:
             --colliders public/assets/level-1/generated/aquila-ceiling-pipework/level1_aquila_ceiling_pipework_colliders.json \
             --report /tmp/aquila-committed-validation.json
           cat /tmp/aquila-committed-validation.json
+
+      - name: Validate the committed Poly Haven source-kit candidate
+        run: |
+          python tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py \
+            --input public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven/level1_aquila_ceiling_pipework_polyhaven.glb \
+            --colliders public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven/level1_aquila_ceiling_pipework_polyhaven_colliders.json \
+            --report /tmp/aquila-polyhaven-committed-validation.json
+          cat /tmp/aquila-polyhaven-committed-validation.json
+
+      - name: Verify committed Aquila manifest checksums
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          manifest = json.loads(Path("tools/assets/asset-manifest.json").read_text())
+          entry = next(a for a in manifest["assets"] if a["id"] == "polyhaven-level1-aquila-pipework-assembly")
+          base = Path(entry["assetDirectory"])
+          for item in entry["candidateFiles"]:
+              path = base / item["path"]
+              if not path.is_file():
+                  raise SystemExit(f"Missing committed Aquila candidate file: {path}")
+              raw = path.read_bytes()
+              if len(raw) != item["sizeBytes"]:
+                  raise SystemExit(f"Size mismatch: {path}")
+              if hashlib.sha256(raw).hexdigest() != item["sha256"]:
+                  raise SystemExit(f"SHA-256 mismatch: {path}")
+          print(f"Verified {len(entry['candidateFiles'])} committed Aquila candidate files.")
+          PY
 
       - name: Install Blender runtime libraries and virtual display
         run: |
@@ -177,6 +205,7 @@ jobs:
         run: python tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py --input artifacts/level1_aquila_ceiling_pipework_polyhaven.glb --colliders artifacts/level1_aquila_ceiling_pipework_polyhaven_colliders.json --report artifacts/level1_aquila_ceiling_pipework_polyhaven_validation.json
 
       - name: Publish the validated Poly Haven candidate and manifest hashes
+        if: github.event_name == 'push'
         env:
           TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |

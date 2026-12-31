@@ -2,7 +2,7 @@
 
 ## Verified Level 0 asset acquisitions
 
-The Level 0 structural generation rules are documented in [LEVEL0_STRUCTURAL_GRAMMAR_SPEC.md](LEVEL0_STRUCTURAL_GRAMMAR_SPEC.md). It records the canon-backed arches, pillar rooms, grouped holes, blackout zones, red rooms and Peripheral Shift behaviours, while labeling the game's rarity budgets and dimensions as project tuning. This is a design specification only; it does not claim that Level 0 anomaly geometry has already been generated or integrated.
+The Level 0 structural generation rules are documented in [LEVEL0_STRUCTURAL_GRAMMAR_SPEC.md](LEVEL0_STRUCTURAL_GRAMMAR_SPEC.md). It records the canon-backed arches, pillar rooms, grouped holes, blackout zones, red rooms and Peripheral Shift behaviours, while labeling the game's rarity budgets and dimensions as project tuning. The pillar-grid cell, grouped pit cluster and arch-transition modules have now been generated and structurally validated as static evaluation candidates; they are not a completed level or runtime gameplay integration.
 
 Three external asset packages have now been downloaded from their official providers, SHA-256 verified, and committed. All are CC0 1.0 Universal. Their exact sources, licenses, retrieval timestamps, and per-file hashes are preserved beside the binaries.
 

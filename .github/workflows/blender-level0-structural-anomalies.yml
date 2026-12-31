@@ -20,8 +20,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: level0-structural-anomalies
-  cancel-in-progress: true
+  group: blender-asset-pipeline-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
     name: Generate, validate and package Level 0 structural modules
@@ -42,6 +42,29 @@ jobs:
         run: |
           python -m py_compile tools/blender/create_level0_structural_anomalies.py tools/blender/validate_level0_structural_anomalies.py tools/blender/test_level0_structural_anomalies.py
           python -m unittest discover -s tools/blender -p "test_level0_structural_anomalies.py" -v
+      - name: Validate committed Level 0 structural candidates
+        run: |
+          python tools/blender/validate_level0_structural_anomalies.py \
+            --input-dir public/assets/level-0/generated/structural-anomalies \
+            --report-dir /tmp/level0-committed-validation
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          manifest = json.loads(Path("tools/assets/asset-manifest.json").read_text())
+          entry = next(a for a in manifest["assets"] if a["id"] == "project-authored-level0-structural-anomalies")
+          base = Path(entry["assetDirectory"])
+          for item in entry["candidateFiles"]:
+              path = base / item["path"]
+              if not path.is_file():
+                  raise SystemExit(f"Missing committed Level 0 candidate file: {path}")
+              raw = path.read_bytes()
+              if len(raw) != item["sizeBytes"]:
+                  raise SystemExit(f"Size mismatch: {path}")
+              if hashlib.sha256(raw).hexdigest() != item["sha256"]:
+                  raise SystemExit(f"SHA-256 mismatch: {path}")
+          print(f"Verified {len(entry['candidateFiles'])} committed Level 0 candidate files.")
+          PY
+
       - name: Install Blender runtime libraries
         run: |
           sudo apt-get update
@@ -86,6 +109,7 @@ jobs:
       - name: Validate exported GLBs and collider sidecars
         run: python tools/blender/validate_level0_structural_anomalies.py --input-dir artifacts --report-dir artifacts
       - name: Publish candidates and SHA-256 records
+        if: github.event_name == 'push'
         env:
           TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
