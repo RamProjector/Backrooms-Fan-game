@@ -33,7 +33,7 @@ jobs:
       - name: Checkout branch
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.head_ref || github.ref_name }}
+          ref: ${{ github.head_ref || github.ref_name }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -87,7 +87,7 @@ jobs:
         run: python tools/blender/validate_level0_structural_anomalies.py --input-dir artifacts --report-dir artifacts
       - name: Publish candidates and SHA-256 records
         env:
-          TARGET_BRANCH: \${{ github.head_ref || github.ref_name }}
+          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           set -euo pipefail
           target="public/assets/level-0/generated/structural-anomalies"
