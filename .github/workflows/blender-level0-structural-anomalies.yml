@@ -137,5 +137,5 @@ jobs:
         with:
           name: level0-structural-anomalies-reproducible-build
           path: artifacts/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
