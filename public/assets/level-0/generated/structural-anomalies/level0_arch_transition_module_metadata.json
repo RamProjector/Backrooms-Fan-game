@@ -1,0 +1,24 @@
+{
+  "assetId": "level0-arch-structural-module",
+  "sourceLore": "https://backrooms-wiki.wikidot.com/level-0",
+  "geometrySource": "Project-authored Blender geometry",
+  "sourceAssets": [
+    {
+      "asset": "Carpet 016",
+      "provider": "ambientCG",
+      "license": "CC0 1.0",
+      "sourcePage": "https://ambientcg.com/view?id=Carpet016"
+    },
+    {
+      "asset": "Wallpaper 001 A",
+      "provider": "ambientCG",
+      "license": "CC0 1.0",
+      "sourcePage": "https://ambientcg.com/view?id=Wallpaper001A"
+    }
+  ],
+  "loreBoundary": "Dimensions and construction values are project art direction, not canon specifications.",
+  "runtimeStatus": "candidate-not-integrated",
+  "productionApproval": "pending-visual-scale-lighting-and-in-engine-physics-review",
+  "colliderCount": 28,
+  "gameplayIncluded": false
+}

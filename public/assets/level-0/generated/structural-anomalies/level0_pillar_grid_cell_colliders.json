@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "glTF Y-up",
+  "units": "meters",
+  "bodyType": "fixed",
+  "module": {
+    "cellWidth": 8.0,
+    "cellDepth": 8.0,
+    "repeatMode": "regular-grid"
+  },
+  "colliders": [
+    {
+      "name": "PillarCellFloor",
+      "shape": "cuboid",
+      "center": [
+        0,
+        -0.06,
+        0
+      ],
+      "halfExtents": [
+        4,
+        0.06,
+        4
+      ]
+    },
+    {
+      "name": "Pillar",
+      "shape": "cuboid",
+      "center": [
+        0,
+        1.6,
+        0
+      ],
+      "halfExtents": [
+        0.55,
+        1.6,
+        0.55
+      ]
+    }
+  ]
+}
