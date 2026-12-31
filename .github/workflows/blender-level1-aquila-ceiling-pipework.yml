@@ -13,7 +13,7 @@ on:
       - 'public/assets/level-1/generated/aquila-ceiling-pipework/**'
       - 'public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven/**'
   push:
-    branches: [main, assets/level1-aquila-pipework]
+    branches: [main]
     paths:
       - '.github/workflows/blender-level1-aquila-ceiling-pipework.yml'
       - 'tools/blender/create_level1_aquila_ceiling_pipework.py'

@@ -9,7 +9,7 @@ on:
       - "docs/LEVEL0_STRUCTURAL_GRAMMAR_SPEC.md"
       - "public/assets/level-0/**"
   push:
-    branches: [main, assets/level1-aquila-pipework]
+    branches: [main]
     paths:
       - ".github/workflows/blender-level0-structural-anomalies.yml"
       - "tools/blender/create_level0_structural_anomalies.py"
