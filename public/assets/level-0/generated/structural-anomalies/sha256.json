@@ -20,8 +20,8 @@
     "sha256": "79f09df21ba5befe5649dc1f8ebc0b4389f8ee99b2531aa3948523c82e8aca44"
   },
   "level0_arch_transition_module_preview.png": {
-    "sizeBytes": 2004353,
-    "sha256": "92d8620eab427c519024795ccaee4534f3ed66342270ce7ab67eaba0e7a44b1b"
+    "sizeBytes": 2003785,
+    "sha256": "cb82dfc85d46982825d69e77d3a64904f346350359c027a4b74b230adee49440"
   },
   "level0_arch_validation.json": {
     "sizeBytes": 248,
@@ -40,8 +40,8 @@
     "sha256": "9879e5790e9dea51bb775a05fd029e2fbb8f5c5c7c582e7de881cba5478ca3ba"
   },
   "level0_grouped_pit_cluster_preview.png": {
-    "sizeBytes": 2151824,
-    "sha256": "4f3f5445df413446d4d2ec9e9dfef76868e49c10b4bf9fb2e98a89900ad5f2aa"
+    "sizeBytes": 2152915,
+    "sha256": "85dade19e914fff051a1b5cf67339a42520b88a16b593cecd6fd699ec8d13ff3"
   },
   "level0_pillar_grid_cell.glb": {
     "sizeBytes": 20676104,
@@ -56,8 +56,8 @@
     "sha256": "7600e211d750d1375e5e6363fb0de1c35d3887d4ea09b133e70de65287cbfbb3"
   },
   "level0_pillar_grid_cell_preview.png": {
-    "sizeBytes": 2053482,
-    "sha256": "0f62c0fe31ab9c58fdacf3d9a2789c92ae3c2aef9cdd4279605afe8c33f5a682"
+    "sizeBytes": 2053019,
+    "sha256": "48cb0a4e982494058fd565795cdf748692a9366a39750d06592c40ecad068ce0"
   },
   "level0_pillar_validation.json": {
     "sizeBytes": 196,
@@ -69,7 +69,7 @@
   },
   "level0_structural_anomalies.blend": {
     "sizeBytes": 34674093,
-    "sha256": "96bf045899bdb809357f835314922c7bf9aac7651ebf587baa0b7dae7574f502"
+    "sha256": "5032a8f7c6cfa8929c244278185c9a4c48dc41871f4b497bd0517af46d455f4e"
   },
   "validate_level0_structural_anomalies.py": {
     "sizeBytes": 8473,
