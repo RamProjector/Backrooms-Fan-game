@@ -294,8 +294,11 @@ def main():
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     for c in list(bpy.context.scene.collection.children): bpy.data.collections.remove(c)
     m=materials()
-    pillar,pc=pillar(m); pits,qc=pits(m); arch,ac=arch(m)
-    assets={"pillar":pillar,"pits":pits,"arch":arch}; sidecars={"pillar":pc,"pits":qc,"arch":ac}
+    pillar_collection,pillar_sidecar=pillar(m)
+    pit_collection,pit_sidecar=pits(m)
+    arch_collection,arch_sidecar=arch(m)
+    assets={"pillar":pillar_collection,"pits":pit_collection,"arch":arch_collection}
+    sidecars={"pillar":pillar_sidecar,"pits":pit_sidecar,"arch":arch_sidecar}
     source_info=[
       {"asset":"Carpet 016","provider":"ambientCG","license":"CC0 1.0","sourcePage":"https://ambientcg.com/view?id=Carpet016"},
       {"asset":"Wallpaper 001 A","provider":"ambientCG","license":"CC0 1.0","sourcePage":"https://ambientcg.com/view?id=Wallpaper001A"}]
