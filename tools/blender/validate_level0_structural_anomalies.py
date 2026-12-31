@@ -109,7 +109,7 @@ def arch(path,sidepath):
     band=[c for c in s["colliders"] if str(c.get("name","")).startswith("ArchBandSegment_")]
     if len(band)!=24: raise ValueError("arch requires 24 curved-band collider proxies")
     for c in band:
-        x,y=c["center"]; rad=math.hypot(float(x),float(y)-float(op["springHeight"]))
+        x,y,_=c["center"]; rad=math.hypot(float(x),float(y)-float(op["springHeight"]))
         if rad-float(c["halfExtents"][1])<float(inner)-1e-3:
             raise ValueError(f"{c['name']} intrudes into arch opening")
     r.update({"openingWidthMeters":float(op["width"]),"verticalJambs":2,"archBandSegments":24})
