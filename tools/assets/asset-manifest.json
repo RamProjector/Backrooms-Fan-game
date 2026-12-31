@@ -810,7 +810,7 @@
     },
     {
       "id": "polyhaven-level1-aquila-pipework-assembly",
-      "name": "Aquila Sector Ceiling Pipework \u2014 sourced component assembly",
+      "name": "Aquila Sector Ceiling Pipework — sourced component assembly",
       "provider": "polyhaven",
       "providerAssetId": "modular_pipes",
       "sourcePage": "https://polyhaven.com/a/modular_pipes",
@@ -912,6 +912,30 @@
         "triangles": 17342,
         "colliders": 8
       }
+    },
+    {
+      "id": "project-authored-level0-structural-anomalies",
+      "name": "Level 0 Pillar Grid, Grouped Pit Cluster and Arch Transition Modules",
+      "provider": "project-authored",
+      "sourcePage": "https://github.com/RamProjector/Backrooms-Fan-game/blob/main/docs/LEVEL0_STRUCTURAL_GRAMMAR_SPEC.md",
+      "license": "Project-authored geometry; acquired ambientCG carpet/wallpaper maps retain CC0 1.0. The repository does not currently declare a separate distribution license.",
+      "assetKind": "model",
+      "format": "Blender 4.5.17 .blend plus three glTF 2.0 Binary (.glb) modules",
+      "intendedLevels": [
+        "Level 0 - Threshold"
+      ],
+      "intendedUse": "Static candidate modules for a streamed pillar-grid cell, grouped 3x3 pit cluster and pale arch transition.",
+      "realismGrade": "C-candidate",
+      "decision": "evaluation-only",
+      "downloadStatus": "pending-ci-generation",
+      "assetDirectory": "public/assets/level-0/generated/structural-anomalies",
+      "sourceScript": "tools/blender/create_level0_structural_anomalies.py",
+      "validatorScript": "tools/blender/validate_level0_structural_anomalies.py",
+      "metadataFile": "level0_pillar_grid_cell_metadata.json",
+      "productionApproval": "pending-visual-scale-lighting-and-in-engine-physics-review",
+      "measuredGeometry": {},
+      "candidateFiles": [],
+      "notes": "The Level 0 article describes pillar rooms with grid lattices, grouped dark floor holes and pale arch transition areas. Geometry dimensions are project art direction, not canon specifications. Pit meshes have true openings and no bottom. No spawning, fall handling, Peripheral Shift, non-Euclidean topology or runtime integration is included."
     }
   ]
 }

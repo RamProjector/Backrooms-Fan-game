@@ -175,3 +175,16 @@ A Level 0 build is not ready for gameplay review until all of the following are 
 ## Lore and license notes
 
 This spec paraphrases structural details from the current Level 0 article: https://backrooms-wiki.wikidot.com/level-0. The article's listed anomalies and their behaviours are lore anchors; all numeric dimensions, distance budgets, geometry construction values and probability tuning in this document are project-authored gameplay decisions. Preserve the source attribution and CC BY-SA 3.0 terms when redistributing adapted textual material. Do not copy the article's prose into in-game signage or dialogue.
+
+
+## 7. Static geometry candidate modules
+
+The first Blender geometry pass is separated into three independently exportable assets:
+
+- **Pillar-grid cell:** one 8 m × 8 m cell with a centered 1.10 m × 1.10 m, 3.20 m-tall column and shallow-pile carpet. The streamer instances the cell on a regular grid; the preview shows a 4 × 4 field. These are project-tuning dimensions.
+- **Grouped pit cluster:** one 7.2 m × 7.2 m patch with nine openings in a 3 × 3 grid. Opening diameters vary from roughly 1.1 m to 1.9 m. Carpet ring geometry surrounds each hole; dark shaft walls have no bottom cap. The fall destination remains unknown.
+- **Arch transition:** one 8 m-wide pale wallpaper wall with a genuine 1.8 m-wide semicircular opening and deeper carpet. It is a plain transition/dead-end module, not a gothic arch or decorative arcade.
+
+The hosted build uses Blender 4.5.17 and exports three GLB 2.0 modules with Rapier reference sidecars in glTF Y-up meters. The pillar cell has two fixed cuboid proxies. The pit cluster uses four non-overlapping floor plates per opening; validation rejects plates intruding into the void. The arch uses lower jamb/pier colliders, a header and 24 rotated cuboids approximating the curved band; validation protects walk-through clearance.
+
+**Status:** static evaluation candidates only. The actual game still needs in-level checks for scale, visual repetition, carpet continuity, lighting, player collision, streaming memory and performance. The meshes do not implement rarity, spawning, route graph changes, non-Euclidean topology, Peripheral Shift, blackout lighting/audio or pit-fall gameplay.

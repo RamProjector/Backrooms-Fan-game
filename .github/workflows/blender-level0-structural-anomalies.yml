@@ -1,0 +1,141 @@
+name: Build and validate Level 0 structural anomaly modules
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/blender-level0-structural-anomalies.yml"
+      - "tools/blender/create_level0_structural_anomalies.py"
+      - "tools/blender/validate_level0_structural_anomalies.py"
+      - "tools/blender/test_level0_structural_anomalies.py"
+      - "docs/LEVEL0_STRUCTURAL_GRAMMAR_SPEC.md"
+      - "public/assets/level-0/**"
+  push:
+    branches: [main, assets/level1-aquila-pipework]
+    paths:
+      - ".github/workflows/blender-level0-structural-anomalies.yml"
+      - "tools/blender/create_level0_structural_anomalies.py"
+      - "tools/blender/validate_level0_structural_anomalies.py"
+      - "tools/blender/test_level0_structural_anomalies.py"
+      - "docs/LEVEL0_STRUCTURAL_GRAMMAR_SPEC.md"
+      - "public/assets/level-0/**"
+permissions:
+  contents: write
+concurrency:
+  group: level0-structural-anomalies
+  cancel-in-progress: true
+jobs:
+  build:
+    name: Generate, validate and package Level 0 structural modules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Configure git object format
+        run: git config --global init.defaultObjectFormat sha256
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: \${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and test validators
+        run: |
+          python -m py_compile tools/blender/create_level0_structural_anomalies.py tools/blender/validate_level0_structural_anomalies.py tools/blender/test_level0_structural_anomalies.py
+          python -m unittest discover -s tools/blender -p "test_level0_structural_anomalies.py" -v
+      - name: Install Blender runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl xz-utils xvfb libx11-6 libxxf86vm1 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libice6 libgl1 libglu1-mesa libegl1 libglx-mesa0 libgl1-mesa-dri libdbus-1-3
+      - name: Download and verify Blender 4.5.17 LTS
+        run: |
+          set -euo pipefail
+          archive="blender-4.5.17-linux-x64.tar.xz"
+          sha="b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d"
+          primary="https://mirror.blender.org/release/Blender4.5/$archive"
+          fallback="https://mirror.clarkson.edu/blender/release/Blender4.5/$archive"
+          if ! curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 1800 "$primary" -o "/tmp/$archive"; then
+            rm -f "/tmp/$archive"
+            curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 1800 "$fallback" -o "/tmp/$archive"
+          fi
+          echo "$sha  /tmp/$archive" | sha256sum --check --strict
+          mkdir -p /opt/blender
+          tar -xJf "/tmp/$archive" -C /opt/blender --strip-components=1
+          /opt/blender/blender --version | head -n 3
+      - name: Generate Level 0 geometry and renders
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          BLENDER_USER_CONFIG: /tmp/blender-user-config
+          LEVEL0_ANOMALIES_OUTPUT: artifacts
+        run: xvfb-run -a /opt/blender/blender --background --factory-startup --python tools/blender/create_level0_structural_anomalies.py
+      - name: Check output files and PNG renders
+        run: |
+          python - <<'PY'
+          import struct
+          from pathlib import Path
+          root=Path("artifacts")
+          names=["level0_structural_anomalies.blend","level0_pillar_grid_cell.glb","level0_pillar_grid_cell_colliders.json","level0_pillar_grid_cell_metadata.json","level0_pillar_grid_cell_preview.png","level0_grouped_pit_cluster.glb","level0_grouped_pit_cluster_colliders.json","level0_grouped_pit_cluster_metadata.json","level0_grouped_pit_cluster_preview.png","level0_arch_transition_module.glb","level0_arch_transition_module_colliders.json","level0_arch_transition_module_metadata.json","level0_arch_transition_module_preview.png"]
+          for name in names:
+              p=root/name
+              if not p.is_file() or not p.stat().st_size: raise SystemExit(f"Missing output: {p}")
+              if name.endswith(".png"):
+                  h=p.read_bytes()[:24]
+                  if h[:8]!=b"\x89PNG\r\n\x1a\n": raise SystemExit(f"Invalid PNG: {p}")
+                  w,hh=struct.unpack(">II",h[16:24])
+                  if w<1200 or hh<900: raise SystemExit(f"Preview too small: {p} {w}x{hh}")
+          PY
+      - name: Validate exported GLBs and collider sidecars
+        run: python tools/blender/validate_level0_structural_anomalies.py --input-dir artifacts --report-dir artifacts
+      - name: Publish candidates and SHA-256 records
+        env:
+          TARGET_BRANCH: \${{ github.head_ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          target="public/assets/level-0/generated/structural-anomalies"
+          mkdir -p "$target"
+          cp artifacts/level0_structural_anomalies.blend "$target/"
+          cp artifacts/level0_*.glb "$target/"
+          cp artifacts/level0_*_colliders.json "$target/"
+          cp artifacts/level0_*_metadata.json "$target/"
+          cp artifacts/level0_*_validation.json "$target/"
+          cp artifacts/level0_*_preview.png "$target/"
+          cp tools/blender/create_level0_structural_anomalies.py tools/blender/validate_level0_structural_anomalies.py "$target/"
+          cat > "$target/ASSET_PROVENANCE.md" <<'EOF'
+          # Level 0 structural anomaly modules
+          Project-authored Blender meshes. Carpet 016 and Wallpaper 001 A source maps are ambientCG CC0 1.0 and remain under public/assets/level-0/. Dimensions and layout are project art direction, not canon. Static candidate only; no spawning, fall handling, Peripheral Shift or runtime integration.
+          EOF
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          target=Path("public/assets/level-0/generated/structural-anomalies")
+          files={}
+          for p in sorted(target.iterdir()):
+              if p.is_file() and p.name!="sha256.json":
+                  raw=p.read_bytes()
+                  files[p.name]={"sizeBytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+          (target/"sha256.json").write_text(json.dumps(files,indent=2)+"\n")
+          names={"pillar":"level0_pillar_validation.json","pits":"level0_pits_validation.json","arch":"level0_arch_validation.json"}
+          reports={k:json.loads((target/v).read_text()) for k,v in names.items()}
+          mp=Path("tools/assets/asset-manifest.json"); manifest=json.loads(mp.read_text())
+          entry=next(x for x in manifest["assets"] if x["id"]=="project-authored-level0-structural-anomalies")
+          entry["downloadStatus"]="generated-and-sha256-verified"
+          entry["assetDirectory"]=target.as_posix()
+          entry["candidateFiles"]=[{"path":k,**v} for k,v in sorted(files.items())]
+          entry["measuredGeometry"]=reports
+          entry["productionApproval"]="pending-visual-scale-lighting-and-in-engine-physics-review"
+          mp.write_text(json.dumps(manifest,indent=2)+"\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$target" tools/assets/asset-manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "assets: publish Level 0 anomaly candidates [skip ci]"
+            git push origin "HEAD:$TARGET_BRANCH"
+          fi
+      - name: Upload reproducible build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: level0-structural-anomalies-reproducible-build
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 14

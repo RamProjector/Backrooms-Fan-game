@@ -91,6 +91,21 @@ python tools/assets/verify_acquired_assets.py
 ```
 
 
+
+
+## Level 0 — structural anomaly geometry candidates
+
+The first static geometry pass is generated from \`LEVEL0_STRUCTURAL_GRAMMAR_SPEC.md\`:
+
+- One reusable 8 m pillar-grid cell with shallow carpet and one centered wallpapered column.
+- One 3 × 3 grouped pit cluster with nine actual openings and no modeled bottom.
+- One pale arch transition wall with a real walk-through opening and deeper carpet.
+- Surface maps reuse the repository's CC0 ambientCG Carpet 016 and Wallpaper 001 A packs.
+- Generator: \`tools/blender/create_level0_structural_anomalies.py\`; validator: \`tools/blender/validate_level0_structural_anomalies.py\`.
+- Output directory: \`public/assets/level-0/generated/structural-anomalies/\`.
+
+These models are static evaluation candidates. Dimensions and opening radii are project art direction, not canon specifications. The meshes do not implement rarity, spawning, Peripheral Shift, blackout behavior, fall handling or player collision integration. Production approval requires hosted Blender generation, GLB/collider validation and visual review.
+
 ## Level 1 — The Habitable Zone: Modular Pipes acquisition verified
 
 The current Backrooms Wikidot article distinguishes the broad halls from the tighter, more navigable concrete corridors. The Aquila Sector is described with grey walls and flooring, large concrete pillars, and small ceiling pipes that leak damp water. The asset pack below is a source kit only; use a subset of components for plausible overhead pipe runs rather than placing the whole kit as one prop.
