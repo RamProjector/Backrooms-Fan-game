@@ -1,0 +1,14 @@
+{
+  "glbBytes": 20709500,
+  "nodes": 6,
+  "meshes": 5,
+  "materials": 2,
+  "images": 6,
+  "textures": 6,
+  "triangles": 724,
+  "colliders": 28,
+  "openingWidthMeters": 1.8,
+  "verticalJambs": 2,
+  "archBandSegments": 24,
+  "validation": "passed"
+}

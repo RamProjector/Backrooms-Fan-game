@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "glTF Y-up",
+  "units": "meters",
+  "bodyType": "fixed",
+  "opening": {
+    "width": 1.8,
+    "springHeight": 2.05,
+    "innerRadius": 0.9,
+    "outerRadius": 1.12,
+    "locallyStable": true
+  },
+  "colliders": [
+    {
+      "name": "ArchTransitionFloor",
+      "shape": "cuboid",
+      "center": [
+        0,
+        -0.06,
+        0
+      ],
+      "halfExtents": [
+        4,
+        0.06,
+        4
+      ]
+    },
+    {
+      "name": "ArchLeftPier",
+      "shape": "cuboid",
+      "center": [
+        -2.45,
+        1.025,
+        0
+      ],
+      "halfExtents": [
+        1.55,
+        1.025,
+        0.12
+      ]
+    },
+    {
+      "name": "ArchRightPier",
+      "shape": "cuboid",
+      "center": [
+        2.45,
+        1.025,
+        0
+      ],
+      "halfExtents": [
+        1.55,
+        1.025,
+        0.12
+      ]
+    },
+    {
+      "name": "ArchHeadHeader",
+      "shape": "cuboid",
+      "center": [
+        0,
+        3.285,
+        0
+      ],
+      "halfExtents": [
+        4,
+        0.11499999999999999,
+        0.12
+      ]
+    },
+    {
+      "name": "ArchBandSegment_01",
+      "shape": "cuboid",
+      "center": [
+        1.007838,
+        2.116057,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7298641,
+        0.6835923
+      ]
+    },
+    {
+      "name": "ArchBandSegment_02",
+      "shape": "cuboid",
+      "center": [
+        0.990593,
+        2.247041,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7730105,
+        0.6343933
+      ]
+    },
+    {
+      "name": "ArchBandSegment_03",
+      "shape": "cuboid",
+      "center": [
+        0.956399,
+        2.374654,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.8128467,
+        0.5824777
+      ]
+    },
+    {
+      "name": "ArchBandSegment_04",
+      "shape": "cuboid",
+      "center": [
+        0.905841,
+        2.496712,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.8492022,
+        0.5280679
+      ]
+    },
+    {
+      "name": "ArchBandSegment_05",
+      "shape": "cuboid",
+      "center": [
+        0.839784,
+        2.611126,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.8819213,
+        0.4713967
+      ]
+    },
+    {
+      "name": "ArchBandSegment_06",
+      "shape": "cuboid",
+      "center": [
+        0.759358,
+        2.715939,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9108638,
+        0.412707
+      ]
+    },
+    {
+      "name": "ArchBandSegment_07",
+      "shape": "cuboid",
+      "center": [
+        0.665939,
+        2.809358,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9359059,
+        0.35225
+      ]
+    },
+    {
+      "name": "ArchBandSegment_08",
+      "shape": "cuboid",
+      "center": [
+        0.561126,
+        2.889784,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9569403,
+        0.2902847
+      ]
+    },
+    {
+      "name": "ArchBandSegment_09",
+      "shape": "cuboid",
+      "center": [
+        0.446712,
+        2.955841,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.973877,
+        0.2270763
+      ]
+    },
+    {
+      "name": "ArchBandSegment_10",
+      "shape": "cuboid",
+      "center": [
+        0.324654,
+        3.006399,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9866433,
+        0.1628955
+      ]
+    },
+    {
+      "name": "ArchBandSegment_11",
+      "shape": "cuboid",
+      "center": [
+        0.197041,
+        3.040593,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9951847,
+        0.0980171
+      ]
+    },
+    {
+      "name": "ArchBandSegment_12",
+      "shape": "cuboid",
+      "center": [
+        0.066057,
+        3.057838,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9994646,
+        0.0327191
+      ]
+    },
+    {
+      "name": "ArchBandSegment_13",
+      "shape": "cuboid",
+      "center": [
+        -0.066057,
+        3.057838,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9994646,
+        -0.0327191
+      ]
+    },
+    {
+      "name": "ArchBandSegment_14",
+      "shape": "cuboid",
+      "center": [
+        -0.197041,
+        3.040593,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9951847,
+        -0.0980171
+      ]
+    },
+    {
+      "name": "ArchBandSegment_15",
+      "shape": "cuboid",
+      "center": [
+        -0.324654,
+        3.006399,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9866433,
+        -0.1628955
+      ]
+    },
+    {
+      "name": "ArchBandSegment_16",
+      "shape": "cuboid",
+      "center": [
+        -0.446712,
+        2.955841,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.973877,
+        -0.2270763
+      ]
+    },
+    {
+      "name": "ArchBandSegment_17",
+      "shape": "cuboid",
+      "center": [
+        -0.561126,
+        2.889784,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9569403,
+        -0.2902847
+      ]
+    },
+    {
+      "name": "ArchBandSegment_18",
+      "shape": "cuboid",
+      "center": [
+        -0.665939,
+        2.809358,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9359059,
+        -0.35225
+      ]
+    },
+    {
+      "name": "ArchBandSegment_19",
+      "shape": "cuboid",
+      "center": [
+        -0.759358,
+        2.715939,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9108638,
+        -0.412707
+      ]
+    },
+    {
+      "name": "ArchBandSegment_20",
+      "shape": "cuboid",
+      "center": [
+        -0.839784,
+        2.611126,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.8819213,
+        -0.4713967
+      ]
+    },
+    {
+      "name": "ArchBandSegment_21",
+      "shape": "cuboid",
+      "center": [
+        -0.905841,
+        2.496712,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.8492022,
+        -0.5280679
+      ]
+    },
+    {
+      "name": "ArchBandSegment_22",
+      "shape": "cuboid",
+      "center": [
+        -0.956399,
+        2.374654,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.8128467,
+        -0.5824777
+      ]
+    },
+    {
+      "name": "ArchBandSegment_23",
+      "shape": "cuboid",
+      "center": [
+        -0.990593,
+        2.247041,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7730105,
+        -0.6343933
+      ]
+    },
+    {
+      "name": "ArchBandSegment_24",
+      "shape": "cuboid",
+      "center": [
+        -1.007838,
+        2.116057,
+        0
+      ],
+      "halfExtents": [
+        0.068104,
+        0.11,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7298641,
+        -0.6835923
+      ]
+    }
+  ]
+}

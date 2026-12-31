@@ -1,0 +1,18 @@
+{
+  "assetId": "level1-aquila-ceiling-pipework-polyhaven-adaptation",
+  "name": "Aquila Sector ceiling pipework \u2014 Poly Haven assembly",
+  "sourceProvider": "Poly Haven",
+  "sourcePage": "https://polyhaven.com/a/modular_pipes",
+  "sourceLicense": "CC0 1.0",
+  "sourceAuthor": "Kuutti Siitonen",
+  "sourceAssetDirectory": "public/assets/level-1/modular_pipes",
+  "sourceFormat": "2K glTF plus API-listed dependencies",
+  "sourceImageCountLoaded": 6,
+  "assemblyScript": "tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py",
+  "loreReference": "https://backrooms-wiki.wikidot.com/level-1",
+  "loreBoundary": "Small ceiling pipes are described in the Aquila Sector; exact routing, diameter, fitting layout and support spacing are art direction, not canon specifications.",
+  "geometrySource": "Selected original modular components from the CC0 Poly Haven kit, assembled with project-authored supports and presentation.",
+  "runtimeStatus": "candidate-not-integrated",
+  "waterSimulation": "not implemented; LeakAnchor_Aquila_01 is a disabled-by-default attachment point only",
+  "qualityStatus": "B-candidate pending visual and in-engine approval; retain the source kit attribution and do not call the render production-approved."
+}

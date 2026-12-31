@@ -14,6 +14,8 @@ This GitHub repository is being populated from the prior project workspace in ve
 - **Wallpaper 001 A** is downloaded from ambientCG and committed under `public/assets/level-0/wallpaper001a/`.
 - **Mounted Fluorescent Lights** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-0/mounted_fluorescent_lights/`.
 - **Modular Pipes** is downloaded from Poly Haven as 2K glTF plus all API-listed dependencies under `public/assets/level-1/modular_pipes/`, as a candidate source kit for the small overhead pipes described in Level 1's Aquila Sector.
+- **Level 0 structural anomaly candidates** are generated as separate Blender/GLB modules: a reusable pillar-grid cell, a grouped 3 × 3 pit cluster with no bottom, and a pale arch-transition opening. They reuse acquired CC0 Carpet 016 and Wallpaper 001 A PBR maps. Static evaluation-only assets; not implemented gameplay.
+- A sourced **Aquila ceiling-pipework assembly candidate** is generated from the CC0 kit under `public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven/`: two full-span 3.2 m runs, a T/riser, five paired hanger stations, 46 glTF nodes, 43 meshes, 17,342 triangles and eight fixed collider proxies. It is still evaluation-only; the leak anchor is inactive and no runtime, water or Rapier gameplay integration is claimed.
 - **Concrete Floor Worn 001** and **Concrete Wall 008** are acquired as distinct Level 1 2K PBR floor/wall candidates; in-engine approval remains pending.
 - All nine acquired packages have source/license records and per-file SHA-256 checksums.
 - CI re-hashes every acquired file from the committed repository tree and cross-checks the manifest, metadata, and license records.

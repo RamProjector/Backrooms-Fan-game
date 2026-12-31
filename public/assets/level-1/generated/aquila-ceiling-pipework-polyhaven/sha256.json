@@ -1,0 +1,42 @@
+{
+  "ASSET_PROVENANCE.md": {
+    "sizeBytes": 565,
+    "sha256": "ee04ae54c39e39a9d11475f27e084c0850a791cdac259ed9252effccd884fb9a"
+  },
+  "create_level1_aquila_ceiling_pipework_polyhaven.py": {
+    "sizeBytes": 24120,
+    "sha256": "fb70ed8cb9405288901c493ec2ed27a6f470c004f10ac16dc13d51bc7231807f"
+  },
+  "level1_aquila_ceiling_pipework_polyhaven.blend": {
+    "sizeBytes": 18494439,
+    "sha256": "5716014e240430eff059865b556afd1a38a5804c6ed39070d1bf297d50ea501f"
+  },
+  "level1_aquila_ceiling_pipework_polyhaven.glb": {
+    "sizeBytes": 9649744,
+    "sha256": "06a9b381e92a6192893d9299d34100dd19765d20adfb52238b52eef1dacde3c9"
+  },
+  "level1_aquila_ceiling_pipework_polyhaven_colliders.json": {
+    "sizeBytes": 2811,
+    "sha256": "ded7f3e2e383c57d252c5a55933ef2cb5c3a2e6531cda74313f8975a5bac7215"
+  },
+  "level1_aquila_ceiling_pipework_polyhaven_detail.png": {
+    "sizeBytes": 1629521,
+    "sha256": "e8789665a8bca5df4be9e30e926210c95c8c92ca4b31cd5d482bfbceab5b758a"
+  },
+  "level1_aquila_ceiling_pipework_polyhaven_metadata.json": {
+    "sizeBytes": 1248,
+    "sha256": "7c21cb97b9ad902c17f24844b1a72de7d7a8962a382f51d3dd24da1170260d53"
+  },
+  "level1_aquila_ceiling_pipework_polyhaven_preview.png": {
+    "sizeBytes": 1527363,
+    "sha256": "3ce09cee1f986f245cab3ea11728a29bff3c2e122b16a9c9c7c03f3427706c95"
+  },
+  "level1_aquila_ceiling_pipework_polyhaven_validation.json": {
+    "sizeBytes": 1637,
+    "sha256": "7ff74df0660abe232cbabdf5a01fd976ce31f1c2040c8f2357712ee0df5a172b"
+  },
+  "validate_level1_aquila_ceiling_pipework_polyhaven.py": {
+    "sizeBytes": 12333,
+    "sha256": "bbf0cd538fc5f835d8e6f795ca88b6141c0760dd60c2a28c43974d75c94ab304"
+  }
+}

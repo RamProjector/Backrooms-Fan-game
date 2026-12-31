@@ -1,0 +1,14 @@
+{
+  "glbBytes": 13846888,
+  "nodes": 19,
+  "meshes": 18,
+  "materials": 2,
+  "images": 3,
+  "textures": 3,
+  "triangles": 9216,
+  "colliders": 36,
+  "openingCount": 9,
+  "bottomMeshes": 0,
+  "pattern": "3x3 grouped grid",
+  "validation": "passed"
+}

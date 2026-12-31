@@ -1,0 +1,15 @@
+{
+  "assetId": "level1-aquila-ceiling-pipework-authored",
+  "name": "Aquila Sector ceiling pipework module",
+  "source": "Original Blender-authored geometry in this repository",
+  "loreReference": "https://backrooms-wiki.wikidot.com/level-1",
+  "loreBasis": "The Level 1 article describes small ceiling pipes that leak damp water in the Aquila Sector.",
+  "designBoundary": "Pipe diameters, route, support spacing, fittings, materials and leak location are art-direction choices, not canon specifications.",
+  "license": "Original project-authored geometry; no third-party model or texture binaries are included.",
+  "generator": "tools/blender/create_level1_aquila_ceiling_pipework.py",
+  "units": "meters",
+  "coordinateSystem": "glTF Y-up",
+  "staticGeometryMergedByMaterial": true,
+  "runtimeStatus": "candidate-not-integrated",
+  "waterSimulation": "not implemented; LeakAnchor_Aquila_01 is a future attachment point only"
+}

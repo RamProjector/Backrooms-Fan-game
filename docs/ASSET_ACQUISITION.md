@@ -2,6 +2,8 @@
 
 ## Verified Level 0 asset acquisitions
 
+The Level 0 structural generation rules are documented in [LEVEL0_STRUCTURAL_GRAMMAR_SPEC.md](LEVEL0_STRUCTURAL_GRAMMAR_SPEC.md). It records the canon-backed arches, pillar rooms, grouped holes, blackout zones, red rooms and Peripheral Shift behaviours, while labeling the game's rarity budgets and dimensions as project tuning. The pillar-grid cell, grouped pit cluster and arch-transition modules have now been generated and structurally validated as static evaluation candidates; they are not a completed level or runtime gameplay integration.
+
 Three external asset packages have now been downloaded from their official providers, SHA-256 verified, and committed. All are CC0 1.0 Universal. Their exact sources, licenses, retrieval timestamps, and per-file hashes are preserved beside the binaries.
 
 ### Carpet 016 — ambientCG
@@ -88,6 +90,21 @@ Run the verifier from the repository root:
 python tools/assets/verify_acquired_assets.py
 ```
 
+
+
+
+## Level 0 — structural anomaly geometry candidates
+
+The first static geometry pass is generated from \`LEVEL0_STRUCTURAL_GRAMMAR_SPEC.md\`:
+
+- One reusable 8 m pillar-grid cell with shallow carpet and one centered wallpapered column.
+- One 3 × 3 grouped pit cluster with nine actual openings and no modeled bottom.
+- One pale arch transition wall with a real walk-through opening and deeper carpet.
+- Surface maps reuse the repository's CC0 ambientCG Carpet 016 and Wallpaper 001 A packs.
+- Generator: \`tools/blender/create_level0_structural_anomalies.py\`; validator: \`tools/blender/validate_level0_structural_anomalies.py\`.
+- Output directory: \`public/assets/level-0/generated/structural-anomalies/\`.
+
+These models are static evaluation candidates. Dimensions and opening radii are project art direction, not canon specifications. The meshes do not implement rarity, spawning, Peripheral Shift, blackout behavior, fall handling or player collision integration. Production approval requires hosted Blender generation, GLB/collider validation and visual review.
 
 ## Level 1 — The Habitable Zone: Modular Pipes acquisition verified
 
@@ -210,3 +227,41 @@ Source-lore reference: https://backrooms-wiki.wikidot.com/level-1. Keep the crat
 Do not place this model in the final level merely because it downloads successfully. Inspect the metal finish, timber, bolts, shelf spacing, dimensions, material response, and fit against the Level 1 architecture. Reject or rework it if its contemporary styling conflicts with the abandoned setting. The acquired model should only be treated as an optional shelf reference until reviewed in-engine.
 
 Workflow: `.github/workflows/download-level1-steel-frame-shelves.yml`.
+
+## Level 1 — Aquila Sector ceiling pipework (project-authored candidate)
+
+A small overhead pipework module has been authored in Blender as a structural candidate for the Aquila Sector. The Level 1 Wikidot describes small ceiling pipes that can leak damp water; it does not specify their exact route, dimensions, fitting design, support spacing or material finish. Those details remain art-direction choices, not canon claims.
+
+- Editable source: `tools/blender/create_level1_aquila_ceiling_pipework.py`.
+- Native Blender project: `public/assets/level-1/generated/aquila-ceiling-pipework/level1_aquila_ceiling_pipework.blend`.
+- Runtime interchange candidate: `public/assets/level-1/generated/aquila-ceiling-pipework/level1_aquila_ceiling_pipework.glb`.
+- Geometry report: 32,888 triangles, 6 glTF nodes, 4 material-merged pipework meshes and 4 material slots.
+- Physics reference: 7 conservative collider proxies in `level1_aquila_ceiling_pipework_colliders.json`; the named leak anchor is disabled by default and is not a water simulation.
+- Blender verification: hosted Blender 4.5.17 build succeeded; export validation checks the GLB object nodes, PBR material slots, triangle geometry, collider bounds, leak-anchor default state, and 1600 × 1200 inspection renders.
+- Local/CI validator tests: 5 offline contract tests pass.
+- Provenance and per-file SHA-256 records are stored beside the generated outputs in `ASSET_PROVENANCE.md` and `sha256.json`.
+
+**Quality status: C-candidate / evaluation-only.** The first inspection renders look like a clean structural prototype, not a photoreal final asset. It has no dedicated high-resolution weathering/roughness/normal texture set, and it has not been integrated into a running Three.js scene. Do not mark it production-approved or use the presence of a Blender file as proof of in-game visual quality. Next art pass should refine metal response, accumulated grime, joint variation, scale and attachment detail against the separately acquired Poly Haven Modular Pipes source kit, then compare them in the actual Level 1 lighting. The procedural damp-water effect, puddles, dripping audio and wet-floor behavior remain separate runtime systems.
+
+## Level 1 — Aquila Sector ceiling pipework: sourced assembly candidate
+
+A second Aquila pipework model has been generated from selected components in the repository's already-acquired Poly Haven Modular Pipes kit. It keeps the source kit's weathered metal PBR maps and adds a project-authored pipe arrangement, ceiling supports, clamps and physics reference data.
+
+- **Lore boundary:** the Level 1 article describes grey walls and flooring, huge concrete pillars, and small ceiling pipes that leak damp water in the Aquila Sector. It does not prescribe this assembly's exact route, pipe diameter, material finish, fittings, support spacing or leak position. Those remain art-direction choices.
+- **Source kit:** `public/assets/level-1/modular_pipes/`.
+- **Original source:** https://polyhaven.com/a/modular_pipes.
+- **Creator / license:** Kuutti Siitonen; CC0 1.0. Source provenance is preserved in `ASSET_PROVENANCE.md`.
+- **Geometry:** two parallel 3.2 m small-diameter runs; the main run has one T fitting and a short vertical ceiling riser. The lower parallel run now spans the complete support grid. Five paired hanger stations use project-authored clamps, rods, anchor plates and fasteners.
+- **Source components:** thin metal 200 cm, 100 cm, 60 cm, 40 cm, 20 cm and 10 cm pipe sections; a thin T fitting; and a small support component.
+- **PBR payload:** one material with three embedded 2K metal maps in the GLB (diffuse, OpenGL normal, and packed ambient-occlusion/roughness/metallic). The packed ARM image is referenced by both glTF `occlusionTexture` and `metallicRoughnessTexture`: red carries AO, green roughness, and blue metallic. The source kit's PVC maps are not included in this metal-only assembly.
+- **Generated output:** `public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven/`.
+- **Editable Blender source:** `level1_aquila_ceiling_pipework_polyhaven.blend`; deterministic generator: `tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py`.
+- **Runtime interchange:** `level1_aquila_ceiling_pipework_polyhaven.glb` (GLB 2.0, approximately 9.65 MB).
+- **Measured geometry:** 46 glTF nodes, 43 meshes, 17,342 triangles, 1 PBR material, 3 embedded images/textures.
+- **Physics reference:** 8 fixed cuboid proxies in glTF Y-up meters: two complete pipe runs, one vertical T-riser proxy, and five support-station proxies. The sidecar is conservative broad-phase data and still requires checking against the real ceiling and Rapier integration.
+- **Leak point:** `LeakAnchor_Aquila_01` is an attachment marker disabled by default. It does not implement water, droplets, puddles, audio, wet-floor behavior or gameplay.
+- **Build verification:** pinned Blender 4.5.17 LTS; generation, 1600 × 1200 overview/detail PNG checks, GLB/PBR checks, collider checks and SHA-256 publication passed in GitHub Actions. Thirteen offline contract tests cover embedded textures, packed AO/MR texture sharing, node placement, support count/clearance, collider orientation and the disabled leak anchor.
+
+**Quality status: B-candidate / evaluation-only.** The inspection renders now show a continuous T junction, ceiling riser and five support stations with the lower pipe extending beneath every hanger. This is a structurally validated source-kit assembly, not a photoreal final asset or a canon-exact installation. It has not been placed in the live Three.js level or tested for player scale, in-engine lighting, draw calls, GPU memory, Rapier contact behavior or collision clearance. Production approval remains pending those checks.
+
+Keep this assembly scoped to Aquila-like areas where ceiling pipework is supported by the article. Do not reuse it as generic decoration throughout the Level 1 Halls or Corridors.

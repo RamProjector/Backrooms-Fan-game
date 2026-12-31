@@ -1,0 +1,12 @@
+{
+  "glbBytes": 20676104,
+  "nodes": 3,
+  "meshes": 2,
+  "materials": 2,
+  "images": 6,
+  "textures": 6,
+  "triangles": 120,
+  "colliders": 2,
+  "cellWidthMeters": 8.0,
+  "validation": "passed"
+}

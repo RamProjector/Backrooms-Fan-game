@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "glTF Y-up",
+  "units": "meters",
+  "bodyType": "fixed",
+  "cluster": {
+    "pattern": "3x3 grouped grid",
+    "tileSize": 2.4,
+    "openingCount": 9,
+    "openings": [
+      {
+        "id": "Pit_01",
+        "center": [
+          -2.4,
+          0,
+          2.4
+        ],
+        "radius": 0.595,
+        "nominalRadius": 0.55,
+        "hasBottom": false
+      },
+      {
+        "id": "Pit_02",
+        "center": [
+          0.0,
+          0,
+          2.4
+        ],
+        "radius": 0.785,
+        "nominalRadius": 0.74,
+        "hasBottom": false
+      },
+      {
+        "id": "Pit_03",
+        "center": [
+          2.4,
+          0,
+          2.4
+        ],
+        "radius": 0.665,
+        "nominalRadius": 0.62,
+        "hasBottom": false
+      },
+      {
+        "id": "Pit_04",
+        "center": [
+          -2.4,
+          0,
+          -0.0
+        ],
+        "radius": 0.905,
+        "nominalRadius": 0.86,
+        "hasBottom": false
+      },
+      {
+        "id": "Pit_05",
+        "center": [
+          0.0,
+          0,
+          -0.0
+        ],
+        "radius": 0.615,
+        "nominalRadius": 0.57,
+        "hasBottom": false
+      },
+      {
+        "id": "Pit_06",
+        "center": [
+          2.4,
+          0,
+          -0.0
+        ],
+        "radius": 0.805,
+        "nominalRadius": 0.76,
+        "hasBottom": false
+      },
+      {
+        "id": "Pit_07",
+        "center": [
+          -2.4,
+          0,
+          -2.4
+        ],
+        "radius": 0.725,
+        "nominalRadius": 0.68,
+        "hasBottom": false
+      },
+      {
+        "id": "Pit_08",
+        "center": [
+          0.0,
+          0,
+          -2.4
+        ],
+        "radius": 0.955,
+        "nominalRadius": 0.91,
+        "hasBottom": false
+      },
+      {
+        "id": "Pit_09",
+        "center": [
+          2.4,
+          0,
+          -2.4
+        ],
+        "radius": 0.635,
+        "nominalRadius": 0.59,
+        "hasBottom": false
+      }
+    ],
+    "noBottom": true
+  },
+  "colliders": [
+    {
+      "name": "Pit_01_Floor_Top",
+      "shape": "cuboid",
+      "center": [
+        -2.4,
+        -0.06,
+        1.5025
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.30249999999999994
+      ],
+      "pitId": "Pit_01"
+    },
+    {
+      "name": "Pit_01_Floor_Bottom",
+      "shape": "cuboid",
+      "center": [
+        -2.4,
+        -0.06,
+        3.2975
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.30249999999999994
+      ],
+      "pitId": "Pit_01"
+    },
+    {
+      "name": "Pit_01_Floor_Right",
+      "shape": "cuboid",
+      "center": [
+        -1.5025,
+        -0.06,
+        2.4
+      ],
+      "halfExtents": [
+        0.30249999999999994,
+        0.06,
+        0.5950000000000001
+      ],
+      "pitId": "Pit_01"
+    },
+    {
+      "name": "Pit_01_Floor_Left",
+      "shape": "cuboid",
+      "center": [
+        -3.2975,
+        -0.06,
+        2.4
+      ],
+      "halfExtents": [
+        0.30249999999999994,
+        0.06,
+        0.5950000000000001
+      ],
+      "pitId": "Pit_01"
+    },
+    {
+      "name": "Pit_02_Floor_Top",
+      "shape": "cuboid",
+      "center": [
+        0.0,
+        -0.06,
+        1.4075
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.20749999999999996
+      ],
+      "pitId": "Pit_02"
+    },
+    {
+      "name": "Pit_02_Floor_Bottom",
+      "shape": "cuboid",
+      "center": [
+        0.0,
+        -0.06,
+        3.3925
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.20749999999999996
+      ],
+      "pitId": "Pit_02"
+    },
+    {
+      "name": "Pit_02_Floor_Right",
+      "shape": "cuboid",
+      "center": [
+        0.9925,
+        -0.06,
+        2.4
+      ],
+      "halfExtents": [
+        0.20749999999999996,
+        0.06,
+        0.785
+      ],
+      "pitId": "Pit_02"
+    },
+    {
+      "name": "Pit_02_Floor_Left",
+      "shape": "cuboid",
+      "center": [
+        -0.9925,
+        -0.06,
+        2.4
+      ],
+      "halfExtents": [
+        0.20749999999999996,
+        0.06,
+        0.785
+      ],
+      "pitId": "Pit_02"
+    },
+    {
+      "name": "Pit_03_Floor_Top",
+      "shape": "cuboid",
+      "center": [
+        2.4,
+        -0.06,
+        1.4675
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.26749999999999996
+      ],
+      "pitId": "Pit_03"
+    },
+    {
+      "name": "Pit_03_Floor_Bottom",
+      "shape": "cuboid",
+      "center": [
+        2.4,
+        -0.06,
+        3.3325
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.26749999999999996
+      ],
+      "pitId": "Pit_03"
+    },
+    {
+      "name": "Pit_03_Floor_Right",
+      "shape": "cuboid",
+      "center": [
+        3.3325,
+        -0.06,
+        2.4
+      ],
+      "halfExtents": [
+        0.26749999999999996,
+        0.06,
+        0.665
+      ],
+      "pitId": "Pit_03"
+    },
+    {
+      "name": "Pit_03_Floor_Left",
+      "shape": "cuboid",
+      "center": [
+        1.4675,
+        -0.06,
+        2.4
+      ],
+      "halfExtents": [
+        0.26749999999999996,
+        0.06,
+        0.665
+      ],
+      "pitId": "Pit_03"
+    },
+    {
+      "name": "Pit_04_Floor_Top",
+      "shape": "cuboid",
+      "center": [
+        -2.4,
+        -0.06,
+        -1.0525
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.14749999999999996
+      ],
+      "pitId": "Pit_04"
+    },
+    {
+      "name": "Pit_04_Floor_Bottom",
+      "shape": "cuboid",
+      "center": [
+        -2.4,
+        -0.06,
+        1.0525
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.14749999999999996
+      ],
+      "pitId": "Pit_04"
+    },
+    {
+      "name": "Pit_04_Floor_Right",
+      "shape": "cuboid",
+      "center": [
+        -1.3475,
+        -0.06,
+        -0.0
+      ],
+      "halfExtents": [
+        0.14749999999999996,
+        0.06,
+        0.905
+      ],
+      "pitId": "Pit_04"
+    },
+    {
+      "name": "Pit_04_Floor_Left",
+      "shape": "cuboid",
+      "center": [
+        -3.4525,
+        -0.06,
+        -0.0
+      ],
+      "halfExtents": [
+        0.14749999999999996,
+        0.06,
+        0.905
+      ],
+      "pitId": "Pit_04"
+    },
+    {
+      "name": "Pit_05_Floor_Top",
+      "shape": "cuboid",
+      "center": [
+        0.0,
+        -0.06,
+        -0.9075
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.2925
+      ],
+      "pitId": "Pit_05"
+    },
+    {
+      "name": "Pit_05_Floor_Bottom",
+      "shape": "cuboid",
+      "center": [
+        0.0,
+        -0.06,
+        0.9075
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.2925
+      ],
+      "pitId": "Pit_05"
+    },
+    {
+      "name": "Pit_05_Floor_Right",
+      "shape": "cuboid",
+      "center": [
+        0.9075,
+        -0.06,
+        -0.0
+      ],
+      "halfExtents": [
+        0.2925,
+        0.06,
+        0.615
+      ],
+      "pitId": "Pit_05"
+    },
+    {
+      "name": "Pit_05_Floor_Left",
+      "shape": "cuboid",
+      "center": [
+        -0.9075,
+        -0.06,
+        -0.0
+      ],
+      "halfExtents": [
+        0.2925,
+        0.06,
+        0.615
+      ],
+      "pitId": "Pit_05"
+    },
+    {
+      "name": "Pit_06_Floor_Top",
+      "shape": "cuboid",
+      "center": [
+        2.4,
+        -0.06,
+        -1.0025
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.19749999999999995
+      ],
+      "pitId": "Pit_06"
+    },
+    {
+      "name": "Pit_06_Floor_Bottom",
+      "shape": "cuboid",
+      "center": [
+        2.4,
+        -0.06,
+        1.0025
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.19749999999999995
+      ],
+      "pitId": "Pit_06"
+    },
+    {
+      "name": "Pit_06_Floor_Right",
+      "shape": "cuboid",
+      "center": [
+        3.4025,
+        -0.06,
+        -0.0
+      ],
+      "halfExtents": [
+        0.19749999999999995,
+        0.06,
+        0.805
+      ],
+      "pitId": "Pit_06"
+    },
+    {
+      "name": "Pit_06_Floor_Left",
+      "shape": "cuboid",
+      "center": [
+        1.3975,
+        -0.06,
+        -0.0
+      ],
+      "halfExtents": [
+        0.19749999999999995,
+        0.06,
+        0.805
+      ],
+      "pitId": "Pit_06"
+    },
+    {
+      "name": "Pit_07_Floor_Top",
+      "shape": "cuboid",
+      "center": [
+        -2.4,
+        -0.06,
+        -3.3625
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.23749999999999993
+      ],
+      "pitId": "Pit_07"
+    },
+    {
+      "name": "Pit_07_Floor_Bottom",
+      "shape": "cuboid",
+      "center": [
+        -2.4,
+        -0.06,
+        -1.4375
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.23749999999999993
+      ],
+      "pitId": "Pit_07"
+    },
+    {
+      "name": "Pit_07_Floor_Right",
+      "shape": "cuboid",
+      "center": [
+        -1.4375,
+        -0.06,
+        -2.4
+      ],
+      "halfExtents": [
+        0.23749999999999993,
+        0.06,
+        0.7250000000000001
+      ],
+      "pitId": "Pit_07"
+    },
+    {
+      "name": "Pit_07_Floor_Left",
+      "shape": "cuboid",
+      "center": [
+        -3.3625,
+        -0.06,
+        -2.4
+      ],
+      "halfExtents": [
+        0.23749999999999993,
+        0.06,
+        0.7250000000000001
+      ],
+      "pitId": "Pit_07"
+    },
+    {
+      "name": "Pit_08_Floor_Top",
+      "shape": "cuboid",
+      "center": [
+        0.0,
+        -0.06,
+        -3.4775
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.12249999999999994
+      ],
+      "pitId": "Pit_08"
+    },
+    {
+      "name": "Pit_08_Floor_Bottom",
+      "shape": "cuboid",
+      "center": [
+        0.0,
+        -0.06,
+        -1.3225
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.12249999999999994
+      ],
+      "pitId": "Pit_08"
+    },
+    {
+      "name": "Pit_08_Floor_Right",
+      "shape": "cuboid",
+      "center": [
+        1.0775,
+        -0.06,
+        -2.4
+      ],
+      "halfExtents": [
+        0.12249999999999994,
+        0.06,
+        0.9550000000000001
+      ],
+      "pitId": "Pit_08"
+    },
+    {
+      "name": "Pit_08_Floor_Left",
+      "shape": "cuboid",
+      "center": [
+        -1.0775,
+        -0.06,
+        -2.4
+      ],
+      "halfExtents": [
+        0.12249999999999994,
+        0.06,
+        0.9550000000000001
+      ],
+      "pitId": "Pit_08"
+    },
+    {
+      "name": "Pit_09_Floor_Top",
+      "shape": "cuboid",
+      "center": [
+        2.4,
+        -0.06,
+        -3.3175
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.2825
+      ],
+      "pitId": "Pit_09"
+    },
+    {
+      "name": "Pit_09_Floor_Bottom",
+      "shape": "cuboid",
+      "center": [
+        2.4,
+        -0.06,
+        -1.4825
+      ],
+      "halfExtents": [
+        1.2,
+        0.06,
+        0.2825
+      ],
+      "pitId": "Pit_09"
+    },
+    {
+      "name": "Pit_09_Floor_Right",
+      "shape": "cuboid",
+      "center": [
+        3.3175,
+        -0.06,
+        -2.4
+      ],
+      "halfExtents": [
+        0.2825,
+        0.06,
+        0.635
+      ],
+      "pitId": "Pit_09"
+    },
+    {
+      "name": "Pit_09_Floor_Left",
+      "shape": "cuboid",
+      "center": [
+        1.4825,
+        -0.06,
+        -2.4
+      ],
+      "halfExtents": [
+        0.2825,
+        0.06,
+        0.635
+      ],
+      "pitId": "Pit_09"
+    }
+  ]
+}

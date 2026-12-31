@@ -1,0 +1,274 @@
+name: Build and validate Level 1 Aquila ceiling pipework
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/blender-level1-aquila-ceiling-pipework.yml'
+      - 'tools/blender/create_level1_aquila_ceiling_pipework.py'
+      - 'tools/blender/validate_level1_aquila_ceiling_pipework.py'
+      - 'tools/blender/test_level1_aquila_pipework_validator.py'
+      - 'tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py'
+      - 'tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py'
+      - 'tools/blender/test_level1_aquila_polyhaven_validator.py'
+      - 'docs/LEVEL1_AQUILA_CEILING_PIPEWORK_SPEC.md'
+      - 'public/assets/level-1/generated/aquila-ceiling-pipework/**'
+      - 'public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/blender-level1-aquila-ceiling-pipework.yml'
+      - 'tools/blender/create_level1_aquila_ceiling_pipework.py'
+      - 'tools/blender/validate_level1_aquila_ceiling_pipework.py'
+      - 'tools/blender/test_level1_aquila_pipework_validator.py'
+      - 'tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py'
+      - 'tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py'
+      - 'tools/blender/test_level1_aquila_polyhaven_validator.py'
+      - 'docs/LEVEL1_AQUILA_CEILING_PIPEWORK_SPEC.md'
+      - 'public/assets/level-1/generated/aquila-ceiling-pipework/**'
+      - 'public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.event_name == 'push' && 'blender-asset-pipeline-main' || format('aquila-pipework-{0}', github.ref) }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Generate, validate and package Aquila pipework
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+
+      - name: Check out pull-request branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Python for offline validation
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Compile authoring and validation scripts
+        run: |
+          python -m py_compile \
+            tools/blender/create_level1_aquila_ceiling_pipework.py \
+            tools/blender/validate_level1_aquila_ceiling_pipework.py \
+            tools/blender/test_level1_aquila_pipework_validator.py \
+            tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py \
+            tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py \
+            tools/blender/test_level1_aquila_polyhaven_validator.py
+
+      - name: Run offline GLB and collider contract tests
+        run: |
+          python -m unittest discover -s tools/blender -p 'test_level1_aquila_pipework_validator.py' -v
+          python -m unittest discover -s tools/blender -p 'test_level1_aquila_polyhaven_validator.py' -v
+
+      - name: Validate the committed candidate binary
+        run: |
+          python tools/blender/validate_level1_aquila_ceiling_pipework.py \
+            --input public/assets/level-1/generated/aquila-ceiling-pipework/level1_aquila_ceiling_pipework.glb \
+            --colliders public/assets/level-1/generated/aquila-ceiling-pipework/level1_aquila_ceiling_pipework_colliders.json \
+            --report /tmp/aquila-committed-validation.json
+          cat /tmp/aquila-committed-validation.json
+
+      - name: Validate the committed Poly Haven source-kit candidate
+        run: |
+          python tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py \
+            --input public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven/level1_aquila_ceiling_pipework_polyhaven.glb \
+            --colliders public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven/level1_aquila_ceiling_pipework_polyhaven_colliders.json \
+            --report /tmp/aquila-polyhaven-committed-validation.json
+          cat /tmp/aquila-polyhaven-committed-validation.json
+
+      - name: Verify committed Aquila manifest checksums
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          manifest = json.loads(Path("tools/assets/asset-manifest.json").read_text())
+          entry = next(a for a in manifest["assets"] if a["id"] == "polyhaven-level1-aquila-pipework-assembly")
+          base = Path(entry["assetDirectory"])
+          for item in entry["candidateFiles"]:
+              path = base / item["path"]
+              if not path.is_file():
+                  raise SystemExit(f"Missing committed Aquila candidate file: {path}")
+              raw = path.read_bytes()
+              if len(raw) != item["sizeBytes"]:
+                  raise SystemExit(f"Size mismatch: {path}")
+              if hashlib.sha256(raw).hexdigest() != item["sha256"]:
+                  raise SystemExit(f"SHA-256 mismatch: {path}")
+          print(f"Verified {len(entry['candidateFiles'])} committed Aquila candidate files.")
+          PY
+
+      - name: Install Blender runtime libraries and virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            curl xz-utils xvfb \
+            libx11-6 libxxf86vm1 libxi6 libxrender1 libxfixes3 \
+            libxkbcommon0 libsm6 libice6 libgl1 libglu1-mesa \
+            libegl1 libglx-mesa0 libgl1-mesa-dri libdbus-1-3
+
+      - name: Restore pinned Blender archive from Actions cache
+        id: blender-archive-cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender-4.5.17-linux-x64.tar.xz
+          key: blender-4.5.17-linux-x64-b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d
+
+      - name: Download and verify pinned Blender 4.5.17 LTS
+        run: |
+          set -euo pipefail
+          archive='blender-4.5.17-linux-x64.tar.xz'
+          archive_path="/tmp/$archive"
+          expected_sha256='b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d'
+
+          if [[ ! -s "$archive_path" ]] || ! echo "$expected_sha256  $archive_path" | sha256sum --check --status; then
+            rm -f "$archive_path"
+            urls=(
+              "https://mirror.blender.org/release/Blender4.5/$archive"
+              "https://mirror.clarkson.edu/blender/release/Blender4.5/$archive"
+              "https://mirrors.aliyun.com/blender/release/Blender4.5/$archive"
+              "https://mirror.nju.edu.cn/blender/blender-release/Blender4.5/$archive"
+              "https://mirrors.zju.edu.cn/blender/release/Blender4.5/$archive"
+            )
+            downloaded=0
+            for url in "${urls[@]}"; do
+              candidate="${archive_path}.part"
+              rm -f "$candidate"
+              echo "Trying pinned Blender archive mirror: $url"
+              if curl --fail --location --show-error --connect-timeout 20 --max-time 600 "$url" -o "$candidate"; then
+                if echo "$expected_sha256  $candidate" | sha256sum --check --strict; then
+                  mv "$candidate" "$archive_path"
+                  downloaded=1
+                  break
+                fi
+                echo "Mirror returned an archive with the wrong SHA-256; trying next mirror." >&2
+              fi
+              rm -f "$candidate"
+            done
+            if [[ "$downloaded" != 1 ]]; then
+              echo "Unable to obtain the exact Blender 4.5.17 archive from any verified mirror." >&2
+              exit 1
+            fi
+          fi
+
+          echo "$expected_sha256  $archive_path" | sha256sum --check --strict
+          mkdir -p /opt/blender
+          tar -xJf "$archive_path" -C /opt/blender --strip-components=1
+          /opt/blender/blender --version | head -n 3
+
+      - name: Generate Poly Haven source-kit assembly variant
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          BLENDER_USER_CONFIG: /tmp/blender-user-config
+        run: |
+          xvfb-run -a /opt/blender/blender \
+            --background --factory-startup \
+            --python tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py
+
+      - name: Validate generated source-kit files and inspection renders
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import struct
+          from pathlib import Path
+          root = Path('artifacts')
+          required = [
+              'level1_aquila_ceiling_pipework_polyhaven.blend',
+              'level1_aquila_ceiling_pipework_polyhaven.glb',
+              'level1_aquila_ceiling_pipework_polyhaven_colliders.json',
+              'level1_aquila_ceiling_pipework_polyhaven_metadata.json',
+              'level1_aquila_ceiling_pipework_polyhaven_preview.png',
+              'level1_aquila_ceiling_pipework_polyhaven_detail.png',
+          ]
+          for name in required:
+              path = root / name
+              if not path.is_file() or path.stat().st_size == 0:
+                  raise SystemExit(f'Missing or empty source-kit output: {path}')
+          for name in required[-2:]:
+              with (root / name).open('rb') as stream:
+                  header = stream.read(24)
+              if header[:8] != b'\x89PNG\r\n\x1a\n':
+                  raise SystemExit(f'Invalid inspection PNG: {name}')
+              width, height = struct.unpack('>II', header[16:24])
+              if width < 1200 or height < 900:
+                  raise SystemExit(f'Inspection PNG too small: {name} {width}x{height}')
+          print('Sourced Blender project, GLB, sidecar and full-resolution previews exist.')
+          PY
+
+      - name: Validate Poly Haven source-kit model and embedded PBR payload
+        run: python tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py --input artifacts/level1_aquila_ceiling_pipework_polyhaven.glb --colliders artifacts/level1_aquila_ceiling_pipework_polyhaven_colliders.json --report artifacts/level1_aquila_ceiling_pipework_polyhaven_validation.json
+
+      - name: Publish the validated Poly Haven candidate and manifest hashes
+        if: github.event_name == 'push'
+        env:
+          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          target='public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven'
+          mkdir -p "$target"
+          cp artifacts/level1_aquila_ceiling_pipework_polyhaven.glb "$target/"
+          cp artifacts/level1_aquila_ceiling_pipework_polyhaven.blend "$target/"
+          cp artifacts/level1_aquila_ceiling_pipework_polyhaven_preview.png "$target/"
+          cp artifacts/level1_aquila_ceiling_pipework_polyhaven_detail.png "$target/"
+          cp artifacts/level1_aquila_ceiling_pipework_polyhaven_colliders.json "$target/"
+          cp artifacts/level1_aquila_ceiling_pipework_polyhaven_metadata.json "$target/"
+          cp artifacts/level1_aquila_ceiling_pipework_polyhaven_validation.json "$target/"
+          cp tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py "$target/"
+          cp tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py "$target/"
+          cat > "$target/ASSET_PROVENANCE.md" <<'EOF'
+          # Aquila source-kit assembly — provenance
+
+          Derived assembly using selected geometry and PBR maps from Poly Haven's Modular Pipes asset by Kuutti Siitonen, CC0 1.0: https://polyhaven.com/a/modular_pipes. The original source package remains preserved at public/assets/level-1/modular_pipes/. The arrangement, support details, preview staging, collider sidecar and integration metadata are project-authored. The Level 1 lore reference does not prescribe the exact pipe route or dimensions. This remains an evaluation candidate pending visual and in-engine approval.
+          EOF
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          target = Path('public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven')
+          files = {}
+          for path in sorted(target.iterdir()):
+              if path.is_file() and path.name != 'sha256.json':
+                  raw = path.read_bytes()
+                  files[path.name] = {'sizeBytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+          (target / 'sha256.json').write_text(json.dumps(files, indent=2) + '\n', encoding='utf-8')
+
+          manifest_path = Path('tools/assets/asset-manifest.json')
+          manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+          entry = next(item for item in manifest['assets'] if item['id'] == 'polyhaven-level1-aquila-pipework-assembly')
+          entry['downloadStatus'] = 'generated-and-sha256-verified'
+          entry['assetDirectory'] = target.as_posix()
+          entry['metadataFile'] = 'level1_aquila_ceiling_pipework_polyhaven_metadata.json'
+          entry['validationFile'] = 'level1_aquila_ceiling_pipework_polyhaven_validation.json'
+          entry['candidateFiles'] = [
+              {'path': name, **record} for name, record in sorted(files.items())
+          ]
+          report = json.loads((target / 'level1_aquila_ceiling_pipework_polyhaven_validation.json').read_text(encoding='utf-8'))
+          entry['measuredGeometry'] = {
+              key: report[key] for key in ('nodes', 'meshes', 'materials', 'images', 'textures', 'triangles', 'colliders')
+          }
+          entry['productionApproval'] = 'pending-visual-review-scale-routing-and-in-engine-integration'
+          manifest_path.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$target" tools/assets/asset-manifest.json
+          if git diff --cached --quiet; then
+            echo 'Poly Haven Aquila candidate already matches generated outputs.'
+          else
+            git commit -m 'assets: publish sourced Aquila pipework candidate [skip ci]'
+            git push origin "HEAD:${TARGET_BRANCH}"
+          fi
+
+      - name: Upload reproducible Blender build outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: level1-aquila-ceiling-pipework-reproducible-build
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 14

@@ -82,3 +82,20 @@ This model source does not implement crate spawning, appearance behind the playe
 Reject an asset if it contains melted or intersecting geometry, implausible dimensions, decorative details unsupported by the lore, noisy damage applied everywhere, stretched UVs, incorrect normal-map convention, excessive polygon density, or unverified external dependencies.
 
 A model is not production-approved merely because Blender exports it successfully. Approval requires an in-engine visual, scale, material, lighting, performance and interaction review.
+
+
+## Level 0 structural anomaly modules
+
+Generator: \`tools/blender/create_level0_structural_anomalies.py\`.
+
+The hosted Blender 4.5.17 build exports three separate GLBs and one editable Blender project: a reusable 8 m pillar-grid cell, a grouped 3 × 3 open-pit cluster without a bottom, and a pale arch-transition module with a genuine opening. Materials reuse the acquired ambientCG Carpet 016 and Wallpaper 001 A maps.
+
+Run from the repository root:
+
+\`\`\`bash
+blender --background --python tools/blender/create_level0_structural_anomalies.py
+python tools/blender/validate_level0_structural_anomalies.py --input-dir artifacts --report-dir artifacts
+python -m unittest discover -s tools/blender -p 'test_level0_structural_anomalies.py' -v
+\`\`\`
+
+The validator checks required GLB node sets, embedded PBR textures, triangle topology, glTF Y-up sidecars, open-pit clearance and arch jamb/curve collision coverage. The hosted workflow renders 1600 × 1200 previews, creates SHA-256 records and publishes the models as evaluation-only. Static geometry does not implement Level 0 rarity, Peripheral Shift, blackout state, fall handling or runtime integration.

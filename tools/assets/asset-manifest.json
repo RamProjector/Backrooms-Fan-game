@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Backrooms Fan Game",
-  "licensePolicy": "Only acquire assets with an explicit, verifiable license. This initial manifest uses ambientCG CC0 1.0 and Poly Haven CC0 assets.",
+  "licensePolicy": "External third-party assets require an explicit, verifiable license. Project-authored work is labeled separately with provenance; repository-wide redistribution terms must not be assumed when no LICENSE file is present.",
   "assets": [
     {
       "id": "ambientcg-carpet-016",
@@ -725,6 +725,354 @@
           "providerMd5": "e2a088861afd9580f3695ee0c25abf46"
         }
       ]
+    },
+    {
+      "id": "project-authored-level1-aquila-ceiling-pipework",
+      "name": "Aquila Sector Ceiling Pipework Module",
+      "provider": "project-authored",
+      "sourcePage": "https://github.com/RamProjector/Backrooms-Fan-game/blob/main/docs/LEVEL1_AQUILA_CEILING_PIPEWORK_SPEC.md",
+      "license": "Project-authored original geometry; no third-party model or texture binaries. The repository does not currently declare a distribution license.",
+      "assetKind": "model",
+      "format": "Blender 4.5.17 .blend + glTF 2.0 Binary (.glb)",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Aquila Sector"
+      ],
+      "intendedUse": "Structural candidate for small overhead service-pipe runs in the Aquila Sector. The inert leak anchor is a named runtime attachment point only; damp-water effects, puddles, audio and gameplay remain separate systems.",
+      "realismGrade": "C-candidate",
+      "decision": "evaluation-only",
+      "downloadStatus": "generated-and-sha256-verified",
+      "assetDirectory": "public/assets/level-1/generated/aquila-ceiling-pipework",
+      "sourceScript": "tools/blender/create_level1_aquila_ceiling_pipework.py",
+      "metadataFile": "level1_aquila_ceiling_pipework_metadata.json",
+      "validationFile": "level1_aquila_ceiling_pipework_validation.json",
+      "measuredGeometry": {
+        "triangleCount": 32888,
+        "nodeCount": 6,
+        "meshCount": 4,
+        "materialCount": 4,
+        "colliderProxyCount": 7,
+        "disabledLeakAnchorCount": 1
+      },
+      "productionApproval": "pending-visual-art-direction-and-in-engine-review",
+      "candidateFiles": [
+        {
+          "path": "ASSET_PROVENANCE.md",
+          "sizeBytes": 361,
+          "sha256": "3c94bcd9c9244a5068948d458cd6d626bb8214dfea067d639a7f9616a46cfcd8"
+        },
+        {
+          "path": "create_level1_aquila_ceiling_pipework.py",
+          "sizeBytes": 22357,
+          "sha256": "1b78f232c44026c98d04b2cdc42a9e014649f3c9391effa5543245643c20dea8"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework.blend",
+          "sizeBytes": 2143818,
+          "sha256": "9ec2a473fad0de90b9316506f1430bb8e36fd7ab00cfeab3bea203c54e40d8ac"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework.glb",
+          "sizeBytes": 1877072,
+          "sha256": "7d0e7b9a1cca8829fd9974c0a9b589cafd59481bcc970669f33f821c890f7726"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_colliders.json",
+          "sizeBytes": 2754,
+          "sha256": "9b2b3f52e1a475f7519e85f185edc008b1bc848a1236969cd0717fe4de3d1495"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_detail.png",
+          "sizeBytes": 1818515,
+          "sha256": "9778a86fd560ba7a919220bf40e89e316e480c5a910132ca06a180257c530806"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_metadata.json",
+          "sizeBytes": 930,
+          "sha256": "13eec61f59782d396f579661d6ff4ee57ace9969c58471fc4ac19806a8f546d3"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_preview.png",
+          "sizeBytes": 1579820,
+          "sha256": "cb48faf0f62bd7e9769f61fb70b49c6985bc57711adb3f7f38dc489a58e2ea51"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_validation.json",
+          "sizeBytes": 546,
+          "sha256": "cf726eb1f439fc9ff0d802c995c774d92602bc663b55bf6f03f89fce1dd9f73f"
+        },
+        {
+          "path": "validate_level1_aquila_ceiling_pipework.py",
+          "sizeBytes": 5932,
+          "sha256": "36e5ca1c1732e8487ad95ad26e04f1b72b663498e552c7787c4a39de1d61fe7d"
+        }
+      ],
+      "notes": "Generated from project-authored Blender geometry and structurally validated by Blender 4.5.17 CI. The current renders read as a clean structural prototype rather than a photoreal final asset; retain as an evaluation candidate until material/weathering work and in-engine visual, scale, lighting and performance review are complete. The Level 1 lore mentions small overhead pipes that can leak damp water but does not canonically specify this route, dimensions, supports or fittings."
+    },
+    {
+      "id": "polyhaven-level1-aquila-pipework-assembly",
+      "name": "Aquila Sector Ceiling Pipework \u2014 sourced component assembly",
+      "provider": "polyhaven",
+      "providerAssetId": "modular_pipes",
+      "sourcePage": "https://polyhaven.com/a/modular_pipes",
+      "license": "CC0 1.0 for source modular pipe geometry and PBR maps; the project-authored assembly, supports and integration code have no separately declared repository-wide redistribution license.",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetKind": "model",
+      "resolution": "2K glTF source kit",
+      "intendedLevels": [
+        "Level 1 - The Habitable Zone / Aquila Sector"
+      ],
+      "intendedUse": "Evaluation candidate assembling selected small-diameter weathered metal pipe sections and fittings from the existing Poly Haven kit. Keep scoped to lore-appropriate Aquila-like areas.",
+      "realismGrade": "B-candidate",
+      "decision": "evaluation-only",
+      "downloadStatus": "generated-and-sha256-verified",
+      "sourceAssetDirectory": "public/assets/level-1/modular_pipes",
+      "sourceAuthor": "Kuutti Siitonen",
+      "sourceLicense": "CC0 1.0",
+      "assemblyScript": "tools/blender/create_level1_aquila_ceiling_pipework_polyhaven.py",
+      "validatorScript": "tools/blender/validate_level1_aquila_ceiling_pipework_polyhaven.py",
+      "intendedOutputDirectory": "public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven",
+      "sourceComponents": [
+        "pipe_thin_200cm_metal",
+        "pipe_thin_100cm_metal",
+        "pipe_thin_60cm_metal",
+        "pipe_thin_40cm_metal",
+        "pipe_thin_20cm_metal",
+        "pipe_thin_10cm_metal",
+        "pipe_thin_junction_t_metal",
+        "pipe_thin_support_metal"
+      ],
+      "sourceTextureMaps": [
+        "metal diffuse",
+        "OpenGL normal",
+        "packed ambient-occlusion/roughness/metallic"
+      ],
+      "productionApproval": "pending-visual-review-scale-routing-and-in-engine-integration",
+      "notes": "The Wikidot describes small ceiling pipes in the Aquila Sector but does not prescribe this assembly's exact route, material, diameter, fittings or support spacing. The sourced assembly is generated by the pinned Blender 4.5.17 workflow and SHA-256 verified. Its packed metal ARM map is exported as both glTF metallicRoughnessTexture and occlusionTexture, sharing the same texture index (R=AO, G=roughness, B=metallic). It remains an evaluation candidate pending scale, in-engine visual and physics review. LeakAnchor_Aquila_01 is disabled by default and is not a water simulation.",
+      "assetDirectory": "public/assets/level-1/generated/aquila-ceiling-pipework-polyhaven",
+      "metadataFile": "level1_aquila_ceiling_pipework_polyhaven_metadata.json",
+      "validationFile": "level1_aquila_ceiling_pipework_polyhaven_validation.json",
+      "candidateFiles": [
+        {
+          "path": "ASSET_PROVENANCE.md",
+          "sizeBytes": 565,
+          "sha256": "ee04ae54c39e39a9d11475f27e084c0850a791cdac259ed9252effccd884fb9a"
+        },
+        {
+          "path": "create_level1_aquila_ceiling_pipework_polyhaven.py",
+          "sizeBytes": 24120,
+          "sha256": "fb70ed8cb9405288901c493ec2ed27a6f470c004f10ac16dc13d51bc7231807f"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_polyhaven.blend",
+          "sizeBytes": 18494439,
+          "sha256": "5716014e240430eff059865b556afd1a38a5804c6ed39070d1bf297d50ea501f"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_polyhaven.glb",
+          "sizeBytes": 9649744,
+          "sha256": "06a9b381e92a6192893d9299d34100dd19765d20adfb52238b52eef1dacde3c9"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_polyhaven_colliders.json",
+          "sizeBytes": 2811,
+          "sha256": "ded7f3e2e383c57d252c5a55933ef2cb5c3a2e6531cda74313f8975a5bac7215"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_polyhaven_detail.png",
+          "sizeBytes": 1629521,
+          "sha256": "e8789665a8bca5df4be9e30e926210c95c8c92ca4b31cd5d482bfbceab5b758a"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_polyhaven_metadata.json",
+          "sizeBytes": 1248,
+          "sha256": "7c21cb97b9ad902c17f24844b1a72de7d7a8962a382f51d3dd24da1170260d53"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_polyhaven_preview.png",
+          "sizeBytes": 1527363,
+          "sha256": "3ce09cee1f986f245cab3ea11728a29bff3c2e122b16a9c9c7c03f3427706c95"
+        },
+        {
+          "path": "level1_aquila_ceiling_pipework_polyhaven_validation.json",
+          "sizeBytes": 1637,
+          "sha256": "7ff74df0660abe232cbabdf5a01fd976ce31f1c2040c8f2357712ee0df5a172b"
+        },
+        {
+          "path": "validate_level1_aquila_ceiling_pipework_polyhaven.py",
+          "sizeBytes": 12333,
+          "sha256": "bbf0cd538fc5f835d8e6f795ca88b6141c0760dd60c2a28c43974d75c94ab304"
+        }
+      ],
+      "measuredGeometry": {
+        "nodes": 46,
+        "meshes": 43,
+        "materials": 1,
+        "images": 3,
+        "textures": 3,
+        "triangles": 17342,
+        "colliders": 8
+      }
+    },
+    {
+      "id": "project-authored-level0-structural-anomalies",
+      "name": "Level 0 Pillar Grid, Grouped Pit Cluster and Arch Transition Modules",
+      "provider": "project-authored",
+      "sourcePage": "https://github.com/RamProjector/Backrooms-Fan-game/blob/main/docs/LEVEL0_STRUCTURAL_GRAMMAR_SPEC.md",
+      "license": "Project-authored geometry; acquired ambientCG carpet/wallpaper maps retain CC0 1.0. The repository does not currently declare a separate distribution license.",
+      "assetKind": "model",
+      "format": "Blender 4.5.17 .blend plus three glTF 2.0 Binary (.glb) modules",
+      "intendedLevels": [
+        "Level 0 - Threshold"
+      ],
+      "intendedUse": "Static candidate modules for a streamed pillar-grid cell, grouped 3x3 pit cluster and pale arch transition.",
+      "realismGrade": "C-candidate",
+      "decision": "evaluation-only",
+      "downloadStatus": "generated-and-sha256-verified",
+      "assetDirectory": "public/assets/level-0/generated/structural-anomalies",
+      "sourceScript": "tools/blender/create_level0_structural_anomalies.py",
+      "validatorScript": "tools/blender/validate_level0_structural_anomalies.py",
+      "metadataFile": "level0_pillar_grid_cell_metadata.json",
+      "productionApproval": "pending-visual-scale-lighting-and-in-engine-physics-review",
+      "measuredGeometry": {
+        "pillar": {
+          "glbBytes": 20676104,
+          "nodes": 3,
+          "meshes": 2,
+          "materials": 2,
+          "images": 6,
+          "textures": 6,
+          "triangles": 120,
+          "colliders": 2,
+          "cellWidthMeters": 8.0,
+          "validation": "passed"
+        },
+        "pits": {
+          "glbBytes": 13846888,
+          "nodes": 19,
+          "meshes": 18,
+          "materials": 2,
+          "images": 3,
+          "textures": 3,
+          "triangles": 9216,
+          "colliders": 36,
+          "openingCount": 9,
+          "bottomMeshes": 0,
+          "pattern": "3x3 grouped grid",
+          "validation": "passed"
+        },
+        "arch": {
+          "glbBytes": 20709500,
+          "nodes": 6,
+          "meshes": 5,
+          "materials": 2,
+          "images": 6,
+          "textures": 6,
+          "triangles": 724,
+          "colliders": 28,
+          "openingWidthMeters": 1.8,
+          "verticalJambs": 2,
+          "archBandSegments": 24,
+          "validation": "passed"
+        }
+      },
+      "candidateFiles": [
+        {
+          "path": "ASSET_PROVENANCE.md",
+          "sizeBytes": 328,
+          "sha256": "b7b87e54303a931a2d1c430e5214a0314e100abd1c9a21ece4a5c6084a136194"
+        },
+        {
+          "path": "create_level0_structural_anomalies.py",
+          "sizeBytes": 18512,
+          "sha256": "1ac69b4956840a161366b8d2d1b2aaaa8be78e64131235f29ebbf4d7a0c7aec8"
+        },
+        {
+          "path": "level0_arch_transition_module.glb",
+          "sizeBytes": 20709500,
+          "sha256": "2825f45829132e7b80e288fc679e0379711dc0ab6336a8ffebad5f46da1a4e39"
+        },
+        {
+          "path": "level0_arch_transition_module_colliders.json",
+          "sizeBytes": 8581,
+          "sha256": "7de4c6dd1610d21752b3b46df41e5ce66f2618537c911021d33f5d9f280998ed"
+        },
+        {
+          "path": "level0_arch_transition_module_metadata.json",
+          "sizeBytes": 821,
+          "sha256": "79f09df21ba5befe5649dc1f8ebc0b4389f8ee99b2531aa3948523c82e8aca44"
+        },
+        {
+          "path": "level0_arch_transition_module_preview.png",
+          "sizeBytes": 2004353,
+          "sha256": "92d8620eab427c519024795ccaee4534f3ed66342270ce7ab67eaba0e7a44b1b"
+        },
+        {
+          "path": "level0_arch_validation.json",
+          "sizeBytes": 248,
+          "sha256": "5df33f225b4bbfdc3685d01a7ead60894d3e4eb23cd1ee6e39e025c39e32aee2"
+        },
+        {
+          "path": "level0_grouped_pit_cluster.glb",
+          "sizeBytes": 13846888,
+          "sha256": "f8a0ac7af7c76d7afb671b42923c214edbefcdaa7b2ac745f55b4e82d250bf10"
+        },
+        {
+          "path": "level0_grouped_pit_cluster_colliders.json",
+          "sizeBytes": 11259,
+          "sha256": "e937da07456157cb7c7d0182476ab491166ea123fa6ac89af24c34afc0962fa2"
+        },
+        {
+          "path": "level0_grouped_pit_cluster_metadata.json",
+          "sizeBytes": 821,
+          "sha256": "9879e5790e9dea51bb775a05fd029e2fbb8f5c5c7c582e7de881cba5478ca3ba"
+        },
+        {
+          "path": "level0_grouped_pit_cluster_preview.png",
+          "sizeBytes": 2151824,
+          "sha256": "4f3f5445df413446d4d2ec9e9dfef76868e49c10b4bf9fb2e98a89900ad5f2aa"
+        },
+        {
+          "path": "level0_pillar_grid_cell.glb",
+          "sizeBytes": 20676104,
+          "sha256": "c88313423f2282dbc5b2b60ea101ded2ede225552024ba353422aac2a1339644"
+        },
+        {
+          "path": "level0_pillar_grid_cell_colliders.json",
+          "sizeBytes": 615,
+          "sha256": "5152a016b08d2f5e9299d572d63ed632272c0b9e7aa265407572c2310e3505ea"
+        },
+        {
+          "path": "level0_pillar_grid_cell_metadata.json",
+          "sizeBytes": 822,
+          "sha256": "7600e211d750d1375e5e6363fb0de1c35d3887d4ea09b133e70de65287cbfbb3"
+        },
+        {
+          "path": "level0_pillar_grid_cell_preview.png",
+          "sizeBytes": 2053482,
+          "sha256": "0f62c0fe31ab9c58fdacf3d9a2789c92ae3c2aef9cdd4279605afe8c33f5a682"
+        },
+        {
+          "path": "level0_pillar_validation.json",
+          "sizeBytes": 196,
+          "sha256": "a00bd0024163026d0d0c8a9760efcd2e139e4bcacd9ee18bdc3b18da5e835cd3"
+        },
+        {
+          "path": "level0_pits_validation.json",
+          "sizeBytes": 249,
+          "sha256": "733cf7603fbd6995a91c23cb43bf8caedac440629642a5c6ec5e4690070007a6"
+        },
+        {
+          "path": "level0_structural_anomalies.blend",
+          "sizeBytes": 34674093,
+          "sha256": "96bf045899bdb809357f835314922c7bf9aac7651ebf587baa0b7dae7574f502"
+        },
+        {
+          "path": "validate_level0_structural_anomalies.py",
+          "sizeBytes": 8473,
+          "sha256": "86cd32794525f16ce061ce57e135be69fb214715d684b7bc18614c478c18334e"
+        }
+      ],
+      "notes": "The Level 0 article describes pillar rooms with grid lattices, grouped dark floor holes and pale arch transition areas. Geometry dimensions are project art direction, not canon specifications. Pit meshes have true openings and no bottom. No spawning, fall handling, Peripheral Shift, non-Euclidean topology or runtime integration is included."
     }
   ]
 }
