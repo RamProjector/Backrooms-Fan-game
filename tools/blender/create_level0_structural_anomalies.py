@@ -18,6 +18,11 @@ ASSETS={
 "pits":("GameAsset_Level0_GroupedPitCluster","level0_grouped_pit_cluster"),
 "arch":("GameAsset_Level0_ArchTransition","level0_arch_transition_module"),
 }
+NAMES={
+"pillar":("level0_pillar_grid_cell.glb","level0_pillar_grid_cell_colliders.json","level0_pillar_grid_cell_metadata.json","level0_pillar_grid_cell_preview.png"),
+"pits":("level0_grouped_pit_cluster.glb","level0_grouped_pit_cluster_colliders.json","level0_grouped_pit_cluster_metadata.json","level0_grouped_pit_cluster_preview.png"),
+"arch":("level0_arch_transition_module.glb","level0_arch_transition_module_colliders.json","level0_arch_transition_module_metadata.json","level0_arch_transition_module_preview.png"),
+}
 
 def img(path,space):
     x=bpy.data.images.load(str(path),check_existing=True)
