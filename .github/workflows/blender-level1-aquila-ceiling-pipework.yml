@@ -30,7 +30,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: blender-asset-pipeline-${{ github.ref }}
+  group: ${{ github.event_name == 'push' && 'blender-asset-pipeline-main' || format('aquila-pipework-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
